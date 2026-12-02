@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-01T05:41:41.407Z",
+  "updatedAt": "2026-12-02T13:02:25.546Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -176,6 +176,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/57MJSFJB4bU/maxresdefault.jpg",
       "publishedAt": "2025-11-23T13:00:11Z",
       "watchUrl": "https://www.youtube.com/watch?v=57MJSFJB4bU"
+    },
+    {
+      "videoId": "5wW9B9Qf7R0",
+      "title": "[Full089] The Rise of Agrarian Wealth(Instrumental) / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/5wW9B9Qf7R0/maxresdefault.jpg",
+      "publishedAt": "2026-12-01T13:00:38Z",
+      "watchUrl": "https://www.youtube.com/watch?v=5wW9B9Qf7R0"
     },
     {
       "videoId": "65BnRNY671M",
@@ -1376,11 +1383,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-01",
-    "videoId": "-wRTMR8b9nM",
-    "title": "🔥 WORKING PEOPLE'S HEAVY METAL | Explore Eighty's Mind Judgement Official Website",
-    "thumbnailUrl": "https://i.ytimg.com/vi/-wRTMR8b9nM/maxresdefault.jpg",
-    "publishedAt": "2026-11-21T11:00:38Z",
-    "watchUrl": "https://www.youtube.com/watch?v=-wRTMR8b9nM"
+    "date": "2026-12-02",
+    "videoId": "ISbE5EXYTCI",
+    "title": "[Clip]Freedom to Run Away / by Eighty's Mind Judgement (EMJ)",
+    "thumbnailUrl": "https://i.ytimg.com/vi/ISbE5EXYTCI/maxresdefault.jpg",
+    "publishedAt": "2026-04-23T13:00:35Z",
+    "watchUrl": "https://www.youtube.com/watch?v=ISbE5EXYTCI"
   }
 }
