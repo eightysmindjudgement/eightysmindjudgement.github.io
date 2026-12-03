@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-02T13:02:25.546Z",
+  "updatedAt": "2026-12-03T17:10:53.914Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -337,6 +337,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/aG5El48z0jE/maxresdefault.jpg",
       "publishedAt": "2025-12-12T12:45:00Z",
       "watchUrl": "https://www.youtube.com/watch?v=aG5El48z0jE"
+    },
+    {
+      "videoId": "akmMKC9fNhU",
+      "title": "[Clip] Replaceable No More / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/akmMKC9fNhU/maxresdefault.jpg",
+      "publishedAt": "2026-12-03T12:30:13Z",
+      "watchUrl": "https://www.youtube.com/watch?v=akmMKC9fNhU"
     },
     {
       "videoId": "AKZPTxHejzk",
@@ -1383,11 +1390,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-02",
-    "videoId": "ISbE5EXYTCI",
-    "title": "[Clip]Freedom to Run Away / by Eighty's Mind Judgement (EMJ)",
-    "thumbnailUrl": "https://i.ytimg.com/vi/ISbE5EXYTCI/maxresdefault.jpg",
-    "publishedAt": "2026-04-23T13:00:35Z",
-    "watchUrl": "https://www.youtube.com/watch?v=ISbE5EXYTCI"
+    "date": "2026-12-04",
+    "videoId": "0eBjl4duibg",
+    "title": "[Full028] Corporate Warrior - Paid in Pride / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/0eBjl4duibg/maxresdefault.jpg",
+    "publishedAt": "2025-12-30T12:30:01Z",
+    "watchUrl": "https://www.youtube.com/watch?v=0eBjl4duibg"
   }
 }
