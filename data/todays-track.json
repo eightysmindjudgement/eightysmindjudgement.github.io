@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-04T22:26:31.867Z",
+  "updatedAt": "2026-12-05T22:15:07.520Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -1221,6 +1221,13 @@
       "watchUrl": "https://www.youtube.com/watch?v=WB3Oybv1rlM"
     },
     {
+      "videoId": "WGOBnwLkNfM",
+      "title": "A CELEBRATION OF 10 ALBUM RELEASES | 117 TRACK CLIPS - AN EPIC DROP! / by EMJ / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/WGOBnwLkNfM/maxresdefault.jpg",
+      "publishedAt": "2026-12-05T11:00:18Z",
+      "watchUrl": "https://www.youtube.com/watch?v=WGOBnwLkNfM"
+    },
+    {
       "videoId": "wyJJHAXSaVs",
       "title": "[Full081] What Do You See / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
       "thumbnailUrl": "https://i.ytimg.com/vi/wyJJHAXSaVs/maxresdefault.jpg",
@@ -1390,11 +1397,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-05",
-    "videoId": "jfLKnIJisyo",
-    "title": "[Clip]Not by Chance / by Eighty's Mind Judgement (EMJ)",
-    "thumbnailUrl": "https://i.ytimg.com/vi/jfLKnIJisyo/maxresdefault.jpg",
-    "publishedAt": "2026-03-06T13:01:31Z",
-    "watchUrl": "https://www.youtube.com/watch?v=jfLKnIJisyo"
+    "date": "2026-12-06",
+    "videoId": "Req_jwFB1EQ",
+    "title": "[Full029] Selfless Choice / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/Req_jwFB1EQ/maxresdefault.jpg",
+    "publishedAt": "2026-01-01T12:30:37Z",
+    "watchUrl": "https://www.youtube.com/watch?v=Req_jwFB1EQ"
   }
 }
