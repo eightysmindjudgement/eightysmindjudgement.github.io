@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-08T04:14:44.903Z",
+  "updatedAt": "2026-12-09T01:15:04.705Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -260,6 +260,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/87KO9_JvbF4/maxresdefault.jpg",
       "publishedAt": "2026-04-30T13:00:24Z",
       "watchUrl": "https://www.youtube.com/watch?v=87KO9_JvbF4"
+    },
+    {
+      "videoId": "8baKYmV_F5I",
+      "title": "[Full090] Skip Generation / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/8baKYmV_F5I/maxresdefault.jpg",
+      "publishedAt": "2026-12-08T13:00:26Z",
+      "watchUrl": "https://www.youtube.com/watch?v=8baKYmV_F5I"
     },
     {
       "videoId": "8n9eIMyM4Kw",
@@ -1397,11 +1404,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-08",
-    "videoId": "IGCrBm5c04g",
-    "title": "[Full051] A Bowed Man / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/IGCrBm5c04g/maxresdefault.jpg",
-    "publishedAt": "2026-03-03T12:00:24Z",
-    "watchUrl": "https://www.youtube.com/watch?v=IGCrBm5c04g"
+    "date": "2026-12-09",
+    "videoId": "1d4-vAlOfdk",
+    "title": "[Full074] Reflections Don’t Lie / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/1d4-vAlOfdk/maxresdefault.jpg",
+    "publishedAt": "2026-08-18T13:00:04Z",
+    "watchUrl": "https://www.youtube.com/watch?v=1d4-vAlOfdk"
   }
 }
