@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-10T05:38:21.803Z",
+  "updatedAt": "2026-12-11T07:33:59.275Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -794,6 +794,13 @@
       "watchUrl": "https://www.youtube.com/watch?v=LVC02PpjxnY"
     },
     {
+      "videoId": "LWf9_5ds3Is",
+      "title": "[Clip] Industrial Darwinism / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/LWf9_5ds3Is/maxresdefault.jpg",
+      "publishedAt": "2026-12-10T12:30:27Z",
+      "watchUrl": "https://www.youtube.com/watch?v=LWf9_5ds3Is"
+    },
+    {
       "videoId": "m9FRpzILCVs",
       "title": "[Full060] Endless Design / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
       "thumbnailUrl": "https://i.ytimg.com/vi/m9FRpzILCVs/maxresdefault.jpg",
@@ -1404,11 +1411,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-10",
-    "videoId": "zJz1-f6WD90",
-    "title": "[Clip] Corporate Warrior-Into the Arena / by Eighty's Mind Judgement （EMJ）",
-    "thumbnailUrl": "https://i.ytimg.com/vi/zJz1-f6WD90/maxresdefault.jpg",
-    "publishedAt": "2025-12-02T12:45:19Z",
-    "watchUrl": "https://www.youtube.com/watch?v=zJz1-f6WD90"
+    "date": "2026-12-11",
+    "videoId": "nOnqepUIBVk",
+    "title": "[Clip]Corporate Warrior - Stand Correct / by Eighty's Mind Judgement (EMJ)",
+    "thumbnailUrl": "https://i.ytimg.com/vi/nOnqepUIBVk/maxresdefault.jpg",
+    "publishedAt": "2026-04-16T13:01:21Z",
+    "watchUrl": "https://www.youtube.com/watch?v=nOnqepUIBVk"
   }
 }
