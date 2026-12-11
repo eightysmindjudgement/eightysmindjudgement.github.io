@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ELEVATION | Eighty's Mind Judgement</title>
+<script>window.GSI = window.GSI || {};</script>
+<meta name="description" content="Check your elevation and measure mountain heights with your camera.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../page-transitions.css">
+<link rel="stylesheet" href="../puzzle-sharing.css">
+<script src="https://maps.gsi.go.jp/js/muni.js" async></script>
+<style>
+:root{
+  --bg:#050705; --surface:#0b100b; --ink:#f4fff4; --sub:#b6c5b6; --line:#214021;
+  --accent:#39ff14; --accent-ink:#061006; --warn:#ff8a70;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+  line-height:1.7; padding:0 0 calc(32px + env(safe-area-inset-bottom,0px));
+}
+.elevation-main{max-width:760px;margin:0 auto;padding:16px}
+body>header.site-page-header{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 20px;background:#050705;color:#f4fff4;border-bottom:1px solid #214021;box-shadow:none}
+.site-page-header img{width:min(90%,320px);max-height:72px;object-fit:contain}.site-page-header h1{font-size:clamp(1.2rem,4vw,2rem);margin:12px 0 0}.site-page-header p{margin:8px 0 0;color:#f4fff4;font-size:11px;letter-spacing:.08em}.site-page-header p.site-name{margin:12px 0 0;color:#f4fff4;font-size:12px;letter-spacing:.04em}.site-page-header .puzzle-sharing{margin-top:12px}
+h1{font-size:1.35rem; margin:8px 0 2px; letter-spacing:.02em}
+.lead{color:var(--sub); font-size:.9rem; margin:0 0 20px}
+section{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent);
+  border-radius:6px; padding:16px; margin-bottom:18px}
+h2{font-size:1.05rem; margin:0 0 10px}
+button{
+  font:inherit; font-weight:600; background:var(--accent); color:var(--accent-ink);
+  border:0; border-radius:6px; padding:12px 16px; min-height:44px; cursor:pointer;
+}
+button.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:500; padding:8px 12px; min-height:40px}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.big{font-size:3.2rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; margin:12px 0 2px}
+.big small{font-size:1.2rem; font-weight:500; color:var(--sub); margin-left:4px}
+.meta{color:var(--sub); font-size:.85rem; margin:0}
+.msg{font-size:.9rem; margin:10px 0 0}
+.err{color:var(--warn)}
+.stage{position:relative; width:100%; aspect-ratio:3/4; max-height:62vh; background:#000; border-radius:6px; overflow:hidden; margin:12px 0}
+.stage video{width:100%; height:100%; object-fit:cover; display:block}
+.cross{position:absolute; inset:0; pointer-events:none}
+.cross::before,.cross::after{content:""; position:absolute; background:#fff; box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.cross::before{left:50%; top:calc(50% - 22px); width:2px; height:44px; transform:translateX(-1px)}
+.cross::after{top:50%; left:calc(50% - 22px); height:2px; width:44px; transform:translateY(-1px)}
+.hud{position:absolute; left:8px; right:8px; bottom:8px; display:flex; justify-content:space-between; gap:8px;
+  font-variant-numeric:tabular-nums; font-size:.8rem; color:#fff; flex-wrap:wrap}
+.hud span{background:rgba(0,0,0,.6); padding:4px 10px; border-radius:4px}
+.placeholder{position:absolute; inset:0; display:grid; place-items:center; color:#9fb0a8; font-size:.9rem; padding:16px; text-align:center}
+.results{margin-top:14px}
+.hit{border-top:1px solid var(--line); padding-top:12px; margin-top:12px}
+.hit:first-child{border-top:0; padding-top:0; margin-top:0}
+.big.mid{font-size:2.4rem}
+.peak{font-size:1.1rem; font-weight:600; margin:2px 0 4px}
+.cand-item{margin-top:14px}
+a{color:var(--accent)}
+details{margin-top:12px}
+summary{cursor:pointer; font-size:.9rem; min-height:40px; display:flex; align-items:center}
+label{display:block; font-size:.85rem; color:var(--sub)}
+input[type=number]{font:inherit; width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0}
+ol.cand{padding-left:1.2em; margin:6px 0 0}
+footer{color:var(--sub); font-size:.8rem;background:#050705;padding:18px 16px;text-align:center}
+.en{display:block}
+.ja{display:block; font-size:.9em; color:var(--sub)}
+button .ja{color:inherit; opacity:.85; font-weight:500; font-size:.78em; line-height:1.3}
+button.ghost .ja{color:var(--sub); opacity:1}
+.err .ja{color:inherit; opacity:.9}
+.cov ul{margin:6px 0 0; padding-left:1.2em}
+.cov li{margin:0 0 10px}
+footer .ja{margin-top:6px}
+</style>
+</head>
+<body class="tools-sharing-page">
+<header class="site-page-header">
+  <a href="../index.html" aria-label="Home"><img src="../EMJ_logo2026.png" alt="Eighty's Mind Judgement"></a>
+  <h1>ELEVATION</h1>
+  <p class="site-name">Eighty's Mind Judgement Official Website<br><small>エイティズマインドジャッジメント オフィシャルウェブサイト</small></p>
+  <p>WORKING PEOPLE'S HEAVY METAL</p>
+  <div class="puzzle-sharing" role="group" aria-label="Share this page" data-share-url="https://eightysmindjudgement.github.io/tools/elevation.html" data-share-title="ELEVATION" data-share-text="Check your elevation and measure mountain heights.">
+    <div class="puzzle-share-buttons">
+      <button type="button" id="puzzle-link-copy" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+      <button type="button" id="puzzle-share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+      <button type="button" id="puzzle-qr-toggle" aria-label="Show QR code" title="Show QR code" aria-haspopup="dialog" aria-expanded="false" aria-controls="puzzle-qr-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3h-4v4h4M14 20v1"/></svg></button>
+    </div><p id="puzzle-share-status" role="status" aria-live="polite"></p>
+    <div id="puzzle-copy-fallback" hidden><label for="puzzle-share-url">Copy the URL</label><input id="puzzle-share-url" type="url" readonly spellcheck="false"></div>
+    <dialog id="puzzle-qr-panel" aria-labelledby="puzzle-qr-title"><div class="puzzle-qr-heading"><h2 id="puzzle-qr-title">QR CODE</h2><button type="button" id="puzzle-qr-close" aria-label="Close" title="Close" autofocus>×</button></div><canvas id="puzzle-qr" width="246" height="246" role="img" aria-label="ELEVATION page URL QR code"></canvas><a href="https://eightysmindjudgement.github.io/tools/elevation.html">https://eightysmindjudgement.github.io/tools/elevation.html</a></dialog>
+  </div>
+</header>
+<nav><a href="../index.html">HOME</a><a href="../visions.html">VISIONS</a><a href="../biography.html">BIOGRAPHY</a><a href="../discography.html">DISCOGRAPHY</a><a href="../videos.html">VIDEOS</a><a href="../tools.html" aria-current="page">TOOLS</a><a href="../blog.html">BLOG</a><a href="../games.html">GAMES</a><a href="../links.html">LINKS</a><a href="../sitemap.html">SITEMAP</a></nav>
+<main class="elevation-main">
+
+<h1><span class="en">Elevation Checker (mobile)</span><span class="ja" lang="ja">標高チェッカー（スマホ専用）</span></h1>
+<p class="lead"><span class="en">Check the elevation where you stand and of the mountain your camera points at. It uses Japan’s GSI data in Japan and worldwide data elsewhere, switching automatically.</span><span class="ja" lang="ja">現在地の標高と、カメラを向けた先の山の標高を調べます。日本は国土地理院、海外は世界共通の標高データを自動で使い分けます。</span></p>
+
+<section aria-labelledby="h-here">
+  <h2 id="h-here"><span class="en">Elevation at your location</span><span class="ja" lang="ja">現在地の標高</span></h2>
+  <button id="btnHere"><span class="en">Check my elevation</span><span class="ja" lang="ja">現在地の標高を調べる</span></button>
+  <div id="hereOut" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-cam">
+  <h2 id="h-cam"><span class="en">Measure a mountain with the camera</span><span class="ja" lang="ja">カメラで山の標高を調べる</span></h2>
+  <p class="meta"><span class="en">Line up the summit (or the spot you want to measure) with the crosshair in the center, then tap “Measure here”.</span><span class="ja" lang="ja">山頂（または測りたい地点）を画面中央の十字に合わせて「ここを測る」を押します。</span></p>
+  <div class="stage">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="placeholder" id="ph"><span class="en">The camera has not started yet</span><span class="ja" lang="ja">カメラはまだ開始されていません</span></div>
+    <div class="cross" aria-hidden="true"></div>
+    <div class="hud"><span id="hudHead">Heading --（方位）</span><span id="hudPitch">Pitch --（仰角）</span></div>
+  </div>
+  <div class="row">
+    <button id="btnCam"><span class="en">Start camera</span><span class="ja" lang="ja">カメラを開始</span></button>
+    <button id="btnMeasure" disabled><span class="en">Measure here</span><span class="ja" lang="ja">ここを測る</span></button>
+    <button class="ghost" id="btnNoCam"><span class="en">Measure without camera</span><span class="ja" lang="ja">カメラなしで測る</span></button>
+  </div>
+  <div id="camHelp" aria-live="polite"></div>
+
+  <details>
+    <summary><span><span class="en">Heading is off? (correction)</span><span class="ja" lang="ja">方位がずれるとき（補正）</span></span></summary>
+    <p class="meta"><span class="en">The compass can be off by several degrees or more. Point the crosshair at a mountain you know, then adjust until the heading in the result matches.</span><span class="ja" lang="ja">方位センサーは数度〜十数度ずれることがあります。標高が分かっている山に十字を合わせて、下の結果の方位が合うように補正してください。</span></p>
+    <div class="row">
+      <button class="ghost" data-off="-5">−5°</button>
+      <button class="ghost" data-off="-1">−1°</button>
+      <button class="ghost" id="offReset"><span class="en">Correction <span id="offVal">0</span>°</span><span class="ja" lang="ja">補正（タップでリセット）</span></button>
+      <button class="ghost" data-off="1">+1°</button>
+      <button class="ghost" data-off="5">+5°</button>
+    </div>
+  </details>
+
+  <details>
+    <summary><span><span class="en">No sensors? Enter values to measure</span><span class="ja" lang="ja">センサーがない／数値を入力して測る</span></span></summary>
+    <div class="grid2">
+      <div><label for="inBrg"><span class="en">Bearing (0–360°, north = 0)</span><span class="ja" lang="ja">方位（0〜360°、北が0）</span></label><input id="inBrg" type="number" min="0" max="360" step="0.1" inputmode="decimal"></div>
+      <div><label for="inPit"><span class="en">Elevation angle (level = 0°, up is positive)</span><span class="ja" lang="ja">仰角（水平が0°、上向きがプラス）</span></label><input id="inPit" type="number" min="-30" max="60" step="0.1" inputmode="decimal"></div>
+    </div>
+    <button class="ghost" id="btnManual"><span class="en">Measure with these values</span><span class="ja" lang="ja">この値で測る</span></button>
+  </details>
+
+  <div class="results" id="camOut" aria-live="polite"></div>
+</section>
+
+<section class="cov" aria-labelledby="h-cov">
+  <h2 id="h-cov"><span class="en">Coverage</span><span class="ja" lang="ja">対応範囲</span></h2>
+  <ul>
+    <li><span class="en">Works worldwide. Japan uses GSI (Geospatial Information Authority of Japan) data; everywhere else uses global data.</span><span class="ja" lang="ja">世界中で使えます。日本は国土地理院、それ以外は世界共通のデータを使います。</span></li>
+    <li><span class="en">Your elevation: GSI in Japan (high resolution). Elsewhere, Open-Meteo / Copernicus DEM (about 90 m grid), which can be off by several meters or more.</span><span class="ja" lang="ja">現在地の標高：日本は国土地理院（高精度）、海外はOpen-Meteo（Copernicus DEM、約90m間隔）です。数m以上ずれることがあります。</span></li>
+    <li><span class="en">Mountain measurement: looks up to 50 km along your line of sight. Japan: GSI tiles (about 10 m grid). Elsewhere: AWS Terrain Tiles (about 30 m grid), which may read a summit a few meters low.</span><span class="ja" lang="ja">山の標高：視線方向50km先まで調べます。日本は国土地理院のタイル（約10m間隔）、海外はAWS Terrain Tiles（約30m間隔）で、山頂が数m低く出ることがあります。</span></li>
+    <li><span class="en">Peak names come from OpenStreetMap, so they may be missing or wrong in some areas. Addresses: GSI in Japan, BigDataCloud elsewhere.</span><span class="ja" lang="ja">山名はOpenStreetMapの登録に基づくため、地域によっては出ない・違う山名が出ることがあります。住所は日本は国土地理院、海外はBigDataCloudです。</span></li>
+    <li><span class="en">Not covered: very high latitudes (beyond about 85°) and places with no data. Sea and lake depths count as 0 m, so land below sea level (such as the Dead Sea) reads 0 m in mountain measurement.</span><span class="ja" lang="ja">対象外：極地に近い高緯度（約85度より先）やデータのない場所。海や湖の水深は0mとして扱うため、海面より低い土地（死海など）は、山の測定では0mになります。</span></li>
+    <li><span class="en">You need: internet, location permission, and an HTTPS page. Camera mode also needs the camera and motion sensors; you can enter bearing and angle by hand instead.</span><span class="ja" lang="ja">必要なもの：インターネット、位置情報の許可、HTTPSのページ。カメラ測定にはカメラと動きセンサーも必要です（方位と仰角を手入力でも測れます）。</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p>Designed &amp; Developed by Eighty's Mind Judgement<br>℗ 2025 - 2026 Eighty's Mind Judgement<br>© 2025 - 2026 Eighty's Mind Judgement<br>Based in Japan | Active since November 8, 2025</p>
+  <p class="footer-sitemap"><a href="../tools.html">TOOLS</a> | <a href="../sitemap.html">SITEMAP</a></p>
+  <span class="en">Elevation data: GSI Japan (elevation API and tiles) in Japan; Open-Meteo (Copernicus DEM) and AWS Terrain Tiles elsewhere. Peak names: OpenStreetMap contributors (estimated from nearby summits, so a different peak may appear). Addresses: GSI Japan; BigDataCloud elsewhere. Values are for reference only. For hiking or other safety decisions, check topographic maps and official information.</span><span class="ja" lang="ja">標高データ：日本は国土地理院（標高API・標高タイル）、海外はOpen-Meteo（Copernicus DEM）とAWS Terrain Tiles。山名：OpenStreetMap contributors（付近の山頂データから推定するため、違う山名が出ることがあります）。住所：国土地理院、海外はBigDataCloud。表示値は参考値です。登山などの判断には、地形図や公式の情報をご確認ください。</span>
+</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 英語を先に、そのあとに日本語を並べて表示する
+const T = (en, ja) => `<span class="en">${en}</span><span class="ja" lang="ja">${ja}</span>`;
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const R_EARTH = 6371000, REFRACT = 0.13;   // 地球半径、大気差係数
+const MAX_D = 50000, STEP = 100;            // 視線方向に調べる最大距離(m)と間隔(m)
+const DEM_Z = 14;                           // 国土地理院の標高タイルのズーム
+const GLO_Z = 13;                           // 世界の標高タイル（AWS Terrain Tiles）のズーム
+const DIRS = ['北','北東','東','南東','南','南西','西','北西'];
+const DIRS_EN = ['N','NE','E','SE','S','SW','W','NW'];
+const dirIdx = h => Math.round(h / 45) % 8;
+const dirEn = h => DIRS_EN[dirIdx(h)], dirJa = h => DIRS[dirIdx(h)];
+const dirName = h => `${dirEn(h)}（${dirJa(h)}）`;
+const fmt = (n, d = 0) => Number(n).toLocaleString('ja-JP', {minimumFractionDigits:d, maximumFractionDigits:d});
+
+/* ---------- 現在地 ---------- */
+function getPos(){
+  return new Promise((res, rej) => {
+    if(!navigator.geolocation) return rej(new Error(T('Location is not available on this device.', 'この端末では位置情報が使えません')));
+    navigator.geolocation.getCurrentPosition(res, rej, {enableHighAccuracy:true, timeout:20000, maximumAge:0});
+  });
+}
+const geoMsg = e => e && e.code === 1 ? T('Location access is not allowed. Please allow it in your browser settings.', '位置情報の利用が許可されていません。ブラウザの設定で許可してください。')
+  : e && e.code === 2 ? T('Your location is unavailable right now.', '現在地を特定できませんでした。')
+  : e && e.code === 3 ? T('Getting your location timed out. Please try again.', '現在地の取得がタイムアウトしました。もう一度お試しください。')
+  : (e && e.message) || T('Could not get your location.', '現在地を取得できませんでした。');
+
+// 日本の範囲かどうかの大まかな判定（国土地理院のデータを試すかどうかの目安）
+const inJpBox = (lat, lon) => lat >= 20 && lat <= 46 && lon >= 122 && lon <= 154;
+const SRC_NAME = {
+  gsi:'GSI Japan（国土地理院）',
+  glo:'AWS Terrain Tiles（世界標高タイル）',
+  om:'Open-Meteo（Copernicus DEM・約90m）'
+};
+const mapUrl = (lat, lon, src, z = 15) => src === 'gsi'
+  ? `https://maps.gsi.go.jp/#${z}/${lat}/${lon}/`
+  : `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=${z}/${lat}/${lon}`;
+const mapLink = (lat, lon, src, z = 15) =>
+  `Map / 地図：<a href="${mapUrl(lat, lon, src, z)}" target="_blank" rel="noopener">${src === 'gsi' ? 'GSI Maps（地理院地図）' : 'OpenStreetMap'}</a>`;
+
+async function fetchGsiElevation(lat, lon){
+  const u = `https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=${lon}&lat=${lat}&outtype=JSON`;
+  const r = await fetch(u);
+  if(!r.ok) throw new Error(T('Could not reach the GSI elevation API.', '標高APIに接続できませんでした'));
+  const j = await r.json();
+  const e = Number(j.elevation);
+  if(!Number.isFinite(e)) return null;          // 日本国外などでデータなし
+  return {elev:e, src:'gsi', label:SRC_NAME.gsi + (j.hsrc ? ' ' + esc(j.hsrc) : '')};
+}
+async function fetchWorldElevation(lat, lon){
+  const r = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lon}`);
+  if(!r.ok) throw new Error(T('Could not reach the worldwide elevation API.', '世界の標高APIに接続できませんでした'));
+  const j = await r.json();
+  const e = Array.isArray(j.elevation) ? Number(j.elevation[0]) : NaN;
+  if(!Number.isFinite(e)) throw new Error(T('No elevation data was found for this location.', 'この場所の標高データが見つかりませんでした'));
+  return {elev:e, src:'om', label:SRC_NAME.om};
+}
+// 日本なら国土地理院。日本国外・データなし・通信エラーのときは世界共通データに切り替える
+async function fetchElevation(lat, lon){
+  if(inJpBox(lat, lon)){
+    try{ const g = await fetchGsiElevation(lat, lon); if(g) return g; }catch(e){ /* 世界データへ */ }
+  }
+  return fetchWorldElevation(lat, lon);
+}
+
+$('#btnHere').addEventListener('click', async () => {
+  const out = $('#hereOut'), btn = $('#btnHere');
+  btn.disabled = true; out.innerHTML = `<p class="msg">${T('Loading…', '取得中…')}</p>`;
+  try{
+    const p = await getPos();
+    const {latitude:lat, longitude:lon, accuracy} = p.coords;
+    const g = await fetchElevation(lat, lon);
+    out.innerHTML =
+      `<div class="big">${fmt(g.elev, g.src === 'gsi' ? 1 : 0)}<small>m</small></div>` +
+      `<p class="meta">${T(`Lat ${lat.toFixed(5)} / Lon ${lon.toFixed(5)} / GPS accuracy about ±${fmt(accuracy)} m`, `緯度 ${lat.toFixed(5)} ／ 経度 ${lon.toFixed(5)} ／ 位置の誤差 約${fmt(accuracy)}m`)}</p>` +
+      `<p class="meta">${T(`Data: ${g.label}`, `データ：${g.label}`)}</p>` +
+      `<p class="meta">${mapLink(lat, lon, g.src, 17)}</p>` +
+      (g.src === 'om' ? `<p class="meta">${T('Overseas data is a ~90 m average, so it may be off by several to 10+ m.', '海外のデータは約90m四方の平均値のため、数m〜十数mずれることがあります。')}</p>` : '') +
+      `<p class="meta" id="ad-here">${T('Looking up address…', '住所を検索中…')}</p>`;
+    fillAddr('ad-here', lat, lon);
+  }catch(err){
+    out.innerHTML = `<p class="msg err">${geoMsg(err)}</p>`;
+  }finally{ btn.disabled = false; }
+});
+
+/* ---------- 標高タイル（視線方向の地形を調べる） ---------- */
+// 日本：国土地理院の標高タイル（PNG）／日本以外：AWS Terrain Tiles（Terrarium形式）
+const gsiTiles = new Map(), gloTiles = new Map();   // key -> Uint8ClampedArray | null
+let useGsi = true;
+function lonLatToTile(lon, lat, z){
+  const n = 2 ** z, s = Math.sin(rad(lat));
+  return [(lon + 180) / 360 * n, (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n];
+}
+function loadTile(cache, url, key){
+  if(cache.has(key)) return Promise.resolve();
+  return new Promise(res => {
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d', {willReadFrequently:true});
+      g.drawImage(img, 0, 0);
+      cache.set(key, g.getImageData(0, 0, 256, 256).data); res();
+    };
+    img.onerror = () => { cache.set(key, null); res(); };
+    img.src = url;
+  });
+}
+const loadGsi = (x, y) => loadTile(gsiTiles, `https://cyberjapandata.gsi.go.jp/xyz/dem_png/${DEM_Z}/${x}/${y}.png`, `${x}/${y}`);
+const loadGlo = (x, y) => loadTile(gloTiles, `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${GLO_Z}/${x}/${y}.png`, `${x}/${y}`);
+const tileKey = (lon, lat, z) => { const [fx, fy] = lonLatToTile(lon, lat, z); return `${Math.floor(fx)}/${Math.floor(fy)}`; };
+function pixelAt(cache, z, lon, lat){
+  const [fx, fy] = lonLatToTile(lon, lat, z);
+  const tx = Math.floor(fx), ty = Math.floor(fy);
+  const d = cache.get(`${tx}/${ty}`);
+  if(!d) return null;
+  const px = Math.min(255, Math.floor((fx - tx) * 256)), py = Math.min(255, Math.floor((fy - ty) * 256));
+  return {d, i:(py * 256 + px) * 4};
+}
+function gsiAt(lon, lat){                       // 取れないときは undefined
+  if(!useGsi) return undefined;
+  const q = pixelAt(gsiTiles, DEM_Z, lon, lat);
+  if(!q) return undefined;
+  const {d, i} = q;
+  if(d[i + 3] === 0) return 0;                  // データなし（海など）
+  const v = d[i] * 65536 + d[i + 1] * 256 + d[i + 2];
+  if(v === 8388608) return 0;                   // 無効値
+  return (v < 8388608 ? v : v - 16777216) * 0.01;
+}
+function gloAt(lon, lat){                       // 取れないときは undefined
+  const q = pixelAt(gloTiles, GLO_Z, lon, lat);
+  if(!q) return undefined;
+  const {d, i} = q;
+  return Math.max(0, d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768);   // 海の水深は0mとして扱う
+}
+// 日本のタイルがあればそれを優先し、なければ世界タイルを使う
+function elevAt(lon, lat){
+  const g = gsiAt(lon, lat);
+  if(g !== undefined) return {h:g, src:'gsi'};
+  const w = gloAt(lon, lat);
+  if(w !== undefined) return {h:w, src:'glo'};
+  return null;
+}
+function dest(lat, lon, brg, dist){
+  const p1 = rad(lat), l1 = rad(lon), t = rad(brg), dl = dist / R_EARTH;
+  const p2 = Math.asin(Math.sin(p1) * Math.cos(dl) + Math.cos(p1) * Math.sin(dl) * Math.cos(t));
+  const l2 = l1 + Math.atan2(Math.sin(t) * Math.sin(dl) * Math.cos(p1), Math.cos(dl) - Math.sin(p1) * Math.sin(p2));
+  return {lat: deg(p2), lon: ((deg(l2) + 540) % 360) - 180};
+}
+function distM(a, b){
+  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+  const h = Math.sin(dLat/2)**2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon/2)**2;
+  return 2 * R_EARTH * Math.asin(Math.sqrt(h));
+}
+
+function scanRay(lat, lon, eye, brg, pitchRad){
+  let hit = null, ridge = null, maxAng = -Infinity;
+  for(let d = 200; d <= MAX_D; d += STEP){
+    const p = dest(lat, lon, brg, d);
+    const e = elevAt(p.lon, p.lat);
+    if(e === null) continue;
+    const h = e.h;
+    const app = h - (1 - REFRACT) * d * d / (2 * R_EARTH);   // 地球の丸みと大気差を考慮した見かけの高さ
+    const ang = Math.atan2(app - eye, d);
+    if(ang > maxAng){ maxAng = ang; ridge = {d, h, lat:p.lat, lon:p.lon, ang:deg(ang), brg, src:e.src}; }
+    if(!hit && app >= eye + d * Math.tan(pitchRad)) hit = {d, h, lat:p.lat, lon:p.lon, brg, src:e.src};
+  }
+  return {hit, ridge};
+}
+
+async function measure(brg, pitch, pos){
+  const out = $('#camOut');
+  out.innerHTML = `<p class="msg">${T('Calculating terrain…', '地形を計算中…')}</p>`;
+  try{
+    const {lat, lon} = pos;
+    const offsets = [-4,-3,-2,-1,0,1,2,3,4];
+    if(gsiTiles.size > 250) gsiTiles.clear();     // メモリ節約
+    if(gloTiles.size > 250) gloTiles.clear();
+    const rayPts = [];
+    for(const o of offsets){
+      for(let d = 0; d <= MAX_D; d += STEP) rayPts.push(dest(lat, lon, (brg + o + 360) % 360, d));
+    }
+    // ① 観測地点が日本の標高タイルにあるか確認（なければ世界タイルだけを使う）
+    useGsi = false;
+    if(inJpBox(lat, lon)){
+      const [fx, fy] = lonLatToTile(lon, lat, DEM_Z);
+      await loadGsi(Math.floor(fx), Math.floor(fy));
+      useGsi = !!gsiTiles.get(`${Math.floor(fx)}/${Math.floor(fy)}`);
+    }
+    // ② 日本のタイルを先読み
+    if(useGsi){
+      const needG = new Set(rayPts.map(p => tileKey(p.lon, p.lat, DEM_Z)));
+      await Promise.all([...needG].map(k => { const [x, y] = k.split('/'); return loadGsi(+x, +y); }));
+    }
+    // ③ 日本のタイルで取れなかった地点は世界タイルで補う
+    const needW = new Set();
+    rayPts.forEach(p => { if(gsiAt(p.lon, p.lat) === undefined) needW.add(tileKey(p.lon, p.lat, GLO_Z)); });
+    await Promise.all([...needW].map(k => { const [x, y] = k.split('/'); return loadGlo(+x, +y); }));
+
+    const e0 = elevAt(lon, lat);
+    if(e0 === null) throw new Error(T('Could not get elevation data for this location (possibly a network error).', 'この場所の標高データを取得できませんでした（通信エラーの可能性があります）'));
+    const h0 = e0.h;
+    const eye = h0 + 1.5;
+
+    const rays = offsets.map(o => scanRay(lat, lon, eye, (brg + o + 360) % 360, rad(pitch)));
+    const center = rays[4];
+
+    // 稜線上の候補：視線の仰角に近い順
+    const cands = [];
+    rays.forEach(r => {
+      if(!r.ridge || r.ridge.d < 500) return;
+      if(cands.some(c => distM(c, r.ridge) < 600)) return;
+      cands.push(r.ridge);
+    });
+    cands.sort((a, b) => Math.abs(a.ang - pitch) - Math.abs(b.ang - pitch));
+
+    const pitchTxt = `${pitch >= 0 ? '+' : ''}${fmt(pitch,1)}°`;
+    let html = '';
+    if(center.hit){
+      const h = center.hit;
+      html += `<div class="hit"><p class="meta">${T('Where the crosshair landed', '十字が当たった地点')}</p>` +
+        `<div class="big">${fmt(h.h)}<small>m</small></div>` +
+        `<p class="peak" id="nm-hit">${T('Looking up peak name…', '山名を検索中…')}</p>` +
+        `<p class="meta" id="ad-hit">${T('Looking up address…', '住所を検索中…')}</p>` +
+        `<p class="meta">${T(`About ${fmt(h.d/1000,1)} km away / Bearing ${fmt(brg)}° (${dirEn(brg)}) / Pitch ${pitchTxt}`, `ここから約${fmt(h.d/1000,1)}km先 ／ 方位 ${fmt(brg)}°（${dirJa(brg)}）／ 仰角 ${pitchTxt}`)}</p>` +
+        `<p class="meta">${mapLink(h.lat, h.lon, h.src)}</p></div>`;
+    }else{
+      html += `<div class="hit"><p class="msg">${T('Within 50 km, your line of sight did not hit any terrain (you are looking at the sky). See the ridge candidates below.', '十字の方向では、50km以内に視線が地形に当たりませんでした（空を向いています）。下の稜線の候補を参考にしてください。')}</p></div>`;
+    }
+    if(cands.length){
+      html += `<div class="hit"><p class="meta">${T('High points along the ridge at a similar angle (searched ±4° in bearing)', 'この方向の稜線で、仰角が近い高い地点（方位±4°を探索）')}</p>` +
+        cands.slice(0, 3).map((c, i) =>
+          `<div class="cand-item"><div class="big mid">${fmt(c.h)}<small>m</small></div>` +
+          `<p class="peak" id="nm-c${i}">${T('Looking up peak name…', '山名を検索中…')}</p>` +
+          `<p class="meta" id="ad-c${i}">${T('Looking up address…', '住所を検索中…')}</p>` +
+          `<p class="meta">${T(`About ${fmt(c.d/1000,1)} km away / Bearing ${fmt(c.brg)}° / Angle up ${fmt(c.ang,1)}°`, `約${fmt(c.d/1000,1)}km先 ／ 方位${fmt(c.brg)}° ／ 見上げ角${fmt(c.ang,1)}°`)}</p>` +
+          `<p class="meta">${mapLink(c.lat, c.lon, c.src)}</p></div>`).join('') +
+        `</div>`;
+    }
+    const srcs = new Set([e0.src]);
+    if(center.hit) srcs.add(center.hit.src);
+    cands.slice(0, 3).forEach(c => srcs.add(c.src));
+    const srcNames = [...srcs].map(k => SRC_NAME[k]).join(', ');
+    const h0txt = fmt(h0, e0.src === 'gsi' ? 1 : 0);
+    html += `<p class="meta" id="ad-obs" style="margin-top:12px">${T('Looking up address…', '住所を検索中…')}</p>` +
+      `<p class="meta">${T(`Your elevation: ${h0txt} m (eye height +1.5 m). The compass can be off and point at a different mountain, so check the position on the map.`, `標高 ${h0txt}m（目の高さ+1.5m）。方位センサーの誤差で別の山を指すことがあります。地図で位置を確認してください。`)}</p>` +
+      `<p class="meta">${T(`Elevation data: ${srcNames}.` + (srcs.has('glo') ? ' Overseas data is coarser than Japan’s, so summits may read a few to 10+ m low.' : ''),
+                          `標高データ：${srcNames}。` + (srcs.has('glo') ? '海外のデータは日本より粗く、山頂が数m〜十数m低く出ることがあります。' : ''))}</p>`;
+    out.innerHTML = html;
+    const pts = [];
+    if(center.hit) pts.push({lat:center.hit.lat, lon:center.hit.lon, nameId:'nm-hit'});
+    cands.slice(0, 3).forEach((c, i) => pts.push({lat:c.lat, lon:c.lon, nameId:'nm-c' + i}));
+    lookupNames(pts);
+    fillAddr('ad-obs', lat, lon, 'Your position / 観測地点：');
+    if(center.hit) fillAddr('ad-hit', center.hit.lat, center.hit.lon);
+    cands.slice(0, 3).forEach((c, i) => fillAddr('ad-c' + i, c.lat, c.lon));
+  }catch(err){
+    out.innerHTML = `<p class="msg err">${(err && err.message) || T('The calculation failed.', '計算に失敗しました')}</p>`;
+  }
+}
+
+/* ---------- 住所（国土地理院 逆ジオコーダ） ---------- */
+async function gsiAddr(lat, lon){
+  try{
+    const r = await fetch(`https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=${lat}&lon=${lon}`);
+    const res = (await r.json()).results;
+    if(!res || !res.muniCd) return '';
+    const code = String(res.muniCd);
+    const M = (window.GSI && GSI.MUNI_ARRAY) || {};
+    const ent = M[code] || M[code.padStart(5, '0')] || M[code.replace(/^0+/, '')];
+    const p = ent ? ent.split(',') : [];
+    const muni = p.length >= 4 ? p[1] + p[3] : '';
+    return muni + (res.lv01Nm || '');
+  }catch(e){ return ''; }
+}
+async function worldAddr(lat, lon){            // 失敗したときは null
+  try{
+    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=ja`);
+    if(!r.ok) return null;
+    const j = await r.json();
+    return [j.countryName, j.principalSubdivision, j.city || j.locality].filter(Boolean).join(' ');
+  }catch(e){ return null; }
+}
+async function fillAddr(id, lat, lon, prefix = 'Address / 住所：'){
+  const el = document.getElementById(id); if(!el) return;
+  let addr = inJpBox(lat, lon) ? await gsiAddr(lat, lon) : '';
+  if(!addr) addr = await worldAddr(lat, lon);
+  el.innerHTML = esc(prefix) + (addr === null ? 'Could not load / 取得できませんでした'
+    : (addr ? esc(addr) : 'None (mountains, sea, etc.) / 該当なし（山中・海上など）'));
+}
+
+/* ---------- 山名（OpenStreetMapの山頂データ） ---------- */
+async function lookupNames(points){
+  if(!points.length) return;
+  const q = '[out:json][timeout:20];(' + points.map(p =>
+    `node(around:1500,${p.lat.toFixed(5)},${p.lon.toFixed(5)})["natural"="peak"]["name"];`).join('') + ');out;';
+  let els = null;
+  try{
+    const r = await fetch('https://overpass-api.de/api/interpreter', {
+      method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'data=' + encodeURIComponent(q)});
+    els = (await r.json()).elements || [];
+  }catch(e){ els = null; }
+  points.forEach(p => {
+    const el = document.getElementById(p.nameId); if(!el) return;
+    if(!els){ el.innerHTML = 'Could not load the peak name / 山名を取得できませんでした'; el.style.fontWeight = 400; return; }
+    let best = null, bd = Infinity;
+    els.forEach(e => { const d = distM(p, {lat:e.lat, lon:e.lon}); if(d < bd){ bd = d; best = e; } });
+    if(best){
+      const nm = best.tags['name:ja'] || best.tags.name, en = best.tags['name:en'];
+      el.innerHTML = 'Nearby peak / 付近の山：' + esc(nm) + (en && en !== nm ? ` (${esc(en)})` : '') +
+        (bd > 300 ? ` — about ${fmt(bd)} m from that summit / 約${fmt(bd)}m離れた山頂` : '');
+    }else{
+      el.innerHTML = 'No peak name registered nearby / 近くに山名の登録がありません'; el.style.fontWeight = 400;
+    }
+  });
+}
+
+/* ---------- カメラとセンサー ---------- */
+let stream = null, headingOffset = 0, live = {heading:null, pitch:null};
+let sx = null, sy = null, sp = null;
+
+function updateHud(){
+  if(live.heading === null) return;
+  const h = (live.heading + headingOffset + 360) % 360;
+  $('#hudHead').textContent = `Heading ${fmt(h)}° ${dirName(h)}`;
+  $('#hudPitch').textContent = `Pitch（仰角）${live.pitch >= 0 ? '+' : ''}${fmt(live.pitch,1)}°`;
+}
+function onOrient(e){
+  if(e.beta === null || e.beta === undefined) return;
+  const A = rad(e.alpha || 0), B = rad(e.beta), G = rad(e.gamma || 0);
+  // 背面カメラが向いている方向ベクトル（東・北・上）
+  const fx = -(Math.cos(A) * Math.sin(G) + Math.sin(A) * Math.sin(B) * Math.cos(G));
+  const fy = -(Math.sin(A) * Math.sin(G) - Math.cos(A) * Math.sin(B) * Math.cos(G));
+  const fz = -Math.cos(B) * Math.cos(G);
+  let heading = (deg(Math.atan2(fx, fy)) + 360) % 360;
+  if(typeof e.webkitCompassHeading === 'number') heading = e.webkitCompassHeading;   // iOS
+  const pitch = deg(Math.asin(Math.max(-1, Math.min(1, fz))));
+  const x = Math.sin(rad(heading)), y = Math.cos(rad(heading));
+  if(sx === null){ sx = x; sy = y; sp = pitch; }
+  else{ sx += (x - sx) * .15; sy += (y - sy) * .15; sp += (pitch - sp) * .2; }
+  live.heading = (deg(Math.atan2(sx, sy)) + 360) % 360;
+  live.pitch = sp;
+  updateHud();
+}
+
+let sensorsOn = false;
+async function startSensors(){
+  if(sensorsOn) return;
+  // iOS はユーザー操作中にセンサー許可が必要
+  if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
+    const r = await DeviceOrientationEvent.requestPermission();
+    if(r !== 'granted') throw new Error(T('Motion sensor access was not allowed. You can still measure by entering values.', 'モーションセンサーの利用が許可されませんでした。数値入力でも測れます。'));
+  }
+  const evName = ('ondeviceorientationabsolute' in window) ? 'deviceorientationabsolute' : 'deviceorientation';
+  window.addEventListener(evName, onOrient, true);
+  sensorsOn = true;
+}
+
+// カメラが許可されていないときの案内（ブラウザは設定画面を直接開けないため、端末とブラウザに合わせた手順を表示）
+function showCamHelp(){
+  $('#camHelp').innerHTML =
+    `<div class="hit"><p class="msg">${T('<strong>Camera permission is needed.</strong> Browsers cannot open settings for you, so try one of these:', '<strong>カメラの許可が必要です。</strong>ブラウザからは設定画面を直接開けないため、次のどちらかをお試しください。')}</p>` +
+    `<ol class="cand">` +
+    `<li>${T('Open this site’s settings from near the address bar (lock or settings icon, “ぁあ”, or the “…” menu) and allow Camera.', 'ブラウザのアドレスバー付近（鍵や設定のアイコン、「ぁあ」、「…」メニューなど）から、このサイトの設定を開き、「カメラ」を許可にする。')}</li>` +
+    `<li>${T('If you cannot find it, open your phone’s Settings app, choose your browser, and allow Camera.', '見つからないときは、スマホの「設定」アプリでお使いのブラウザを選び、「カメラ」を許可にする。')}</li>` +
+    `</ol>` +
+    `<div class="row" style="margin-top:10px"><button id="btnReload">${T('I changed the setting — reload', '設定を変えたので再読み込み')}</button></div>` +
+    `<p class="meta" style="margin-top:8px">${T('If this is hard, you can use “Measure without camera” above.', '設定が難しいときは、上の「カメラなしで測る」もお使いいただけます。')}</p></div>`;
+  $('#btnReload').addEventListener('click', () => location.reload());
+}
+if(navigator.permissions && navigator.permissions.query){
+  navigator.permissions.query({name:'camera'}).then(s => {
+    if(s.state === 'denied') showCamHelp();
+    s.onchange = () => {
+      if(s.state === 'granted'){
+        $('#camHelp').innerHTML = `<p class="msg">${T('Camera allowed. Tap “Start camera”.', 'カメラが許可されました。「カメラを開始」を押してください。')}</p>`;
+        $('#btnCam').disabled = false;
+      }
+    };
+  }).catch(() => {});
+}
+
+// カメラなしモード：スマホの背面を山に向け、センサーの値だけで測る
+$('#btnNoCam').addEventListener('click', async () => {
+  try{
+    await startSensors();
+    $('#ph').innerHTML = T('No-camera mode: point the back of your phone at the summit and tap “Measure here”.', 'カメラなしモード：スマホの背面を山頂に向けて「ここを測る」を押してください。');
+    $('#btnMeasure').disabled = false;
+    $('#camOut').innerHTML = '';
+  }catch(err){
+    $('#camOut').innerHTML = `<p class="msg err">${(err && err.message) || T('Could not start the sensors.', 'センサーを開始できませんでした')}</p>`;
+  }
+});
+
+$('#btnCam').addEventListener('click', async () => {
+  const btn = $('#btnCam'), out = $('#camOut');
+  btn.disabled = true;
+  try{
+    await startSensors();
+
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      throw Object.assign(new Error('insecure'), {name:'InsecureContext'});
+    }
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false});
+    }catch(e1){
+      if(e1 && (e1.name === 'NotAllowedError' || e1.name === 'SecurityError')) throw e1;
+      stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false});   // 条件を外して再試行
+    }
+    const v = $('#cam');
+    v.setAttribute('playsinline', ''); v.muted = true;
+    v.srcObject = stream;
+    await v.play();
+    $('#ph').style.display = 'none';
+    $('#btnMeasure').disabled = false;
+    btn.innerHTML = T('Camera on', 'カメラ動作中');
+    out.innerHTML = '';
+  }catch(err){
+    btn.disabled = false;
+    const n = err && err.name;
+    if(n === 'NotAllowedError') showCamHelp();
+    const why = n === 'NotAllowedError' ? T('Camera access is not allowed.', 'カメラの利用が許可されていません。')
+      : n === 'InsecureContext' ? T('The camera cannot be used on this page. Open the HTTPS URL directly in Edge (opening the file directly will not work).', 'このページではカメラを使えません。HTTPSで公開したURLをEdgeで直接開いてください（ファイルを直接開く方法では動きません）。')
+      : n === 'NotFoundError' ? T('No camera was found.', 'カメラが見つかりませんでした。')
+      : n === 'NotReadableError' ? T('Another app seems to be using the camera. Close it and try again.', '他のアプリがカメラを使用中のようです。閉じてから再試行してください。')
+      : (err && err.message) || T('Could not start the camera.', 'カメラを開始できませんでした');
+    out.innerHTML = `<p class="msg err">${why}${n ? `（${n}）` : ''}</p>`;
+  }
+});
+
+$('#btnMeasure').addEventListener('click', async () => {
+  if(live.heading === null){
+    $('#camOut').innerHTML = `<p class="msg err">${T('No compass reading yet. Move your phone a little and try again.', '方位センサーの値がまだ取れていません。端末を少し動かしてから、もう一度お試しください。')}</p>`;
+    return;
+  }
+  const brg = (live.heading + headingOffset + 360) % 360, pitch = live.pitch;
+  const btn = $('#btnMeasure'); btn.disabled = true;
+  try{
+    $('#camOut').innerHTML = `<p class="msg">${T('Getting your location…', '現在地を取得中…')}</p>`;
+    const p = await getPos();
+    await measure(brg, pitch, {lat:p.coords.latitude, lon:p.coords.longitude});
+  }catch(err){
+    $('#camOut').innerHTML = `<p class="msg err">${geoMsg(err)}</p>`;
+  }finally{ btn.disabled = false; }
+});
+
+$('#btnManual').addEventListener('click', async () => {
+  const brg = parseFloat($('#inBrg').value), pit = parseFloat($('#inPit').value);
+  if(!Number.isFinite(brg) || !Number.isFinite(pit)){
+    $('#camOut').innerHTML = `<p class="msg err">${T('Enter both bearing and angle as numbers.', '方位と仰角を数値で入力してください。')}</p>`; return;
+  }
+  try{
+    $('#camOut').innerHTML = `<p class="msg">${T('Getting your location…', '現在地を取得中…')}</p>`;
+    const p = await getPos();
+    await measure(((brg % 360) + 360) % 360, pit, {lat:p.coords.latitude, lon:p.coords.longitude});
+  }catch(err){
+    $('#camOut').innerHTML = `<p class="msg err">${geoMsg(err)}</p>`;
+  }
+});
+
+document.querySelectorAll('[data-off]').forEach(b => b.addEventListener('click', () => {
+  headingOffset += Number(b.dataset.off);
+  $('#offVal').textContent = headingOffset; updateHud();
+}));
+$('#offReset').addEventListener('click', () => { headingOffset = 0; $('#offVal').textContent = 0; updateHud(); });
+</script>
+<script src="../site-navigation.js"></script>
+<script src="../emj-puzzle-share.js"></script>
+<script src="../page-parallax.js"></script>
+</body>
+</html>
