@@ -35,6 +35,7 @@ button{
   font:inherit; font-weight:600; background:var(--accent); color:var(--accent-ink);
   border:0; border-radius:6px; padding:12px 16px; min-height:44px; cursor:pointer;
 }
+.puzzle-share-buttons button{min-height:28px}
 button.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:500; padding:8px 12px; min-height:40px}
 button:disabled{opacity:.5}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
@@ -75,6 +76,8 @@ button.ghost .ja{color:var(--sub); opacity:1}
 .err .ja{color:inherit; opacity:.9}
 .cov ul{margin:6px 0 0; padding-left:1.2em}
 .cov li{margin:0 0 10px}
+#h-cov .en,#h-cov .ja{display:inline}
+#h-cov .ja{margin-left:.4em}
 footer .ja{margin-top:6px}
 </style>
 </head>
@@ -159,9 +162,10 @@ footer .ja{margin-top:6px}
 </section>
 
 <footer>
-  <p>Designed &amp; Developed by Eighty's Mind Judgement<br>℗ 2025 - 2026 Eighty's Mind Judgement<br>© 2025 - 2026 Eighty's Mind Judgement<br>Based in Japan | Active since November 8, 2025</p>
-  <p class="footer-sitemap"><a href="../tools.html">TOOLS</a> | <a href="../sitemap.html">SITEMAP</a></p>
   <span class="en">Elevation data: GSI Japan (elevation API and tiles) in Japan; Open-Meteo (Copernicus DEM) and AWS Terrain Tiles elsewhere. Peak names: OpenStreetMap contributors (estimated from nearby summits, so a different peak may appear). Addresses: GSI Japan; BigDataCloud elsewhere. Values are for reference only. For hiking or other safety decisions, check topographic maps and official information.</span><span class="ja" lang="ja">標高データ：日本は国土地理院（標高API・標高タイル）、海外はOpen-Meteo（Copernicus DEM）とAWS Terrain Tiles。山名：OpenStreetMap contributors（付近の山頂データから推定するため、違う山名が出ることがあります）。住所：国土地理院、海外はBigDataCloud。表示値は参考値です。登山などの判断には、地形図や公式の情報をご確認ください。</span>
+
+  <p>Designed &amp; Developed by Eighty's Mind Judgement<br>℗ 2025 - 2026 Eighty's Mind Judgement<br>© 2025 - 2026 Eighty's Mind Judgement<br>Based in Japan | Active since November 8, 2025</p>
+<p class="footer-sitemap"><a href="../tools.html">TOOLS</a> | <a href="../sitemap.html">SITEMAP</a></p>
 </footer>
 </main>
 
