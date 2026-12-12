@@ -24,6 +24,8 @@ iframe{width:100%;height:70vh;margin-top:14px;border:1px solid var(--line)}
 <label>アクセストークン<input id="token" type="password" autocomplete="off"></label>
 </details>
 <label>タイトル<input id="title"></label>
+<label>URL用の英語キーワード<input id="slug" autocapitalize="off" autocomplete="off" placeholder="例：japan-condo-future"></label>
+<small>SEO（検索対策）では、記事のタイトルが最も影響するので、キーワードを入れた分かりやすいタイトルにする。ファイル名にもキーワードを入れた方がよい（英単語2〜5個をハイフンでつなぐ。効果は小さめ）。公開後のファイル名は変えない（リンクが切れる）。</small>
 <label>日付<input id="date" type="date"></label>
 <label>カテゴリー<input id="cat" value="GENERAL"></label>
 <label>概要（一覧に出る短い文）<textarea id="desc" rows="2"></textarea></label>
@@ -36,7 +38,7 @@ iframe{width:100%;height:70vh;margin-top:14px;border:1px solid var(--line)}
 
 <script>
 const $=id=>document.getElementById(id);
-const keys=['repo','token','title','date','cat','desc','body','num'];
+const keys=['repo','token','title','slug','date','cat','desc','body','num'];
 keys.forEach(k=>{
   try{const v=localStorage.getItem('emj-post-'+k);if(v!==null)$(k).value=v}catch(e){}
   $(k).addEventListener('input',()=>{try{localStorage.setItem('emj-post-'+k,$(k).value)}catch(e){}});
@@ -166,11 +168,18 @@ $('send').onclick=async()=>{
     const head=(await api('/git/ref/heads/'+branch)).object.sha;
     const tree=(await api('/git/commits/'+head)).tree.sha;
     const files=await api('/contents/blog?ref='+head).catch(e=>{if(e.status===404)return[];throw e});
-    const used=files.map(f=>+(f.name.match(/^article-(\d+)\.html$/)||[])[1]||0);
+    const used=files.map(f=>+(f.name.match(/^article-(\d+)(?:-[a-z0-9-]+)?\.html$/)||[])[1]||0);
     const given=+$('num').value;
     const n=given||Math.max(0,...used)+1;
-    const path=`blog/article-${String(n).padStart(3,'0')}.html`;
-    if(given&&used.includes(n)&&!confirm(path+' を上書きしますか？'))throw Error('中止しました。');
+    // SEO対策：新しい記事は「番号-英語キーワード.html」。公開済みの番号は、リンクが切れないよう元のファイル名のまま上書き
+    const old=given?files[used.indexOf(n)]:undefined;
+    const slug=$('slug').value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    if(!old&&!slug){
+      if($('slug').value.trim())throw Error('URL用のキーワードは半角の英数字で入力してください。');
+      if(!confirm('URL用キーワードが空欄です。番号だけのファイル名で公開しますか？'))throw Error('中止しました。');
+    }
+    const path=old?`blog/${old.name}`:`blog/article-${String(n).padStart(3,'0')}${slug?'-'+slug:''}.html`;
+    if(old&&!confirm(path+' を上書きしますか？'))throw Error('中止しました。');
     const raw=(await api('/contents/blog.html?ref='+head)).content;
     const list=new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/\n/g,'')),c=>c.charCodeAt(0)));
     const eol=list.includes('\r\n')?'\r\n':'\n';
@@ -189,7 +198,7 @@ const reset=document.createElement('button');
 reset.type='button';reset.textContent='新しい記事（入力を消す）';
 reset.onclick=()=>{
   if(!confirm('入力内容を消しますか？'))return;
-  ['title','desc','body','num','date'].forEach(k=>{try{localStorage.removeItem('emj-post-'+k)}catch(e){}});
+  ['title','slug','desc','body','num','date'].forEach(k=>{try{localStorage.removeItem('emj-post-'+k)}catch(e){}});
   location.reload();
 };
 document.body.append(reset);
