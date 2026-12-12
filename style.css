@@ -148,6 +148,11 @@ main [role="textbox"] {
     background-size: 100% 100%, 100% auto;
 }
 
+/* Blog articles use the solid site background so body text stays easy to read. */
+.blog-article-page::before {
+    display: none;
+}
+
 @media (max-width: 767px) {
     .home-page::before,
     .biography-page::before,
