@@ -48,6 +48,16 @@ if(!$('token').value)$('setup').open=true;
 
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
+// 本文のURLをリンクにする（[表示名](URL) の形にも対応）
+function link(html){
+  return html.replace(/\[([^\]\n<]+)\]\((https?:\/\/(?:[^\s()<]|\([^\s()<]*\))+)\)|https?:\/\/(?:(?!&(?:lt|gt|quot);)[\w\-.~:\/?#\[\]@!$&'()*+,;=%])+/g,(m,name,url)=>{
+    if(url)return `<a href="${url}">${name}</a>`;
+    let u=m.replace(/[.,;:!?']+$/,'');
+    while(u.endsWith(')')&&u.split(')').length>u.split('(').length)u=u.slice(0,-1);
+    return `<a href="${u}">${u}</a>`+m.slice(u.length);
+  });
+}
+
 function toHtml(text){
   return text.replace(/\r/g,'').split(/\n\s*\n/).map(block=>{
     const out=[];let para=[],list=[],rows=[];
@@ -65,7 +75,7 @@ function toHtml(text){
       else if(/^\|.*\|$/.test(l)){if(para.length||list.length)flush();if(!/^[|\s:-]+$/.test(l))rows.push(l.slice(1,-1).split('|').map(c=>c.trim()))}
       else{if(list.length||rows.length)flush();para.push(l)}
     }
-    flush();return out.join('\n');
+    flush();return link(out.join('\n'));
   }).join('\n');
 }
 
@@ -87,6 +97,7 @@ const page=d=>`<!DOCTYPE html>
     <meta name="description" content="${d.desc}">
     <title>${d.title} | BLOG | Eighty's Mind Judgement</title>
     <link rel="stylesheet" href="../style.css">
+    <style>.blog-article-body a,.blog-article-body a:visited{color:#fff;text-decoration:underline;overflow-wrap:anywhere}</style>
 </head>
 <body class="blog-article-page">
     <header>
