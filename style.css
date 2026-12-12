@@ -148,6 +148,13 @@ main [role="textbox"] {
     background-size: 100% 100%, 100% auto;
 }
 
+/* Darken the blog listing image to improve text contrast. */
+.blog-page::before {
+    background-image:
+        linear-gradient(rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0.84)),
+        var(--page-background-image);
+}
+
 /* Blog articles use the solid site background so body text stays easy to read. */
 .blog-article-page::before {
     display: none;
