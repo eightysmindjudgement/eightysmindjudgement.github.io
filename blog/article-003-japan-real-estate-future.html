@@ -6,13 +6,22 @@
     <meta name="description" content="日本のマンションが直面する課題を考察する。マンションという身近な存在から、現代日本の社会構造が見える。">
     <title>マンション所有の漠然とした不安 | BLOG | Eighty's Mind Judgement</title>
     <link rel="stylesheet" href="../style.css">
-    <style>.blog-article-body a,.blog-article-body a:visited{color:#fff;text-decoration:underline;overflow-wrap:anywhere}</style>
+    <link rel="stylesheet" href="../puzzle-sharing.css">
 </head>
 <body class="blog-article-page">
     <header>
         <a href="../index.html" aria-label="Home"><img src="../EMJ_logo2026.png" alt="Eighty's Mind Judgement"></a>
         <p class="site-name">Eighty's Mind Judgement Official Website<br><small><span>エイティズマインドジャッジメント</span> <span>オフィシャルウェブサイト</span></small></p>
         <p>WORKING PEOPLE'S HEAVY METAL</p>
+        <div class="puzzle-sharing" role="group" aria-label="Share this page" data-share-url="https://eightysmindjudgement.github.io/blog.html" data-share-title="BLOG | Eighty's Mind Judgement" data-share-text="Eighty's Mind Judgement official blog">
+            <div class="puzzle-share-buttons">
+                <button type="button" id="puzzle-link-copy" aria-label="Copy page link" title="Copy page link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 3 2h2"/></svg></button>
+                <button type="button" id="puzzle-share" aria-label="Share this page" title="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+                <button type="button" id="puzzle-qr-toggle" aria-label="Show QR code" title="Show QR code" aria-haspopup="dialog" aria-expanded="false" aria-controls="puzzle-qr-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3h-4v4h4M14 20v1"/></svg></button>
+            </div>
+            <p id="puzzle-share-status" role="status" aria-live="polite"></p><div id="puzzle-copy-fallback" hidden><label for="puzzle-share-url">Copy this URL</label><input id="puzzle-share-url" type="url" readonly spellcheck="false"></div>
+            <dialog id="puzzle-qr-panel" aria-labelledby="puzzle-qr-title"><div class="puzzle-qr-heading"><h2 id="puzzle-qr-title">QR CODE</h2><button type="button" id="puzzle-qr-close" aria-label="Close">×</button></div><canvas id="puzzle-qr" width="246" height="246" role="img" aria-label="QR code for this page"></canvas><a href="https://eightysmindjudgement.github.io/blog.html">https://eightysmindjudgement.github.io/blog.html</a></dialog>
+        </div>
     </header>
     <nav>
         <a href="../index.html">HOME</a>
@@ -74,14 +83,30 @@
 <tr><td style="padding:4px 10px;border:1px solid">同、20年後の見通し</td><td style="padding:4px 10px;border:1px solid">約503.7万戸</td></tr>
 <tr><td style="padding:4px 10px;border:1px solid">修繕積立金が不足（2023年度）</td><td style="padding:4px 10px;border:1px solid">36.6%</td></tr>
 </table></div>
+
+<style>
+.reference-links a,
+.reference-links a:link,
+.reference-links a:visited {
+    color: #FFFFFF !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+.reference-links a:hover {
+    color: #66D9EF !important;
+}
+</style>
+
 <h2>情報源・参考資料</h2>
+<ul class="reference-links">
 <ul>
-<li><a href="https://www.soumu.go.jp/main_content/001096709.pdf">総務省統計局「令和7年国勢調査 人口等基本集計結果」</a></li>
-<li><a href="https://www.mlit.go.jp/jutakukentiku/house/content/002027585.pdf">国土交通省「マンションに関する基礎データ」関連資料</a></li>
-<li><a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/machidukuri/toshi/compact/compact2022.files/shiryou2.pdf">高松市「全国のマンションストックの状況（国土交通省資料を基に作成）」</a></li>
-<li><a href="https://www.mlit.go.jp/report/press/house03_hh_000210.html">国土交通省「令和5年度マンション総合調査結果」</a></li>
-<li><a href="https://www.mlit.go.jp/policy/shingikai/content/001844145.pdf">国土交通省「マンション政策の検討資料」</a></li>
-<li><a href="https://www.mlit.go.jp/jutakukentiku/house/content/002014765.pdf">国土交通省「区分所有法等の改正法の施行について（技術的助言）」</a></li>
+<li><a href="https://www.soumu.go.jp/main_content/001096709.pdf" target="_blank" rel="noopener">総務省統計局「令和7年国勢調査 人口等基本集計結果」</a></li>
+<li><a href="https://www.mlit.go.jp/jutakukentiku/house/content/002027585.pdf" target="_blank" rel="noopener">国土交通省「マンションに関する基礎データ」関連資料</a></li>
+<li><a href="https://www.city.takamatsu.kagawa.jp/kurashi/shinotorikumi/machidukuri/toshi/compact/compact2022.files/shiryou2.pdf" target="_blank" rel="noopener">高松市「全国のマンションストックの状況（国土交通省資料を基に作成）」</a></li>
+<li><a href="https://www.mlit.go.jp/report/press/house03_hh_000210.html" target="_blank" rel="noopener">国土交通省「令和5年度マンション総合調査結果」</a></li>
+<li><a href="https://www.mlit.go.jp/policy/shingikai/content/001844145.pdf" target="_blank" rel="noopener">国土交通省「マンション政策の検討資料」</a></li>
+<li><a href="https://www.mlit.go.jp/jutakukentiku/house/content/002014765.pdf" target="_blank" rel="noopener">国土交通省「区分所有法等の改正法の施行について（技術的助言）」</a></li>
 </ul>
             </div>
             <nav class="blog-article-links" aria-label="Blog navigation">
@@ -96,5 +121,6 @@
     </footer>
     <script src="../site-navigation.js" defer></script>
     <script src="../page-parallax.js" defer></script>
+    <script src="../emj-puzzle-share.js" defer></script>
 </body>
 </html>
