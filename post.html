@@ -29,8 +29,17 @@ iframe{width:100%;height:70vh;margin-top:14px;border:1px solid var(--line)}
 <label>日付<input id="date" type="date"></label>
 <label>カテゴリー<input id="cat" value="GENERAL"></label>
 <label>概要（一覧に出る短い文）<textarea id="desc" rows="2"></textarea></label>
-<label>本文<textarea id="body" rows="14" placeholder="空行で段落を分けます&#10;## 見出し&#10;### 小見出し&#10;- 箇条書き&#10;| 項目 | 数値 |"></textarea></label>
+<label>本文<textarea id="body" rows="14" placeholder="空行で段落を分けます&#10;## 見出し&#10;### 小見出し&#10;- 箇条書き&#10;| 項目 | 数値 |&#10;[表示する文字](https://リンク先)&#10;※記号とかっこは半角で入力"></textarea></label>
+<small style="display:block;white-space:pre-line"><strong>記入ルール</strong>
+空行で段落を分けます
+## 見出し
+### 小見出し
+- 箇条書き
+| 項目 | 数値 |
+[表示する文字](https://リンク先)
+※記号とかっこは半角で入力</small>
 <label>記事番号（空欄なら新しい番号）<input id="num" type="number" min="1" inputmode="numeric"></label>
+<small>投稿済みの記事番号を入力すれば、その記事を上書きできます（入力欄の内容に丸ごと置き換わり、ファイル名は変わりません）。</small>
 <button id="preview" type="button">プレビュー</button>
 <iframe id="frame" hidden title="プレビュー"></iframe>
 <button id="send" type="button">GitHubに公開する</button>
