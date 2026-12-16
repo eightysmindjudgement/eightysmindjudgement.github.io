@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-15T11:57:19.034Z",
+  "updatedAt": "2026-12-16T07:20:51.455Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -302,6 +302,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/9eU5mUcUSig/maxresdefault.jpg",
       "publishedAt": "2026-07-30T12:00:37Z",
       "watchUrl": "https://www.youtube.com/watch?v=9eU5mUcUSig"
+    },
+    {
+      "videoId": "9KH1qXZfn98",
+      "title": "[Full091] Borrowed Bones / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/9KH1qXZfn98/maxresdefault.jpg",
+      "publishedAt": "2026-12-15T13:00:00Z",
+      "watchUrl": "https://www.youtube.com/watch?v=9KH1qXZfn98"
     },
     {
       "videoId": "9Nmqsd0zzlw",
@@ -1411,11 +1418,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-15",
-    "videoId": "PHsKob8dxBA",
-    "title": "[Clip] Pleasure Is the Softest Cage / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/PHsKob8dxBA/maxresdefault.jpg",
-    "publishedAt": "2026-10-29T12:30:20Z",
-    "watchUrl": "https://www.youtube.com/watch?v=PHsKob8dxBA"
+    "date": "2026-12-16",
+    "videoId": "CVu8AeZ7Pps",
+    "title": "[Clip048]Island Inside (Loud Mix) / by Eighty's Mind Judgement (EMJ)",
+    "thumbnailUrl": "https://i.ytimg.com/vi/CVu8AeZ7Pps/maxresdefault.jpg",
+    "publishedAt": "2026-02-27T09:15:01Z",
+    "watchUrl": "https://www.youtube.com/watch?v=CVu8AeZ7Pps"
   }
 }
