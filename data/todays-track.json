@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-16T22:35:36.492Z",
+  "updatedAt": "2026-12-17T19:40:02.552Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -8,6 +8,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/_x22SWqkM4U/maxresdefault.jpg",
       "publishedAt": "2025-12-15T12:30:52Z",
       "watchUrl": "https://www.youtube.com/watch?v=_x22SWqkM4U"
+    },
+    {
+      "videoId": "_XSp0JbYcuE",
+      "title": "[Clip] Finite Flame / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/_XSp0JbYcuE/maxresdefault.jpg",
+      "publishedAt": "2026-12-17T12:30:07Z",
+      "watchUrl": "https://www.youtube.com/watch?v=_XSp0JbYcuE"
     },
     {
       "videoId": "-2hWbnfoZ0E",
@@ -1418,11 +1425,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-17",
-    "videoId": "9weXuuiUqkU",
-    "title": "[Full049] Born of Many Lives / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/9weXuuiUqkU/maxresdefault.jpg",
-    "publishedAt": "2026-02-17T10:00:12Z",
-    "watchUrl": "https://www.youtube.com/watch?v=9weXuuiUqkU"
+    "date": "2026-12-18",
+    "videoId": "YRF9nGGMnOY",
+    "title": "[Full048] Island Inside (Loud Mix) / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/YRF9nGGMnOY/maxresdefault.jpg",
+    "publishedAt": "2026-02-10T10:00:50Z",
+    "watchUrl": "https://www.youtube.com/watch?v=YRF9nGGMnOY"
   }
 }
