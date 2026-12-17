@@ -11,7 +11,7 @@
   "theme_color": "#080b10",
   "icons": [
     {
-      "src": "icons/wm-icon-512.png",
+      "src": "wm-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
