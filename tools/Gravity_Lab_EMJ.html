@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRAVITY LAB | TOOLS | Eighty's Mind Judgement</title><meta name="description" content="実在天体を観察し、太陽の進化や月の後退などの未来を近似モデルで探る宇宙シミュレーション。重力で軌道を実験できる実験室も収録。Eight's Mind Judgement 公式サイトのツール。"><style>
+:root{
+  /* EMJ site base (style.css) */
+  --site-bg:#0a0a0a;--site-ink:#f2f2f2;--site-gray:#a8a8a8;
+  /* EMJ sitemap neon (sitemap.css) */
+  --neon-cyan:#62fbff;--neon-cyan2:#76efff;--neon-pale:#a7eaff;
+  --neon-violet:#b6a0ff;--neon-magenta:#ff55d5;
+  --space-bg:#060914;--space-ink:#f5fdff;--space-sub:#b7d7e8;
+  --panel-line:rgba(148,193,221,.24);--panel-bg:rgba(3,8,16,.72);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--site-bg);color:var(--site-ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7}
+a{color:#fff;text-underline-offset:3px}
+a:hover{color:#66d9ef}
+button,select,input{font:inherit}
+
+/* ===== EMJ blog header, faithful to style.css + puzzle-sharing.css ===== */
+/* Preview note: logo/nav use absolute official-site URLs so they resolve
+   outside the site. When placed on the site, switch to relative paths
+   (../EMJ_logo2026.png, ../tools.html, ...) and the site's own
+   site-navigation.js / emj-puzzle-share.js can take over the drawer/share. */
+header.site-header{
+  min-height:0;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:40px 20px 0}
+header.site-header h1{
+  margin:14px 0 0;max-width:1000px;overflow-wrap:anywhere;
+  color:#f2f2f2;font-size:clamp(1.6rem,4vw,2.7rem);letter-spacing:.1em}
+header.site-header > a{display:flex;justify-content:center;width:100%}
+header.site-header img{width:min(90%,900px);max-height:180px;object-fit:contain}
+.site-name{margin:0;color:#f2f2f2;font-size:1rem;font-weight:400;letter-spacing:.04em}
+.site-name small{font-size:.75em}
+.site-name small span{white-space:nowrap}
+header.site-header p.tagline{
+  margin:24px 0 0;color:#a8a8a8;font-size:1rem;font-weight:400;letter-spacing:.28em}
+.puzzle-sharing{max-width:460px;margin:18px auto 0;padding:0 12px;color:#c1c9d2;font-size:.8rem}
+.puzzle-share-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.puzzle-share-buttons button{
+  width:28px;height:28px;padding:5px;cursor:pointer;color:#f6fdff;
+  border:1px solid rgb(161 233 255/.78);border-radius:4px;
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.18),transparent 48%),
+    linear-gradient(115deg,#24485e,#27365d 54%,#45305e);
+  box-shadow:inset 0 1px rgb(255 255 255/.24),0 0 7px rgb(255 255 255/.2),
+    0 0 15px rgb(67 141 255/.4),0 0 25px rgb(162 103 255/.18);
+  display:inline-flex;align-items:center;justify-content:center}
+.puzzle-share-buttons button:hover{
+  border-color:#efffff;color:#fff;transform:translateY(-2px);
+  box-shadow:inset 0 1px rgb(255 255 255/.32),0 0 9px #fff,0 0 21px #63f4ff,
+    0 0 34px rgb(162 103 255/.46)}
+.puzzle-share-buttons button:focus-visible{
+  outline:3px solid #e7fdff;outline-offset:3px;
+  box-shadow:0 0 8px #fff,0 0 20px #63f4ff}
+.puzzle-share-buttons svg{
+  width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+#puzzle-share-status{min-height:1.4em;margin:8px 0 0;text-align:center}
+#puzzle-qr-panel{
+  width:310px;max-width:calc(100vw - 32px);border:1px solid #687785;border-radius:10px;
+  background:#111820;color:#e6edf3;box-shadow:0 12px 48px rgba(0,0,0,.6);
+  padding:18px;text-align:center}
+#puzzle-qr-panel::backdrop{background:rgba(0,0,0,.58)}
+.puzzle-qr-heading{display:flex;align-items:center;justify-content:space-between}
+.puzzle-qr-heading h2{margin:0;font-size:1rem;letter-spacing:.14em}
+#puzzle-qr-close{
+  width:32px;height:32px;background:none;border:1px solid #687785;border-radius:4px;
+  color:#e6edf3;cursor:pointer;font-size:1rem;line-height:1}
+#puzzle-qr{width:246px;height:246px;max-width:100%;background:#fff;margin:12px auto 8px;display:block}
+#puzzle-qr-url{font-size:.78rem;word-break:break-all;color:#b7d7e8}
+
+/* ===== EMJ navigation: hamburger + left drawer (site-navigation.js look) ===== */
+.nav-toggle{
+  position:absolute;top:18px;left:18px;z-index:60;width:46px;height:46px;
+  border:1px solid rgba(255,255,255,.45);border-radius:3px;
+  background:rgba(10,10,10,.72);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.nav-toggle span{display:block;width:22px;height:2px;background:#fff}
+.nav-overlay{
+  position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.58);
+  opacity:0;pointer-events:none;transition:opacity .25s}
+nav.site-nav{
+  position:fixed;top:0;left:0;z-index:58;width:min(360px,80vw);height:100dvh;
+  padding:78px 28px 28px;background:rgba(10,10,10,.98);
+  box-shadow:12px 0 36px rgba(0,0,0,.35);overflow-y:auto;
+  transform:translateX(-105%);transition:transform .28s ease}
+body.nav-open nav.site-nav{transform:translateX(0)}
+body.nav-open .nav-overlay{opacity:1;pointer-events:auto}
+nav.site-nav a{
+  display:block;padding:12px 4px;border-bottom:1px solid #333;
+  color:#fff;font-weight:bold;font-size:1rem;letter-spacing:.14em;text-decoration:none}
+nav.site-nav a:hover{color:#888}
+
+/* ===== App shell: sitemap neon space ===== */
+.app-shell{
+  background:
+    radial-gradient(rgba(97,248,255,.48) 1px,transparent 1.6px),
+    radial-gradient(rgba(187,94,255,.36) 1px,transparent 1.6px),
+    linear-gradient(rgba(64,202,255,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,202,255,.07) 1px,transparent 1px),
+    radial-gradient(ellipse 70% 46% at 50% 0%,rgba(35,79,156,.22),transparent 70%),
+    linear-gradient(145deg,#050812 0%,#091323 48%,#080914 100%);
+  background-size:110px 110px,170px 170px,56px 56px,56px 56px,100% 100%,100% 100%;
+  background-position:0 0,60px 90px,0 0,0 0,0 0,0 0;
+  color:var(--space-ink)}
+.app-hero{padding:26px 20px 22px;text-align:center}
+.app-port{
+  margin:0 0 10px;font-family:"Courier New",monospace;font-size:1rem;
+  letter-spacing:.18em;color:var(--neon-pale);
+  text-shadow:0 0 10px rgba(111,102,255,.9)}
+.app-hero h1{
+  margin:0;color:var(--space-ink);font-size:clamp(2.2rem,8vw,4.2rem);
+  letter-spacing:.14em;line-height:1.15;
+  text-shadow:0 0 10px rgba(255,255,255,.82),0 0 28px rgba(56,205,255,.9),
+    0 0 54px rgba(150,61,255,.72)}
+.app-subtitle{
+  margin:12px 0 0;font-size:1.05rem;letter-spacing:.14em;color:var(--space-sub);
+  text-shadow:0 0 14px rgba(63,180,255,.7)}
+.app-lead{margin:10px auto 0;max-width:32em;font-size:1rem;color:var(--space-sub)}
+
+/* mode tabs */
+.mode-tabs{
+  position:sticky;top:0;z-index:20;display:flex;gap:8px;
+  padding:10px 14px;background:rgba(5,8,18,.92);
+  border-top:1px solid var(--panel-line);border-bottom:1px solid var(--panel-line)}
+.mode-tabs button{
+  flex:1;min-height:56px;padding:7px 2px;cursor:pointer;border-radius:6px;
+  background:var(--panel-bg);color:var(--space-sub);
+  border:1px solid var(--panel-line);
+  font-size:1rem;font-weight:700;letter-spacing:.04em;line-height:1.4;white-space:nowrap}
+.mode-tabs button .num{
+  display:block;font-family:"Courier New",monospace;font-size:1rem;
+  letter-spacing:.18em;color:var(--neon-pale);
+  text-shadow:0 0 10px rgba(111,102,255,.9)}
+.mode-tabs button[aria-pressed="true"]{
+  color:#fff;border-color:rgb(161 233 255/.78);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.16),transparent 48%),
+    linear-gradient(115deg,#14586e,#27365d 54%,#4a2566);
+  box-shadow:inset 0 1px rgb(255 255 255/.24),0 0 12px rgba(67 141 255/.45),
+    0 0 26px rgba(162 103 255/.3);
+  text-shadow:0 0 8px rgba(228,250,255,.6)}
+.mode-tabs button:not([aria-pressed="true"]):hover{color:#effaff;border-color:rgba(118,239,255,.55)}
+
+/* stage + controls */
+main{display:block;max-width:1020px;margin:0 auto;padding:14px 14px 20px}
+#stage{position:relative;min-width:0;margin:12px 0;border:1px solid var(--panel-line);border-radius:10px;overflow:hidden;background:rgba(3,8,16,.45)}
+canvas#sky{width:100%;height:64vh;min-height:400px;display:block;touch-action:none}
+#badge{
+  position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);
+  padding:6px 10px;background:var(--panel-bg);border:1px solid var(--panel-line);
+  border-radius:4px;font-family:"Courier New",monospace;font-size:1rem;
+  color:var(--neon-pale);text-shadow:0 0 10px rgba(111,102,255,.9);pointer-events:none}
+.tip{padding:10px 16px;font-size:1rem;color:var(--space-sub)}
+main>section{
+  scroll-margin-top:84px;margin-bottom:14px;padding:16px 16px 18px;border-radius:10px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(150deg,#1b2532,#101a28 46%,#0a111d 72%,#131725) padding-box,
+    linear-gradient(135deg,#71ffff,#31c8ff 30%,#657dff 65%,#cf5cff) border-box;
+  box-shadow:0 18px 44px rgba(0,0,0,.46),0 0 16px rgba(111,102,255,.24),
+    0 0 42px rgba(111,102,255,.1)}
+main>section:last-child{margin-bottom:0}
+main>section h2{
+  margin:0 0 10px;color:#f6fbff;font-size:1.05rem;letter-spacing:.12em;
+  text-shadow:0 0 9px rgba(255,255,255,.38),0 0 18px rgba(111,102,255,.62)}
+label{display:block;font-size:1rem;color:var(--space-sub);margin:14px 0 6px;letter-spacing:.05em}
+select,input[type="range"]{width:100%}
+select{
+  background:var(--panel-bg);color:#effaff;border:1px solid var(--panel-line);
+  border-radius:4px;padding:12px 10px;font-size:16px;min-height:48px}
+select:focus-visible,input:focus-visible,button:focus-visible{
+  outline:3px solid #e7fdff;outline-offset:2px;box-shadow:0 0 8px #fff,0 0 20px #63f4ff}
+input[type="range"]{accent-color:var(--neon-cyan);height:36px;margin:0}
+output{color:var(--neon-cyan2);font-weight:700;text-shadow:0 0 10px rgba(104,239,255,.8)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+main>section button{
+  min-height:48px;padding:10px 12px;cursor:pointer;border-radius:4px;
+  color:#f6fdff;font-size:1rem;font-weight:700;letter-spacing:.05em;
+  border:1px solid rgb(161 233 255/.55);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.14),transparent 48%),
+    linear-gradient(115deg,#1d3a4d,#222f52 54%,#38284f);
+  box-shadow:inset 0 1px rgb(255 255 255/.2),0 0 10px rgba(67 141 255/.3),
+    0 0 20px rgba(162 103 255/.16)}
+main>section button:hover{
+  border-color:#efffff;color:#fff;transform:translateY(-2px);
+  box-shadow:inset 0 1px rgb(255 255 255/.3),0 0 9px #fff,0 0 21px #63f4ff,
+    0 0 34px rgba(162 103 255/.46)}
+button.primary{
+  border-color:rgb(161 233 255/.85);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.2),transparent 48%),
+    linear-gradient(115deg,#14657f,#2b3f73 54%,#5e2a6e);
+  box-shadow:inset 0 1px rgb(255 255 255/.28),0 0 14px rgba(67 141 255/.5),
+    0 0 30px rgba(162 103 255/.32)}
+.card{
+  background:var(--panel-bg);border:1px solid var(--panel-line);border-radius:6px;
+  padding:14px;margin:10px 0;font-size:1rem;line-height:1.75;color:#effaff}
+.card strong{color:#fff}
+#experimentResult strong{
+  color:var(--neon-cyan2);text-shadow:0 0 10px rgba(104,239,255,.92),
+    0 0 22px rgba(62,146,255,.74)}
+.card p{margin:6px 0}
+.fate-list{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;margin-top:10px;
+  font-size:1rem;line-height:1.6}
+.fate-alive{color:var(--neon-pale)}
+.exp-scale{position:relative;height:2.3em;margin-top:0;
+  font-family:"Courier New",monospace;font-size:1rem;color:var(--neon-pale)}
+.exp-scale span{position:absolute;top:0;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.exp-scale span::before{content:"";width:1px;height:9px;margin-bottom:2px;
+  background:rgba(167,234,255,.75);box-shadow:0 0 6px rgba(98,251,255,.8)}
+.exp-scale span:first-child{transform:none;align-items:flex-start}
+.exp-scale span:last-child{transform:translateX(-100%);align-items:flex-end}
+.fate-gone{color:#ff9db1}
+.impact{margin-top:12px;display:grid;gap:7px;font-size:1rem}
+.impact-row{display:grid;grid-template-columns:152px 1fr;gap:10px;align-items:center}
+.impact .bar{height:9px;border-radius:5px;background:rgba(148,193,221,.16);overflow:hidden}
+.impact .bar i{display:block;height:100%;border-radius:5px;
+  background:linear-gradient(90deg,#62fbff,#657dff,#ff55d5)}
+.fate-unknown{color:#ffd166}
+#stage>section{
+  margin:4px 14px 16px;padding:16px 16px 18px;border-radius:10px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(150deg,#1b2532,#101a28 46%,#0a111d 72%,#131725) padding-box,
+    linear-gradient(135deg,#71ffff,#31c8ff 30%,#657dff 65%,#cf5cff) border-box;
+  box-shadow:0 18px 44px rgba(0,0,0,.46),0 0 16px rgba(111,102,255,.24),
+    0 0 42px rgba(111,102,255,.1)}
+#stage>section[hidden]{display:none}
+#stage>section h2{
+  margin:0 0 10px;color:#f6fbff;font-size:1.05rem;letter-spacing:.12em;
+  text-shadow:0 0 9px rgba(255,255,255,.38),0 0 18px rgba(111,102,255,.62)}
+#stage>section button{
+  min-height:48px;padding:10px 12px;cursor:pointer;border-radius:4px;
+  color:#f6fdff;font-size:1rem;font-weight:700;letter-spacing:.05em;
+  border:1px solid rgb(161 233 255/.55);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.14),transparent 48%),
+    linear-gradient(115deg,#1d3a4d,#222f52 54%,#38284f);
+  box-shadow:inset 0 1px rgb(255 255 255/.2),0 0 10px rgba(67 141 255/.3),
+    0 0 20px rgba(162 103 255/.16)}
+#stage>section button.primary{
+  border-color:rgb(161 233 255/.85);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.2),transparent 48%),
+    linear-gradient(115deg,#14657f,#2b3f73 54%,#5e2a6e)}
+.muted{font-size:.82rem;color:var(--space-sub);line-height:1.7}
+#notice{color:var(--neon-pale)}
+#experimentPanel[hidden],#observePanel[hidden],#legacyLab[hidden],#modernMain[hidden]{display:none}
+#legacyFrame{width:100%;border:0;display:block;background:transparent}
+.app-note{padding:16px 20px 4px;font-size:.78rem;color:var(--space-sub);line-height:1.8}
+
+/* ===== EMJ footer, faithful to style.css ===== */
+footer.site-footer{
+  padding:50px 20px;text-align:center;color:#666;font-size:.8rem;line-height:1.7}
+footer.site-footer p{margin:0}
+.footer-sitemap{margin:14px 0 0}
+.footer-sitemap a{color:#999;font-weight:bold;letter-spacing:.12em;text-decoration:none}
+.footer-sitemap a:hover,.footer-sitemap a:focus-visible{color:#fff}
+
+main>section[hidden]{display:none}
+main>section.settings{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  padding:10px 12px;margin-bottom:0}
+main>section.settings h2{display:none}
+main>section.settings .field{
+  display:flex;align-items:center;gap:8px;flex:1 1 210px;min-width:0}
+main>section.settings label{margin:0;white-space:nowrap}
+main>section.settings select{flex:1;min-width:0;min-height:42px;padding:8px}
+main>section.settings .row{flex:1 1 190px}
+main>section.settings button{min-height:42px;padding:8px 10px}
+main>section.settings .slider-wrap{flex:2 1 230px;min-width:0;
+  display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+main>section.settings .slider-wrap label{flex:0 0 auto}
+main>section.settings .slider-wrap input{flex:1;min-width:0}
+main>section.settings .slider-wrap .exp-scale{flex-basis:100%}
+main>section.settings input[type="range"]{height:30px}
+main>section.settings[hidden]{display:none}
+main>section.obs-settings .field{flex:1 1 0;min-width:0}
+main>section.obs-settings .row{flex:0 0 auto;margin:0!important}
+main>section.obs-settings .row button{flex:0 0 46px;width:46px;padding:8px 0;font-size:1.05rem;line-height:1}
+main>section.obs-settings .row button#resetView{font-size:1.7rem}
+#badge{display:none}
+main>section.exp-settings .field{flex:1 1 0;min-width:0;order:1}
+main>section.exp-settings .row{flex:0 0 auto;margin:0!important;order:2}
+main>section.exp-settings .row button{flex:0 0 46px;width:46px;padding:8px 0;font-size:1.3rem;line-height:1}
+main>section.exp-settings .row button#resetExperiment{font-size:1.7rem}
+main>section.exp-settings .slider-wrap{flex:1 1 100%;order:3}
+main>section.exp-settings .slider-wrap label{flex-basis:100%}
+main>section.exp-settings .slider-wrap input{flex-basis:100%}
+@media(max-width:800px){
+  main{padding:10px 10px 18px}
+  canvas#sky{height:50dvh;min-height:330px}
+  main>section.settings .field{flex-basis:100%}
+  main>section.settings .row{flex-basis:100%}
+  main>section.obs-settings .field{flex:1 1 0;min-width:0}
+  main>section.obs-settings .row{flex:0 0 auto}
+  main>section.exp-settings .field{flex:1 1 0;min-width:0}
+  main>section.exp-settings .row{flex:0 0 auto}
+  main>section.exp-settings .slider-wrap{flex:1 1 100%}
+  main>section.settings .slider-wrap{flex-basis:100%}
+}
+@media(max-width:700px){
+  header.site-header{min-height:auto;padding:40px 20px 15px}
+  header.site-header p.tagline{font-size:.8rem;letter-spacing:.18em}
+  .site-name small{display:flex;flex-direction:column;align-items:center}
+  .nav-toggle{left:auto;right:20px}
+}
+</style></head>
+<body>
+<button type="button" class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button>
+<div class="nav-overlay" id="navOverlay"></div>
+<header class="site-header">
+  <a href="https://eightysmindjudgement.github.io/" aria-label="Home"><img src="https://eightysmindjudgement.github.io/EMJ_logo2026.png" alt="Eighty's Mind Judgement"></a>
+  <h1>GRAVITY LAB</h1>
+  <p class="site-name">Eighty's Mind Judgement Official Website<br><small><span>エイティズマインドジャッジメント</span> <span>オフィシャルウェブサイト</span></small></p>
+  <p class="tagline">WORKING PEOPLE'S HEAVY METAL</p>
+  <div class="puzzle-sharing" role="group" aria-label="Share this page" data-share-title="GRAVITY LAB | Eighty's Mind Judgement" data-share-text="Eighty's Mind Judgement official tools">
+    <div class="puzzle-share-buttons">
+      <button type="button" id="puzzle-link-copy" aria-label="Copy page link" title="Copy page link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 3 2h2"/></svg></button>
+      <button type="button" id="puzzle-share" aria-label="Share this page" title="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+      <button type="button" id="puzzle-qr-toggle" aria-label="Show QR code" title="Show QR code" aria-haspopup="dialog" aria-expanded="false" aria-controls="puzzle-qr-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3h-4v4h4M14 20v1"/></svg></button>
+    </div>
+    <p id="puzzle-share-status" role="status" aria-live="polite"></p>
+    <dialog id="puzzle-qr-panel" aria-labelledby="puzzle-qr-title">
+      <div class="puzzle-qr-heading"><h2 id="puzzle-qr-title">QR CODE</h2><button type="button" id="puzzle-qr-close" aria-label="Close">×</button></div>
+      <canvas id="puzzle-qr" width="246" height="246" role="img" aria-label="QR code for this page"></canvas>
+      <p id="puzzle-qr-url"></p>
+    </dialog>
+  </div>
+</header>
+<nav class="site-nav" id="siteNav" aria-label="Site">
+  <a href="https://eightysmindjudgement.github.io/">HOME</a>
+  <a href="https://eightysmindjudgement.github.io/visions.html">VISIONS</a>
+  <a href="https://eightysmindjudgement.github.io/biography.html">BIOGRAPHY</a>
+  <a href="https://eightysmindjudgement.github.io/discography.html">DISCOGRAPHY</a>
+  <a href="https://eightysmindjudgement.github.io/videos.html">VIDEOS</a>
+  <a href="https://eightysmindjudgement.github.io/tools.html" aria-current="page">TOOLS</a>
+  <a href="https://eightysmindjudgement.github.io/blog.html">BLOG</a>
+  <a href="https://eightysmindjudgement.github.io/games.html">GAMES</a>
+  <a href="https://eightysmindjudgement.github.io/links.html">LINKS</a>
+  <a href="https://eightysmindjudgement.github.io/sitemap.html">SITEMAP</a>
+</nav>
+<div class="app-shell">
+<div class="app-hero">
+  <p class="app-port">TOOLS</p>
+  <p class="app-subtitle">宇宙観測と未来シミュレーション</p>
+  <p class="app-lead">実在天体を観察し、科学的な変化を近似モデルで探る。重力で軌道を実験する「実験」も収録しています。</p>
+</div>
+<nav class="mode-tabs" aria-label="モード">
+  <button id="observeTab" aria-pressed="true"><span class="num">01</span>宇宙観測</button>
+  <button id="experimentTab" aria-pressed="false"><span class="num">02</span>未来</button>
+  <button id="labTab" aria-pressed="false"><span class="num">03</span>実験</button>
+</nav>
+<div id="legacyLab" hidden><iframe id="legacyFrame" title="Gravity Lab 従来の重力実験室" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Gravity Lab | 宇宙重力実験室&lt;/title&gt;&lt;style&gt;
+:root{color-scheme:dark;
+  --neon-cyan:#62fbff;--neon-cyan2:#76efff;--neon-pale:#a7eaff;
+  --space-sub:#b7d7e8;--panel-line:rgba(148,193,221,.24);--panel-bg:rgba(3,8,16,.72)}
+*{box-sizing:border-box}
+body{margin:0;color:#f5fdff;font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+  background:
+    radial-gradient(rgba(97,248,255,.48) 1px,transparent 1.6px),
+    radial-gradient(rgba(187,94,255,.36) 1px,transparent 1.6px),
+    linear-gradient(rgba(64,202,255,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,202,255,.07) 1px,transparent 1px),
+    linear-gradient(145deg,#050812 0%,#091323 48%,#080914 100%);
+  background-size:110px 110px,170px 170px,56px 56px,56px 56px,100% 100%;
+  background-position:0 0,60px 90px,0 0,0 0,0 0}
+header{display:none} /* duplicate title: the outer EMJ page already carries it */
+.layout{display:flex;flex-direction:column;max-width:1020px;margin:0 auto;padding:14px}
+main{min-width:0;position:relative;order:2;margin:12px 0;border:1px solid var(--panel-line);border-radius:10px;overflow:hidden;background:rgba(3,8,16,.45)}
+canvas{display:block;width:100%;height:460px;touch-action:none}
+.badge{display:none} /* elapsed time / body count live in 観測データ below */
+.hint{padding:10px 16px;font-size:1rem;color:var(--space-sub)}
+aside{display:contents}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.exp-top{order:1;padding:12px;margin-bottom:12px;
+  display:grid;grid-template-columns:minmax(0,1fr) 46px 46px;gap:8px;align-items:center}
+.exp-top select{min-height:46px;padding:8px}
+.exp-top button{width:46px;height:46px;min-height:46px;padding:0}
+.exp-top #reset{font-size:1.7rem;line-height:1}
+.exp-details{order:1;margin-bottom:12px;padding:12px 16px;border-radius:10px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(150deg,#1b2532,#101a28 46%,#0a111d 72%,#131725) padding-box,
+    linear-gradient(135deg,#6ef9ff,#5687ff 40%,#a14dff 72%,#ff55d5) border-box;
+  box-shadow:0 18px 44px rgba(0,0,0,.46),0 0 16px rgba(139,86,255,.24)}
+.exp-details summary{font-size:1rem;font-weight:700;letter-spacing:.08em;cursor:pointer;
+  color:#f6fbff;padding:6px 0;list-style:none}
+.exp-details summary::-webkit-details-marker{display:none}
+.exp-details summary::after{content:&quot;＋&quot;;float:right;color:var(--neon-cyan2)}
+.exp-details[open] summary::after{content:&quot;－&quot;}
+.exp-details section{margin:12px 0 0;padding:12px;
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+.exp-details section h2,
+.exp-details section p,
+.exp-details section .row,
+.exp-details section &gt; button{grid-column:1/-1}
+.exp-details section h2{font-size:1.05rem;margin-bottom:6px}
+.exp-details section label{margin:0;white-space:nowrap}
+.exp-details section select,
+.exp-details section input[type=number],
+.exp-details section input:not([type]){min-height:42px;padding:8px}
+.exp-details section button{min-height:42px;padding:8px 10px}
+.exp-stats{order:3}
+aside footer,aside #message{order:4}
+section{margin-bottom:14px;padding:16px 16px 18px;border-radius:10px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(150deg,#1b2532,#101a28 46%,#0a111d 72%,#131725) padding-box,
+    linear-gradient(135deg,#6ef9ff,#5687ff 40%,#a14dff 72%,#ff55d5) border-box;
+  box-shadow:0 18px 44px rgba(0,0,0,.46),0 0 16px rgba(139,86,255,.24),
+    0 0 42px rgba(139,86,255,.1)}
+section:last-of-type{margin-bottom:0}
+h2{margin:0 0 10px;color:#f6fbff;font-size:1.05rem;letter-spacing:.12em;
+  text-shadow:0 0 9px rgba(255,255,255,.38),0 0 18px rgba(139,86,255,.62)}
+label{font-size:1rem;display:block;margin:14px 0 6px;color:var(--space-sub);letter-spacing:.05em}
+select,input,button{font:inherit}
+select,input[type=number],input:not([type]){
+  width:100%;background:var(--panel-bg);border:1px solid var(--panel-line);
+  border-radius:4px;color:#effaff;padding:12px 10px;font-size:16px;min-height:48px}
+input[type=range]{width:100%;accent-color:var(--neon-cyan);height:36px;margin:0}
+output{color:var(--neon-cyan2);font-weight:700;text-shadow:0 0 10px rgba(104,239,255,.8)}
+button{min-height:48px;cursor:pointer;border-radius:4px;color:#f6fdff;
+  font-size:1rem;font-weight:700;letter-spacing:.05em;padding:10px 12px;
+  border:1px solid rgb(161 233 255/.55);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.14),transparent 48%),
+    linear-gradient(115deg,#1d3a4d,#222f52 54%,#38284f);
+  box-shadow:inset 0 1px rgb(255 255 255/.2),0 0 10px rgba(67 141 255/.3),
+    0 0 20px rgba(162 103 255/.16)}
+button:hover{border-color:#efffff;color:#fff;transform:translateY(-2px);
+  box-shadow:inset 0 1px rgb(255 255 255/.3),0 0 9px #fff,0 0 21px #63f4ff,
+    0 0 34px rgba(162 103 255/.46)}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #e7fdff;outline-offset:2px;box-shadow:0 0 8px #fff,0 0 20px #63f4ff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+.primary{border-color:rgb(161 233 255/.85);
+  background:
+    linear-gradient(115deg,rgb(255 255 255/.2),transparent 48%),
+    linear-gradient(115deg,#14657f,#2b3f73 54%,#5e2a6e);
+  box-shadow:inset 0 1px rgb(255 255 255/.28),0 0 14px rgba(67 141 255/.5),
+    0 0 30px rgba(162 103 255/.32)}
+.note{font-size:.82rem;color:var(--space-sub);line-height:1.7}
+.stat{font-size:1rem;line-height:1.9;color:#effaff}
+.stat strong{color:var(--neon-cyan2);text-shadow:0 0 10px rgba(104,239,255,.85)}
+.small{font-size:.8rem;color:var(--space-sub);line-height:1.7}
+footer{font-size:.78rem;color:var(--space-sub);line-height:1.8;padding:4px 4px 10px}
+@media(max-width:800px){
+  .layout{padding:10px}
+  canvas{height:380px}
+}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;h1&gt;Gravity Lab &lt;span style=&quot;font-weight:400;color:#76efff&quot;&gt;宇宙重力実験室&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;ニュートンの万有引力で天体の軌道を実験する、オフライン対応の試作アプリ&lt;/p&gt;&lt;/header&gt;&lt;div class=&quot;layout&quot;&gt;&lt;main&gt;&lt;canvas id=&quot;space&quot; aria-label=&quot;天体の軌道シミュレーション&quot;&gt;&lt;/canvas&gt;&lt;div class=&quot;badge&quot; id=&quot;badge&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;div class=&quot;hint&quot;&gt;指1本で移動・天体をタップして選択 ／ 指2本のピンチで拡大縮小（PCはホイール対応）。全体表示では内惑星が重なるため拡大してください。経過時間と天体の数は下の観測データに表示します&lt;/div&gt;&lt;/main&gt;&lt;aside&gt;&lt;section class=&quot;exp-top&quot;&gt;&lt;label class=&quot;visually-hidden&quot; for=&quot;preset&quot;&gt;初期状態（プリセット）&lt;/label&gt;&lt;select id=&quot;preset&quot;&gt;&lt;option value=&quot;full&quot;&gt;太陽系8惑星（標準）&lt;/option&gt;&lt;option value=&quot;jupiter&quot;&gt;太陽から木星まで（水星・金星・地球・火星・木星）&lt;/option&gt;&lt;option value=&quot;pluto&quot;&gt;太陽系8惑星＋冥王星（準惑星）&lt;/option&gt;&lt;option value=&quot;solar&quot;&gt;太陽・地球・月&lt;/option&gt;&lt;option value=&quot;binary&quot;&gt;連星と惑星&lt;/option&gt;&lt;option value=&quot;chaos&quot;&gt;3天体の相互作用&lt;/option&gt;&lt;/select&gt;&lt;button id=&quot;play&quot; aria-label=&quot;一時停止&quot; title=&quot;一時停止&quot;&gt;❚❚&lt;/button&gt;&lt;button id=&quot;reset&quot; class=&quot;primary&quot; aria-label=&quot;条件を読み込む（初期状態に戻す）&quot; title=&quot;条件を読み込む（初期状態に戻す）&quot;&gt;⟲&lt;/button&gt;&lt;/section&gt;&lt;details class=&quot;exp-details&quot;&gt;&lt;summary&gt;詳細設定&lt;/summary&gt;&lt;section&gt;&lt;h2&gt;観測視点&lt;/h2&gt;&lt;label for=&quot;viewMode&quot;&gt;表示モード&lt;/label&gt;&lt;select id=&quot;viewMode&quot;&gt;&lt;option value=&quot;solar&quot;&gt;太陽系視点&lt;/option&gt;&lt;option value=&quot;outer&quot;&gt;太陽系外縁（オールトの雲）&lt;/option&gt;&lt;option value=&quot;near&quot;&gt;近傍恒星系（20光年）&lt;/option&gt;&lt;option value=&quot;interstellar&quot;&gt;星間空間（数千光年）&lt;/option&gt;&lt;option value=&quot;center&quot;&gt;銀河中心（いて座A*とS2）&lt;/option&gt;&lt;option value=&quot;galaxy&quot;&gt;天の川銀河全体&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;placementMode&quot;&gt;配置方式&lt;/label&gt;&lt;select id=&quot;placementMode&quot;&gt;&lt;option value=&quot;reference&quot;&gt;実在天体の参考距離（方向は模式配置）&lt;/option&gt;&lt;option value=&quot;virtual&quot;&gt;仮想配置（自由実験）&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;small&quot; id=&quot;viewHelp&quot;&gt;太陽系内のN体重力計算を表示します。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;条件を変える&lt;/h2&gt;&lt;label for=&quot;mass&quot;&gt;中心天体の質量：&lt;output id=&quot;massText&quot;&gt;1.00&lt;/output&gt; 倍&lt;/label&gt;&lt;input id=&quot;mass&quot; type=&quot;range&quot; min=&quot;0.2&quot; max=&quot;3&quot; step=&quot;0.05&quot; value=&quot;1&quot;&gt;&lt;label for=&quot;speed&quot;&gt;時間の進み方：&lt;output id=&quot;speedText&quot;&gt;1&lt;/output&gt; 倍&lt;/label&gt;&lt;input id=&quot;speed&quot; type=&quot;range&quot; min=&quot;0.25&quot; max=&quot;8&quot; step=&quot;0.25&quot; value=&quot;1&quot;&gt;&lt;label for=&quot;trail&quot;&gt;軌跡の長さ&lt;/label&gt;&lt;input id=&quot;trail&quot; type=&quot;range&quot; min=&quot;50&quot; max=&quot;1000&quot; step=&quot;50&quot; value=&quot;500&quot;&gt;&lt;div class=&quot;row&quot; style=&quot;margin-top:10px&quot;&gt;&lt;button id=&quot;clear&quot;&gt;軌跡を消す&lt;/button&gt;&lt;button id=&quot;zoomReset&quot;&gt;表示を戻す&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;note&quot;&gt;質量を変えると、その時点から軌道が変化します。初期状態に戻すには⟲（条件を読み込む）を押してください。&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;天体を追加&lt;/h2&gt;&lt;p class=&quot;small&quot; id=&quot;availableInfo&quot;&gt;太陽系ではAU単位のN体計算に参加します。&lt;/p&gt;&lt;label for=&quot;knownObject&quot;&gt;追加する天体&lt;/label&gt;&lt;select id=&quot;knownObject&quot;&gt;&lt;option value=&quot;&quot;&gt;自由設定（新しい惑星）&lt;/option&gt;&lt;optgroup label=&quot;太陽系の惑星&quot;&gt;&lt;option value=&quot;mercury&quot;&gt;水星&lt;/option&gt;&lt;option value=&quot;venus&quot;&gt;金星&lt;/option&gt;&lt;option value=&quot;earth&quot;&gt;地球&lt;/option&gt;&lt;option value=&quot;mars&quot;&gt;火星&lt;/option&gt;&lt;option value=&quot;jupiter&quot;&gt;木星&lt;/option&gt;&lt;option value=&quot;saturn&quot;&gt;土星&lt;/option&gt;&lt;option value=&quot;uranus&quot;&gt;天王星&lt;/option&gt;&lt;option value=&quot;neptune&quot;&gt;海王星&lt;/option&gt;&lt;option value=&quot;pluto&quot;&gt;冥王星（準惑星）&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label=&quot;恒星&quot;&gt;&lt;option value=&quot;sirius&quot;&gt;シリウスA&lt;/option&gt;&lt;option value=&quot;betelgeuse&quot;&gt;ベテルギウス&lt;/option&gt;&lt;option value=&quot;rigel&quot;&gt;リゲル&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label=&quot;ブラックホール&quot;&gt;&lt;option value=&quot;sgr&quot;&gt;いて座A*&lt;/option&gt;&lt;option value=&quot;m87&quot;&gt;M87*&lt;/option&gt;&lt;option value=&quot;ton&quot;&gt;TON 618&lt;/option&gt;&lt;/optgroup&gt;&lt;optgroup label=&quot;星雲（観賞用）&quot;&gt;&lt;option value=&quot;orion&quot;&gt;オリオン大星雲（M42）&lt;/option&gt;&lt;option value=&quot;crab&quot;&gt;かに星雲（M1）&lt;/option&gt;&lt;option value=&quot;eagle&quot;&gt;わし星雲（M16）&lt;/option&gt;&lt;/optgroup&gt;&lt;/select&gt;&lt;select id=&quot;objectCategory&quot; hidden aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;&lt;option value=&quot;planet&quot;&gt;惑星&lt;/option&gt;&lt;option value=&quot;star&quot;&gt;恒星&lt;/option&gt;&lt;option value=&quot;blackhole&quot;&gt;ブラックホール&lt;/option&gt;&lt;option value=&quot;nebula&quot;&gt;星雲&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;small&quot; id=&quot;objectInfo&quot;&gt;天体を選ぶと質量と距離の参考値が入ります。追加前に自由に変更できます。実際の天体位置を再現するものではありません。&lt;/p&gt;&lt;label for=&quot;newName&quot;&gt;天体名&lt;/label&gt;&lt;input id=&quot;newName&quot; value=&quot;新しい惑星&quot; maxlength=&quot;24&quot;&gt;&lt;label for=&quot;newMass&quot;&gt;質量（地球 = 1）&lt;/label&gt;&lt;input id=&quot;newMass&quot; type=&quot;number&quot; min=&quot;0.000001&quot; max=&quot;100000000000000000&quot; step=&quot;0.1&quot; value=&quot;1&quot;&gt;&lt;label for=&quot;newRadius&quot; id=&quot;distanceLabel&quot;&gt;中心からの距離（AU）&lt;/label&gt;&lt;input id=&quot;newRadius&quot; type=&quot;number&quot; min=&quot;0.2&quot; max=&quot;50&quot; step=&quot;0.1&quot; value=&quot;1.5&quot;&gt;&lt;button id=&quot;add&quot; class=&quot;primary&quot; style=&quot;width:100%;margin-top:10px&quot;&gt;円軌道で追加&lt;/button&gt;&lt;p class=&quot;small&quot;&gt;AU（天文単位）は地球と太陽の平均距離に相当します。追加時の速度は中心天体に対する円軌道の近似値です。&lt;/p&gt;&lt;/section&gt;&lt;/details&gt;&lt;section class=&quot;exp-stats&quot;&gt;&lt;h2&gt;観測データ&lt;/h2&gt;&lt;div id=&quot;stats&quot; class=&quot;stat&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;div id=&quot;selected&quot; class=&quot;note&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;p id=&quot;message&quot; class=&quot;note&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;footer&gt;計算モデル：太陽系は2次元N体重力・リープフロッグ積分、銀河視点は模式的な等速円運動。実天体の精密暦ではなく教育用の近似モデルです。衝突・潮汐・相対論効果は未実装です。&lt;/footer&gt;&lt;/aside&gt;&lt;/div&gt;&lt;script&gt;
+(()=&gt;{&#x27;use strict&#x27;;const G=4*Math.PI*Math.PI,EARTH=1/332946,MOON=EARTH/81.3;const canvas=document.getElementById(&#x27;space&#x27;),ctx=canvas.getContext(&#x27;2d&#x27;);const $=id=&gt;document.getElementById(id);let bodies=[],nebulae=[],sceneExtras=[],paused=false,years=0,galaxyMyr=0,selected=1,panX=0,panY=0,scale=1,baseMass=1,specialOrbitDt=0,steps=0;const colors=[&#x27;#ffca69&#x27;,&#x27;#65bbff&#x27;,&#x27;#c5d4ed&#x27;,&#x27;#ff8b8b&#x27;,&#x27;#9de2ba&#x27;,&#x27;#d8a6ff&#x27;];const stars=Array.from({length:170},(_,i)=&gt;({x:fract(Math.sin(i*127.1)*43758.5),y:fract(Math.sin(i*311.7)*18394.1),a:.2+fract(Math.sin(i*19.1)*2389)*.5}));function fract(x){return x-Math.floor(x)}function body(name,m,x,y,vx,vy,color,size){return{name,m,x,y,vx,vy,color,size,trail:[]}}function setup(){let p=$(&#x27;preset&#x27;).value;years=0;galaxyMyr=0;nebulae=[];sceneExtras=[];specialOrbitDt=0;steps=0;panX=panY=0;scale=1;paused=false;$(&#x27;play&#x27;).textContent=&#x27;❚❚&#x27;;if(p===&#x27;full&#x27;||p===&#x27;pluto&#x27;||p===&#x27;jupiter&#x27;){const entries=[[&#x27;水星&#x27;,.0553,.387,&#x27;#b4b8c1&#x27;],[&#x27;金星&#x27;,.815,.723,&#x27;#e8c48d&#x27;],[&#x27;地球&#x27;,1,1,colors[1]],[&#x27;火星&#x27;,.107,1.524,&#x27;#e58968&#x27;],[&#x27;木星&#x27;,317.8,5.203,&#x27;#d9ae89&#x27;],[&#x27;土星&#x27;,95.16,9.537,&#x27;#e3d4a2&#x27;],[&#x27;天王星&#x27;,14.54,19.19,&#x27;#91dce1&#x27;],[&#x27;海王星&#x27;,17.15,30.07,&#x27;#638bff&#x27;]];if(p===&#x27;jupiter&#x27;)entries.splice(5);if(p===&#x27;pluto&#x27;)entries.push([&#x27;冥王星（準惑星）&#x27;,.00218,39.48,&#x27;#c2b6a8&#x27;]);bodies=[body(&#x27;太陽&#x27;,1,0,0,0,0,colors[0],13),...entries.map(([name,m,r,color],i)=&gt;{let angle=i*2.3999632297;return body(name,m*EARTH,r*Math.cos(angle),r*Math.sin(angle),-Math.sin(angle)*Math.sqrt(G/r),Math.cos(angle)*Math.sqrt(G/r),color,5);})];scale=p===&#x27;pluto&#x27;?.032:p===&#x27;jupiter&#x27;?.24:.042;}else if(p===&#x27;solar&#x27;){bodies=[body(&#x27;太陽&#x27;,1,0,0,0,0,colors[0],13),body(&#x27;地球&#x27;,EARTH,1,0,0,2*Math.PI,colors[1],6),body(&#x27;月&#x27;,MOON,1+.00257,0,0,2*Math.PI+2*Math.PI*.00257/(27.32/365.25),colors[2],3)];}else if(p===&#x27;binary&#x27;){bodies=[body(&#x27;恒星A&#x27;,.8,-.3,0,0,-2.1,colors[0],11),body(&#x27;恒星B&#x27;,.6,.4,0,0,2.8,colors[3],10),body(&#x27;惑星&#x27;,EARTH,2.5,0,0,4.6,colors[1],5)];}else{bodies=[body(&#x27;天体A&#x27;,1,-.7,0,.0,-2.0,colors[0],11),body(&#x27;天体B&#x27;,.8,.7,0,0,2.0,colors[3],10),body(&#x27;天体C&#x27;,.4,0,1.1,-3,0,colors[4],8)];}baseMass=bodies[0].m;$(&#x27;mass&#x27;).value=1;$(&#x27;massText&#x27;).textContent=&#x27;1.00&#x27;;selected=1;draw();}function acceleration(){let a=bodies.map(()=&gt;({x:0,y:0}));for(let i=0;i&lt;bodies.length;i++)for(let j=i+1;j&lt;bodies.length;j++){let dx=bodies[j].x-bodies[i].x,dy=bodies[j].y-bodies[i].y,r2=dx*dx+dy*dy+.000001,inv=1/(r2*Math.sqrt(r2)),f=G*inv;a[i].x+=f*bodies[j].m*dx;a[i].y+=f*bodies[j].m*dy;a[j].x-=f*bodies[i].m*dx;a[j].y-=f*bodies[i].m*dy;}return a;}function integrate(dt){let a=acceleration();for(let i=0;i&lt;bodies.length;i++){let b=bodies[i];b.vx+=a[i].x*dt/2;b.vy+=a[i].y*dt/2;b.x+=b.vx*dt;b.y+=b.vy*dt;}a=acceleration();for(let i=0;i&lt;bodies.length;i++){let b=bodies[i];b.vx+=a[i].x*dt/2;b.vy+=a[i].y*dt/2;}years+=dt;steps++;if(steps%3===0){let max=+$(&#x27;trail&#x27;).value;for(let b of bodies){b.trail.push([b.x,b.y]);if(b.trail.length&gt;max)b.trail.shift();}}}function dims(){let r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(r.width*dpr)||canvas.height!==Math.round(r.height*dpr)){canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);}ctx.setTransform(dpr,0,0,dpr,0,0);return{w:r.width,h:r.height};}function draw(){let {w,h}=dims();ctx.clearRect(0,0,w,h);if($(&#x27;viewMode&#x27;).value===&#x27;galaxy&#x27;){drawGalaxy(w,h);return;}if($(&#x27;viewMode&#x27;).value!==&#x27;solar&#x27;){drawScaleScene(w,h);return;}for(let s of stars){ctx.fillStyle=`rgba(214,231,255,${s.a})`;ctx.fillRect(s.x*w,s.y*h,1.3,1.3);}let unit=Math.min(w,h)*.31*scale;let px=x=&gt;w/2+panX+x*unit,py=y=&gt;h/2+panY-y*unit;ctx.lineWidth=1;ctx.strokeStyle=&#x27;#405273&#x27;;ctx.beginPath();ctx.arc(px(0),py(0),unit,0,2*Math.PI);ctx.stroke();for(let n of nebulae){let x=px(n.x),y=py(n.y),r=Math.max(22,Math.min(160,n.radius*unit));let g=ctx.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,n.color+&quot;99&quot;);g.addColorStop(.5,n.color+&quot;40&quot;);g.addColorStop(1,n.color+&quot;00&quot;);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.fillStyle=&quot;#d9e6ff&quot;;ctx.font=&quot;16px system-ui&quot;;ctx.fillText(n.name,x+12,y-12);}for(let b of bodies){if(b.trail.length&gt;1){ctx.beginPath();b.trail.forEach(([x,y],i)=&gt;i?ctx.lineTo(px(x),py(y)):ctx.moveTo(px(x),py(y)));ctx.strokeStyle=b.color+&#x27;88&#x27;;ctx.lineWidth=1.5;ctx.stroke();}}bodies.forEach((b,i)=&gt;{let x=px(b.x),y=py(b.y);if(x&lt;-30||x&gt;w+30||y&lt;-30||y&gt;h+30)return;let glow=ctx.createRadialGradient(x,y,1,x,y,b.size*2.5);glow.addColorStop(0,b.color+&#x27;99&#x27;);glow.addColorStop(1,b.color+&#x27;00&#x27;);ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,b.size*2.5,0,Math.PI*2);ctx.fill();ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(x,y,b.size,0,Math.PI*2);ctx.fill();if(i===selected){ctx.strokeStyle=&#x27;#fff&#x27;;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,b.size+5,0,2*Math.PI);ctx.stroke();}ctx.fillStyle=&#x27;#dce8fc&#x27;;ctx.font=&#x27;16px system-ui&#x27;;ctx.fillText(b.name,x+b.size+8,y-8);});$(&#x27;badge&#x27;).textContent=`経過時間 ${years.toFixed(2)} 年 ｜ 天体 ${bodies.length} 個 ${paused?&#x27;｜ 停止中&#x27;:&#x27;&#x27;}`;let b=bodies[selected]||bodies[0];$(&#x27;stats&#x27;).innerHTML=`経過時間：&lt;strong&gt;${years.toFixed(3)} 年&lt;/strong&gt;&lt;br&gt;天体数：&lt;strong&gt;${bodies.length}&lt;/strong&gt;&lt;br&gt;選択天体：&lt;strong&gt;${escapeHTML(b.name)}&lt;/strong&gt;&lt;br&gt;中心からの距離：&lt;strong&gt;${Math.hypot(b.x-bodies[0].x,b.y-bodies[0].y).toFixed(4)} AU&lt;/strong&gt;&lt;br&gt;速度：&lt;strong&gt;${(Math.hypot(b.vx,b.vy)*4.74047).toFixed(2)} km/s&lt;/strong&gt;`;$(&#x27;selected&#x27;).textContent=`質量：${(b.m/EARTH).toFixed(3)} 地球質量`; }const LY_AU=63241.077;const sceneCatalog={outer:[[&#x27;カイパーベルト内縁&#x27;,30,0,&#x27;#8ab6fa&#x27;,&#x27;belt&#x27;],[&#x27;海王星軌道&#x27;,30,.9,&#x27;#6e92ff&#x27;,&#x27;point&#x27;],[&#x27;オールトの雲（仮説上の範囲）&#x27;,50000,2.1,&#x27;#7b98c2&#x27;,&#x27;cloud&#x27;]],near:[[&#x27;太陽&#x27;,0,0,&#x27;#ffd67d&#x27;,&#x27;point&#x27;],[&#x27;プロキシマ・ケンタウリ&#x27;,4.22,.5,&#x27;#fa988a&#x27;,&#x27;point&#x27;],[&#x27;アルファ・ケンタウリA/B&#x27;,4.37,2.0,&#x27;#f9dc9d&#x27;,&#x27;point&#x27;],[&#x27;バーナード星&#x27;,5.97,3.5,&#x27;#ec9a7b&#x27;,&#x27;point&#x27;],[&#x27;シリウスA/B&#x27;,8.6,5.2,&#x27;#a4cfff&#x27;,&#x27;point&#x27;],[&#x27;ウォルフ359&#x27;,7.7,4.0,&#x27;#ed8e82&#x27;,&#x27;point&#x27;]],interstellar:[[&#x27;太陽&#x27;,0,0,&#x27;#ffd67d&#x27;,&#x27;point&#x27;],[&#x27;ヒアデス星団&#x27;,153,.7,&#x27;#ffce94&#x27;,&#x27;cluster&#x27;],[&#x27;プレアデス星団（M45）&#x27;,440,2.5,&#x27;#9bc5ff&#x27;,&#x27;cluster&#x27;],[&#x27;オリオン大星雲（M42）&#x27;,1350,4.3,&#x27;#d59aff&#x27;,&#x27;cloud&#x27;],[&#x27;かに星雲（M1）&#x27;,6500,5.5,&#x27;#f18b98&#x27;,&#x27;cloud&#x27;]],center:[[&#x27;いて座A*&#x27;,0,0,&#x27;#bd8bfa&#x27;,&#x27;blackhole&#x27;],[&#x27;S2（近似軌道）&#x27;,970,0,&#x27;#ffda9c&#x27;,&#x27;orbit&#x27;]],galaxy:[]};const sceneRadius={outer:100000,near:20,interstellar:7000,center:2200};function updateSceneHelp(){let mode=$(&#x27;viewMode&#x27;).value;let label={solar:&#x27;太陽系内のN体重力計算。距離単位はAU。&#x27;,outer:&#x27;太陽系外縁。オールトの雲は未確認の概念的な広がりです。&#x27;,near:&#x27;太陽からの距離は参考値。画面上の方向は実際の天球座標ではありません。&#x27;,interstellar:&#x27;星雲・星団の距離は参考値。方向と大きさは模式的です。&#x27;,center:&#x27;いて座A*の周囲を公転するS2の近似楕円軌道。一般相対論効果は未計算。&#x27;,galaxy:&#x27;銀河全体の等速円運動モデル。銀河の重力分布は未計算。&#x27;};$(&#x27;viewHelp&#x27;).textContent=label[mode]+($(&#x27;placementMode&#x27;).value===&#x27;reference&#x27;?&#x27; 実際の方位や3次元位置は未再現です。&#x27;:&#x27; 追加天体は任意の位置に置く仮想実験です。&#x27;);$(&#x27;distanceLabel&#x27;).textContent=mode===&#x27;solar&#x27;||mode===&#x27;outer&#x27;||mode===&#x27;center&#x27;?&#x27;中心からの距離（AU）&#x27;:&#x27;中心からの距離（光年）&#x27;;$(&#x27;newRadius&#x27;).max=mode===&#x27;solar&#x27;?50:100000;$(&#x27;newRadius&#x27;).value=mode===&#x27;solar&#x27;?1.5:mode===&#x27;near&#x27;?5:mode===&#x27;interstellar&#x27;?1000:mode===&#x27;center&#x27;?1000:10000;$(&#x27;availableInfo&#x27;).textContent=mode===&#x27;solar&#x27;?&#x27;太陽系では追加天体がN体重力計算に参加します。&#x27;:&#x27;この視点の追加天体は模式表示のみです。重力計算には参加しません。&#x27;;refreshCatalog();}function drawScaleScene(w,h){let mode=$(&#x27;viewMode&#x27;).value,extent=sceneRadius[mode],unit=Math.min(w,h)*.43/extent*scale,cx=w/2+panX,cy=h/2+panY;for(let st of stars){ctx.fillStyle=`rgba(215,228,255,${st.a})`;ctx.fillRect(st.x*w,st.y*h,1.3,1.3);}function mark(name,x,y,color,kind){let px=cx+x*unit,py=cy-y*unit;if(!Number.isFinite(px)||Math.abs(px)&gt;100000||Math.abs(py)&gt;100000)return;if(kind===&#x27;cloud&#x27;||kind===&#x27;cluster&#x27;){let r=kind===&#x27;cloud&#x27;?28:17,g=ctx.createRadialGradient(px,py,1,px,py,r);g.addColorStop(0,color+&#x27;aa&#x27;);g.addColorStop(1,color+&#x27;00&#x27;);ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,r,0,Math.PI*2);ctx.fill();}ctx.fillStyle=color;ctx.beginPath();ctx.arc(px,py,kind===&#x27;blackhole&#x27;?8:4,0,Math.PI*2);ctx.fill();ctx.fillStyle=&#x27;#e6eeff&#x27;;ctx.font=&#x27;16px system-ui&#x27;;ctx.fillText(name,px+9,py-9);}let entries=sceneCatalog[mode]||[];if(mode===&#x27;outer&#x27;){for(let [r,color] of [[30,&#x27;#6a89c6&#x27;],[50,&#x27;#8295c4&#x27;],[2000,&#x27;#5c75a1&#x27;],[50000,&#x27;#456085&#x27;]]){ctx.strokeStyle=color;ctx.setLineDash([4,5]);ctx.beginPath();ctx.arc(cx,cy,r*unit,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);}mark(&#x27;太陽&#x27;,0,0,&#x27;#ffd67d&#x27;,&#x27;point&#x27;);}else if(mode===&#x27;center&#x27;){let a=970,e=.885,period=16.05,t=galaxyMyr*1e6/period*2*Math.PI;t=t%(2*Math.PI);let E=t;for(let i=0;i&lt;8;i++)E-=(E-e*Math.sin(E)-t)/(1-e*Math.cos(E));let x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E);ctx.strokeStyle=&#x27;#8da6c5&#x27;;ctx.beginPath();for(let i=0;i&lt;=240;i++){let th=i/240*Math.PI*2,X=cx+a*(Math.cos(th)-e)*unit,Y=cy-a*Math.sqrt(1-e*e)*Math.sin(th)*unit;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();mark(&#x27;いて座A*&#x27;,0,0,&#x27;#b890f5&#x27;,&#x27;blackhole&#x27;);mark(&#x27;S2&#x27;,x,y,&#x27;#ffda9c&#x27;,&#x27;point&#x27;);}else for(let [name,d,angle,color,kind] of entries){if(kind===&#x27;belt&#x27;)continue;mark(name,d*Math.cos(angle),d*Math.sin(angle),color,kind);}for(let item of sceneExtras.filter(v=&gt;v.mode===mode))mark(item.name,item.x,item.y,item.color,item.kind);let unitLabel=mode===&#x27;outer&#x27;||mode===&#x27;center&#x27;?&#x27;AU&#x27;:&#x27;光年&#x27;,timeLabel=mode===&#x27;center&#x27;?`${(galaxyMyr*1e6).toFixed(2)} 年`:&#x27;静止模式図（運動未実装）&#x27;;$(&#x27;badge&#x27;).textContent=`${mode===&#x27;center&#x27;?&#x27;銀河中心&#x27;:mode===&#x27;near&#x27;?&#x27;近傍恒星系&#x27;:mode===&#x27;outer&#x27;?&#x27;太陽系外縁&#x27;:&#x27;星間空間&#x27;} ｜ 範囲 約${extent.toLocaleString()} ${unitLabel}`;$(&#x27;stats&#x27;).innerHTML=`観測範囲：&lt;strong&gt;${extent.toLocaleString()} ${unitLabel}&lt;/strong&gt;&lt;br&gt;模式時間：&lt;strong&gt;${timeLabel}&lt;/strong&gt;&lt;br&gt;追加表示：&lt;strong&gt;${sceneExtras.filter(v=&gt;v.mode===mode).length} 件&lt;/strong&gt;`;$(&#x27;selected&#x27;).textContent=&#x27;距離は概算値です。方向・星雲の広がり・天体の画面上の大きさは実寸や正確な3次元位置ではありません。&#x27;;}function drawGalaxy(w,h){const cx=w/2,cy=h/2,R=Math.min(w,h)*.34;for(let s of stars){ctx.fillStyle=`rgba(214,231,255,${s.a})`;ctx.fillRect(s.x*w,s.y*h,1.3,1.3);}ctx.save();ctx.translate(cx,cy);for(let arm=0;arm&lt;4;arm++){for(let i=0;i&lt;300;i++){let t=i/300,r=R*(.08+.95*t),theta=arm*Math.PI/2+t*4.6,scatter=Math.sin(i*37.1+arm*9)*R*.045;ctx.fillStyle=`rgba(117,161,242,${.08+.27*(1-t)})`;ctx.beginPath();ctx.arc((r+scatter)*Math.cos(theta),(r+scatter)*Math.sin(theta),1.4,0,Math.PI*2);ctx.fill();}}let core=ctx.createRadialGradient(0,0,0,0,0,R*.22);core.addColorStop(0,&#x27;#fff0bd&#x27;);core.addColorStop(.3,&#x27;#e8b87e99&#x27;);core.addColorStop(1,&#x27;#b77a4200&#x27;);ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,R*.22,0,Math.PI*2);ctx.fill();ctx.strokeStyle=&#x27;#75d8f088&#x27;;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(0,0,R*.68,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);let theta=galaxyMyr/230*2*Math.PI-.8,x=R*.68*Math.cos(theta),y=R*.68*Math.sin(theta);ctx.fillStyle=&#x27;#ffd66d&#x27;;ctx.beginPath();ctx.arc(x,y,6,0,2*Math.PI);ctx.fill();ctx.strokeStyle=&#x27;#fff&#x27;;ctx.beginPath();ctx.arc(x,y,10,0,2*Math.PI);ctx.stroke();ctx.font=&#x27;16px system-ui&#x27;;ctx.fillStyle=&#x27;#fff&#x27;;ctx.fillText(&#x27;太陽系&#x27;,x+13,y-9);ctx.fillStyle=&#x27;#fff1ce&#x27;;ctx.fillText(&#x27;銀河中心&#x27;,12,16);for(let [i,item] of sceneExtras.filter(v=&gt;v.mode===&#x27;galaxy&#x27;).entries()){let a=i*2.4,rr=R*(.25+.07*(i%6));ctx.fillStyle=item.color;ctx.beginPath();ctx.arc(rr*Math.cos(a),rr*Math.sin(a),5,0,Math.PI*2);ctx.fill();ctx.fillStyle=&#x27;#e6eeff&#x27;;ctx.fillText(item.name,rr*Math.cos(a)+8,rr*Math.sin(a)-8);}ctx.restore();$(&#x27;badge&#x27;).textContent=`銀河内の経過時間 ${galaxyMyr.toFixed(1)} 百万年 ｜ 太陽系の概念的な軌道`; $(&#x27;stats&#x27;).innerHTML=`銀河内の経過時間：&lt;strong&gt;${galaxyMyr.toFixed(2)} 百万年&lt;/strong&gt;&lt;br&gt;銀河中心からの距離：&lt;strong&gt;約26,000 光年&lt;/strong&gt;&lt;br&gt;公転周期：&lt;strong&gt;約2.3億年&lt;/strong&gt;&lt;br&gt;モデル：&lt;strong&gt;銀河中心周りの等速円運動&lt;/strong&gt;`;$(&#x27;selected&#x27;).textContent=&#x27;模式図です。銀河の重力分布・渦状腕の運動・太陽系の上下振動は計算していません。太陽系内の重力計算とは別の表示です。&#x27;;}function escapeHTML(s){return s.replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,c=&gt;({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));}let last=performance.now();function frame(now){let elapsed=Math.min((now-last)/1000,.05);last=now;if(!paused){if($(&#x27;viewMode&#x27;).value===&#x27;galaxy&#x27;||$(&#x27;viewMode&#x27;).value===&#x27;outer&#x27;||$(&#x27;viewMode&#x27;).value===&#x27;near&#x27;||$(&#x27;viewMode&#x27;).value===&#x27;interstellar&#x27;||$(&#x27;viewMode&#x27;).value===&#x27;center&#x27;){galaxyMyr+=elapsed*+$(&#x27;speed&#x27;).value*($(&#x27;viewMode&#x27;).value===&#x27;center&#x27;?.000002:3);}else{let n=Math.min(80,Math.max(1,Math.ceil(elapsed*60*+$(&#x27;speed&#x27;).value)));for(let i=0;i&lt;n;i++)integrate(specialOrbitDt?specialOrbitDt*+$(&#x27;speed&#x27;).value/n:elapsed*+$(&#x27;speed&#x27;).value*.075/n);}}draw();requestAnimationFrame(frame);}function message(s){$(&#x27;message&#x27;).textContent=s;}function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement(&#x27;a&#x27;);a.href=url;a.download=name;a.click();setTimeout(()=&gt;URL.revokeObjectURL(url),2000);} const planetData={mercury:[&#x27;水星&#x27;,.0553,.387],venus:[&#x27;金星&#x27;,.815,.723],earth:[&#x27;地球&#x27;,1,1],mars:[&#x27;火星&#x27;,.107,1.524],jupiter:[&#x27;木星&#x27;,317.8,5.203],saturn:[&#x27;土星&#x27;,95.16,9.537],uranus:[&#x27;天王星&#x27;,14.54,19.19],neptune:[&#x27;海王星&#x27;,17.15,30.07],pluto:[&#x27;冥王星（準惑星）&#x27;,.00218,39.48]};const catalog={planet:Object.entries(planetData).map(([key,p])=&gt;[key,...p,&#x27;惑星の平均的な質量と軌道半径&#x27;]),star:[[&#x27;sirius&#x27;,&#x27;シリウスA&#x27;,2.06*332946,2,&#x27;太陽の約2.06倍の質量&#x27;],[&#x27;betelgeuse&#x27;,&#x27;ベテルギウス&#x27;,16.5*332946,3,&#x27;質量は不確実。約16.5太陽質量の参考値&#x27;],[&#x27;rigel&#x27;,&#x27;リゲル&#x27;,21*332946,4,&#x27;約21太陽質量の参考値&#x27;]],blackhole:[[&#x27;sgr&#x27;,&#x27;いて座A*&#x27;,4.0e6*332946,8,&#x27;約400万太陽質量。近傍では相対論が必要&#x27;],[&#x27;m87&#x27;,&#x27;M87*&#x27;,6.5e9*332946,12,&#x27;約65億太陽質量。現実には別の銀河&#x27;],[&#x27;ton&#x27;,&#x27;TON 618&#x27;,4.07e10*332946,15,&#x27;約407億太陽質量の推定値。大きな不確実性あり&#x27;]],nebula:[[&#x27;orion&#x27;,&#x27;オリオン大星雲（M42）&#x27;,0,2,&#x27;星形成領域。重力計算に加えない&#x27;],[&#x27;crab&#x27;,&#x27;かに星雲（M1）&#x27;,0,2,&#x27;超新星残骸。重力計算に加えない&#x27;],[&#x27;eagle&#x27;,&#x27;わし星雲（M16）&#x27;,0,2,&#x27;星形成領域。重力計算に加えない&#x27;]]};function refreshCatalog(){let cat=$(&#x27;objectCategory&#x27;).value;$(&#x27;objectInfo&#x27;).textContent=cat===&#x27;nebula&#x27;?&#x27;星雲はガス・塵の広がりとして表示します。重力計算には参加しません。&#x27;:cat===&#x27;blackhole&#x27;?&#x27;巨大質量は現在の太陽系を不安定にします。別の実験空間として中心に配置します（ニュートン力学近似）。&#x27;:&#x27;天体を選ぶと質量と距離の参考値が入ります。追加前に自由に変更できます。実際の天体位置を再現するものではありません。&#x27;;}function chooseKnown(key){let cat=$(&#x27;objectCategory&#x27;).value,p=(catalog[cat]||[]).find(x=&gt;x[0]===key)||Object.values(catalog).flat().find(x=&gt;x[0]===key);if(!p)return;$(&#x27;newName&#x27;).value=p[1];if(cat!==&#x27;nebula&#x27;)$(&#x27;newMass&#x27;).value=p[2];$(&#x27;newRadius&#x27;).value=sceneRadius[$(&#x27;viewMode&#x27;).value]&amp;&amp;$(&#x27;placementMode&#x27;).value===&#x27;reference&#x27;?(sceneCatalog[$(&#x27;viewMode&#x27;).value]||[]).find(v=&gt;v[0]===p[1])?.[1]||p[3]:p[3];message(p[4]+&#x27;。数値は編集できます。&#x27;);}$(&#x27;knownObject&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{let key=e.target.value;if(!key){$(&#x27;objectCategory&#x27;).value=&#x27;planet&#x27;;$(&#x27;newName&#x27;).value=&#x27;新しい惑星&#x27;;$(&#x27;newMass&#x27;).value=1;refreshCatalog();message(&#x27;自由設定：名前・質量・距離を自由に決められます。&#x27;);return;}for(let cat in catalog){if(catalog[cat].some(x=&gt;x[0]===key)){$(&#x27;objectCategory&#x27;).value=cat;break;}}refreshCatalog();chooseKnown(key);});refreshCatalog();$(&#x27;viewMode&#x27;).addEventListener(&#x27;change&#x27;,updateSceneHelp);$(&#x27;placementMode&#x27;).addEventListener(&#x27;change&#x27;,updateSceneHelp);$(&#x27;reset&#x27;).onclick=setup;$(&#x27;play&#x27;).onclick=()=&gt;{paused=!paused;const b=$(&#x27;play&#x27;);b.textContent=paused?&#x27;▶&#x27;:&#x27;❚❚&#x27;;b.setAttribute(&#x27;aria-label&#x27;,paused?&#x27;再開&#x27;:&#x27;一時停止&#x27;);b.title=paused?&#x27;再開&#x27;:&#x27;一時停止&#x27;;};$(&#x27;mass&#x27;).oninput=e=&gt;{let m=+e.target.value;bodies[0].m=baseMass*m;$(&#x27;massText&#x27;).textContent=m.toFixed(2);};$(&#x27;speed&#x27;).oninput=e=&gt;$(&#x27;speedText&#x27;).textContent=e.target.value;$(&#x27;clear&#x27;).onclick=()=&gt;bodies.forEach(b=&gt;b.trail=[]);$(&#x27;zoomReset&#x27;).onclick=()=&gt;{panX=panY=0;scale=($(&#x27;preset&#x27;).value===&#x27;full&#x27;?.042:$(&#x27;preset&#x27;).value===&#x27;pluto&#x27;?.032:$(&#x27;preset&#x27;).value===&#x27;jupiter&#x27;?.24:1);};$(&#x27;add&#x27;).onclick=()=&gt;{let name=$(&#x27;newName&#x27;).value.trim()||&#x27;新しい天体&#x27;,m=+$(&#x27;newMass&#x27;).value,r=+$(&#x27;newRadius&#x27;).value,cat=$(&#x27;objectCategory&#x27;).value;if($(&#x27;viewMode&#x27;).value!==&#x27;solar&#x27;){let mode=$(&#x27;viewMode&#x27;).value,extent=sceneRadius[mode]||30000,dist=+$(&#x27;newRadius&#x27;).value;if(!Number.isFinite(dist)||dist&lt;=0){message(&#x27;距離を正の数で入力してください。&#x27;);return;}let kind=cat===&#x27;nebula&#x27;?&#x27;cloud&#x27;:cat===&#x27;blackhole&#x27;?&#x27;blackhole&#x27;:&#x27;point&#x27;;let matched=$(&#x27;placementMode&#x27;).value===&#x27;reference&#x27;?(sceneCatalog[mode]||[]).find(v=&gt;v[0]===name):null;let angle=matched?matched[2]:sceneExtras.length*2.4;sceneExtras.push({mode,name,x:dist*Math.cos(angle),y:dist*Math.sin(angle),color:kind===&#x27;cloud&#x27;?&#x27;#c88bff&#x27;:&#x27;#f7d69e&#x27;,kind});message(&#x27;この視点に模式表示として追加しました。重力計算には参加しません。&#x27;);return;}if(!Number.isFinite(r)||r&lt;.2||r&gt;50){message(&#x27;太陽系では距離を0.2〜50 AUで入力してください。&#x27;);return;}if(cat===&#x27;nebula&#x27;){nebulae.push({name,x:r*Math.cos(nebulae.length*2),y:r*Math.sin(nebulae.length*2),radius:Math.min(3,r*.3),color:[&#x27;#c46af2&#x27;,&#x27;#e87386&#x27;,&#x27;#70b4ef&#x27;][nebulae.length%3]});message(name+&#x27;を観賞用の星雲として配置しました。&#x27;);return;}if(!Number.isFinite(m)||m&lt;=0||m&gt;1e17){message(&#x27;質量は0より大きく1e17地球質量以下で入力してください。&#x27;);return;}if(cat===&#x27;blackhole&#x27;){let mass=m*EARTH;bodies=[body(name,mass,0,0,0,0,&#x27;#aa8bfa&#x27;,12),body(&#x27;試験恒星&#x27;,1, r,0,0,Math.sqrt(G*mass/r),&#x27;#ffce75&#x27;,6)];baseMass=mass;specialOrbitDt=.004*Math.sqrt(r*r*r/mass);years=0;steps=0;scale=.8;selected=0;$(&#x27;mass&#x27;).value=1;$(&#x27;massText&#x27;).textContent=&#x27;1.00&#x27;;message(&#x27;ブラックホール中心の独立した仮想実験に切り替えました。近傍の軌道は正確ではありません。&#x27;);return;}if(bodies.length&gt;=30){message(&#x27;重力計算対象は最大30個です。&#x27;);return;}let center=bodies[0],v=Math.sqrt(G*center.m/r);bodies.push(body(name,m*EARTH,center.x+r,center.y,center.vx,center.vy+v,cat===&#x27;star&#x27;?&#x27;#ffddac&#x27;:colors[bodies.length%colors.length],cat===&#x27;star&#x27;?9:5));selected=bodies.length-1;message(name+&#x27;を仮想配置しました。&#x27;);};const pointers=new Map();let gesture=null;function pinchInfo(){let v=[...pointers.values()];return{distance:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y),x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2};}canvas.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false});canvas.setPointerCapture(e.pointerId);if(pointers.size===2){let p=pinchInfo();gesture={distance:p.distance,scale,panX,panY,x:p.x,y:p.y};for(let v of pointers.values())v.moved=true;}});canvas.addEventListener(&#x27;pointermove&#x27;,e=&gt;{let p=pointers.get(e.pointerId);if(!p)return;let dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(Math.hypot(p.x-p.startX,p.y-p.startY)&gt;7)p.moved=true;if(pointers.size&gt;=2){let q=pinchInfo();if(!gesture){gesture={distance:q.distance,scale,panX,panY,x:q.x,y:q.y};}let newScale=Math.max(.015,Math.min(30,gesture.scale*q.distance/Math.max(1,gesture.distance)));let rect=canvas.getBoundingClientRect(),centerX=rect.width/2,centerY=rect.height/2,ratio=newScale/gesture.scale;scale=newScale;panX=(gesture.x-rect.left-centerX-gesture.panX)*(1-ratio)+gesture.panX+(q.x-gesture.x);panY=(gesture.y-rect.top-centerY-gesture.panY)*(1-ratio)+gesture.panY+(q.y-gesture.y);return;}if(pointers.size===1){panX+=dx;panY+=dy;}});function finishPointer(e){let p=pointers.get(e.pointerId);if(!p)return;if(pointers.size===1&amp;&amp;!p.moved&amp;&amp;$(&#x27;viewMode&#x27;).value===&#x27;solar&#x27;){let r=canvas.getBoundingClientRect(),unit=Math.min(r.width,r.height)*.31*scale,x=e.clientX-r.left,y=e.clientY-r.top,best=25;for(let i=0;i&lt;bodies.length;i++){let b=bodies[i],dist=Math.hypot(x-(r.width/2+panX+b.x*unit),y-(r.height/2+panY-b.y*unit));if(dist&lt;best){best=dist;selected=i;}}}pointers.delete(e.pointerId);if(pointers.size&lt;2)gesture=null;if(pointers.size===1){let remaining=[...pointers.values()][0];remaining.moved=true;remaining.startX=remaining.x;remaining.startY=remaining.y;}}canvas.addEventListener(&#x27;pointerup&#x27;,finishPointer);canvas.addEventListener(&#x27;pointercancel&#x27;,finishPointer);canvas.addEventListener(&#x27;wheel&#x27;,e=&gt;{e.preventDefault();scale=Math.max(.15,Math.min(8,scale*(e.deltaY&lt;0?1.1:.9)));},{passive:false});setup();requestAnimationFrame(frame);})();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+" style="display:block;width:100%;border:0;background:transparent"></iframe></div>
+<main id="modernMain"><div id="stage"><canvas id="sky" aria-label="宇宙の観測・シミュレーション表示"></canvas><div id="badge"></div><div class="tip">天体をタップ（クリック）で選択 ／ 指1本で移動、2本指で拡大・縮小（PC：ドラッグ・ホイール）</div></div><aside><div id="observePanel"><section><h2>観測する宇宙</h2><label for="region">観測範囲</label><select id="region"><option value="solar">太陽系（8惑星）</option><option value="local">近傍恒星系</option><option value="nebula">星雲・星団</option><option value="milky">天の川銀河</option><option value="outside">銀河系外</option></select><div class="row" style="margin-top:12px"><button id="resetView" aria-label="表示を戻す" title="表示を戻す">⟲</button><button id="pause" aria-label="一時停止" title="一時停止">❚❚</button></div></section><section><h2>天体の情報</h2><div id="objectDetail" class="card" aria-live="polite"></div><p class="muted">天体の位置は教育用の模式配置です。観測画像はNASA等の公開ページへのリンクから確認できます。実際の位置を正確に示す天文地図ではありません。</p></section></div><div id="experimentPanel" hidden><section><h2>将来起こり得る変化</h2><label for="scenario">テーマ</label><select id="scenario"><option value="sun">太陽の未来（明るさ・惑星の運命）</option><option value="moon">潮汐（月と1日の長さ）</option><option value="geo">地磁気逆転（磁極の反転）</option></select><label for="progress">将来までの時間：<output id="progressLabel">約0.0億年後</output></label><input id="progress" type="range" min="0" max="100" value="0" step="1"><div class="row"><button id="start" class="primary" aria-label="自動再生" title="自動再生">▶</button><button id="resetExperiment" aria-label="現在に戻す" title="現在に戻す">⟲</button></div></section><section><h2>計算結果</h2><div id="experimentResult" class="card" aria-live="polite"></div><p id="assumption" class="muted"></p></section></div></aside></main>
+<p class="app-note">教育用の近似モデルです。恒星進化・気候・潮汐の精密予測ではありません。月の破壊は未実装です。自由な天体追加や重力実験は「実験」タブに残しています。観測画像へのリンクはインターネット接続が必要です。</p>
+</div>
+<footer class="site-footer">
+  <p>Designed &amp; Developed by Eighty's Mind Judgement<br>℗ 2025 - 2026 Eighty's Mind Judgement<br>© 2025 - 2026 Eighty's Mind Judgement<br>Based in Japan | Active since November 8, 2025</p>
+  <p class="footer-sitemap"><a href="https://eightysmindjudgement.github.io/sitemap.html">SITEMAP</a></p>
+</footer>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),cv=$('sky'),c=cv.getContext('2d');let tab='observe',region='solar',t=0,playing=true,expPlay=false,expVal=0,hitPoints=[],downAt=null,scale=1,panX=0,panY=0,last=performance.now();const TAU=2*Math.PI;const objects={solar:[['太陽','恒星','太陽系の中心。約46億年前に誕生。','https://science.nasa.gov/sun/'],['水星','惑星','太陽に最も近い惑星。','https://science.nasa.gov/mercury/'],['金星','惑星','厚い大気を持つ岩石惑星。','https://science.nasa.gov/venus/'],['地球','惑星','太陽から約1 AU。','https://science.nasa.gov/earth/'],['火星','惑星','太陽から約1.52 AU。','https://science.nasa.gov/mars/'],['木星','惑星','太陽系最大の惑星。','https://science.nasa.gov/jupiter/'],['土星','惑星','特徴的な環を持つ巨大惑星。','https://science.nasa.gov/saturn/'],['天王星','惑星','太陽から約19 AU。','https://science.nasa.gov/uranus/'],['海王星','惑星','太陽から約30 AU。','https://science.nasa.gov/neptune/']],local:[['太陽','恒星','近傍恒星系の基準点。','https://science.nasa.gov/sun/'],['プロキシマ・ケンタウリ','恒星','太陽から約4.2光年。','https://imagine.gsfc.nasa.gov/features/cosmic/solar_neighborhood_info.html'],['アルファ・ケンタウリA/B','連星','太陽から約4.4光年。','https://imagine.gsfc.nasa.gov/features/cosmic/solar_neighborhood_info.html'],['バーナード星','恒星','太陽から約6光年。','https://imagine.gsfc.nasa.gov/features/cosmic/solar_neighborhood_info.html'],['シリウス','連星','太陽から約8.6光年。','https://imagine.gsfc.nasa.gov/features/cosmic/solar_neighborhood_info.html']],nebula:[['オリオン大星雲 M42','星雲','約1,350～1,500光年先の星形成領域。','https://science.nasa.gov/image-detail/38451843462-a9098ae0eb-o/'],['プレアデス星団 M45','星団','すばる。約440光年先の散開星団。','https://science.nasa.gov/solar-system/skywatching/night-sky-network/spot-the-young-stars-of-the-hyades-and-pleiades/'],['かに星雲 M1','超新星残骸','超新星爆発の残骸。','https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/'],['わし星雲 M16','星雲','「創造の柱」で知られる星形成領域。','https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/']],milky:[['天の川銀河','銀河','太陽系が属する銀河。','https://science.nasa.gov/universe/galaxies/'],['いて座A*','ブラックホール','銀河中心の超大質量ブラックホール。約400万太陽質量。','https://science.nasa.gov/asset/webb/sagittarius-a/'],['S2','恒星','いて座A*の周囲を約16年で公転。','https://www.eso.org/public/news/eso2006/']],outside:[['M87*','ブラックホール','M87銀河中心。約65億太陽質量。','https://science.nasa.gov/svs/m87-telescopes-unite-in-unprecedented-observations-of-famous-black-hole/'],['TON 618','ブラックホール','非常に遠方のクエーサーを駆動する巨大ブラックホール。質量推定には大きな不確実性。','https://science.nasa.gov/universe/black-holes/']]};const planet=[['水星',.387,.24,'#aeb4c3'],['金星',.723,.615,'#f1d09a'],['地球',1,1,'#63b7ff'],['火星',1.524,1.881,'#ee9479'],['木星',5.203,11.86,'#dbb99b'],['土星',9.537,29.46,'#d9cb98'],['天王星',19.19,84,'#8bdbe0'],['海王星',30.07,164.8,'#608cff']];const starfield=Array.from({length:150},(_,i)=>({x:fract(Math.sin(i*128.3)*43821),y:fract(Math.sin(i*97.1)*12638),a:.2+fract(Math.sin(i*27.9)*362)*.6}));function fract(x){return x-Math.floor(x)}let selObj=0;function setOptions(){selObj=0;detail();}const FACTS={
+    '太陽':['約1億5,000万 km（1 AU、光で約8分20秒）','水素 約73％、ヘリウム 約25％','直径 約139万 km（地球の約109倍）／表面 約5,500℃、中心 約1,500万℃'],
+    '水星':['太陽から約0.39 AU（地球との距離は位置で変わる）','大きな鉄の核と岩石。大気はほぼない','直径 約4,880 km／公転 88日／表面 約−180〜430℃'],
+    '金星':['太陽から約0.72 AU','岩石惑星。大気は二酸化炭素 約96％、硫酸の雲','直径 約12,100 km／表面 約460℃で太陽系で最も熱い／自転は逆向き'],
+    '地球':['ここ。太陽から1 AU','鉄・酸素・ケイ素など。地表の約7割は海、大気は窒素 約78％・酸素 約21％','直径 約12,740 km／公転 365.25日'],
+    '火星':['太陽から約1.52 AU','岩石と酸化鉄（赤さの原因）。大気は薄い二酸化炭素','直径 約6,780 km／公転 687日／平均 約−63℃'],
+    '木星':['太陽から約5.2 AU','水素とヘリウムのガス惑星。固い地面はない','直径 約14万 km（地球の約11倍）／公転 約12年／大赤斑は巨大な嵐'],
+    '土星':['太陽から約9.5 AU','水素とヘリウム。環は氷と岩石の粒の集まり','直径 約12万 km／公転 約29年／密度は水より小さい'],
+    '天王星':['太陽から約19 AU','水・アンモニア・メタンの氷惑星。大気のメタンが青緑色のもと','直径 約5万 km／公転 約84年／自転軸が約98度倒れている'],
+    '海王星':['太陽から約30 AU','水・アンモニア・メタンの氷惑星。大気にメタン','直径 約4.9万 km／公転 約165年／風は時速2,000 kmを超える'],
+    'プロキシマ・ケンタウリ':['約4.24光年（太陽に最も近い恒星）','水素とヘリウムの赤色矮星','質量は太陽の約12％／惑星プロキシマbが知られている'],
+    'アルファ・ケンタウリA/B':['約4.37光年','水素とヘリウム','太陽に似た星と少し小さい星の連星。約80年で互いを回る'],
+    'バーナード星':['約5.96光年','水素とヘリウムの赤色矮星','質量は太陽の約16％／見かけの動き（固有運動）が最も大きい星'],
+    'シリウス':['約8.6光年','水素を燃やすA型星と、白色矮星シリウスBの連星','夜空で最も明るい恒星／質量は太陽の約2倍'],
+    'オリオン大星雲 M42':['約1,344光年','電離して光る水素ガスと塵','直径 約24光年／今まさに星が生まれている場所'],
+    'プレアデス星団 M45':['約444光年','青白い若い星々と、光を反射する塵','すばる。星の数は1,000以上／年齢 約1億年'],
+    'かに星雲 M1':['約6,500光年','超新星爆発で飛び散ったガス。中心に中性子星（パルサー）','1054年の超新星の残骸／直径 約11光年'],
+    'わし星雲 M16':['約5,700光年','水素ガスと塵','「創造の柱」で知られる星形成領域'],
+    '天の川銀河':['太陽系は中心から約2.6万光年','星・ガス・塵と、姿の見えない暗黒物質','直径 約10万光年／星の数は数千億／棒渦巻銀河'],
+    'いて座A*':['約2.6万光年（銀河の中心）','物質ではなく質量そのものが集中。周囲は高温のガス','質量は太陽の約430万倍／2022年に影が撮影された'],
+    'S2':['約2.6万光年','水素とヘリウムのB型星','約16年でいて座A*を公転。最も近づくとき光速の約3％まで加速'],
+    'M87*':['約5,350万光年','周囲は高温プラズマ。光速に近いジェットを噴く','質量は太陽の約65億倍／2019年、人類初のブラックホール撮影'],
+    'TON 618':['光が届くまで約104億年','クエーサー。周囲の降着円盤のガスが明るく光る','質量は太陽の約660億倍と推定（推定には大きな幅がある）']};function detail(){let o=objects[region][selObj]||objects[region][0],f=FACTS[o[0]];$('objectDetail').innerHTML=`<strong>${o[0]}</strong><br>${o[1]}<p>${o[2]}</p>${f?`<p>地球からの距離：<strong>${f[0]}</strong><br>主な物質：<strong>${f[1]}</strong><br>主な情報：<strong>${f[2]}</strong></p>`:''}<a href="${o[3]}" target="_blank" rel="noopener noreferrer">NASA・ESOの資料／観測画像を見る ↗</a>`;}function resize(){let r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}c.setTransform(d,0,0,d,0,0);return{w:r.width,h:r.height};}function circle(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}function text(s,x,y){c.fillStyle='#effaff';c.font='16px system-ui';c.fillText(s,x+8,y-8)}function ring(x,y,r,col){c.strokeStyle=col;c.lineWidth=1;c.beginPath();c.arc(x,y,r,0,TAU);c.stroke()}function glow(x,y,r,col){let g=c.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,col+'bb');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}function draw(){let {w,h}=resize(),cx=w/2+panX,cy=h/2+panY,sz=Math.min(w,h);c.clearRect(0,0,w,h);for(let s of starfield){c.fillStyle=`rgba(245,253,255,${s.a})`;c.fillRect(s.x*w,s.y*h,1.3,1.3);}hitPoints=[];if(tab==='experiment'){drawExperiment(cx,cy,sz);return;}if(region==='solar'){glow(cx,cy,24,'#ffd177');circle(cx,cy,10,'#ffd177');text('太陽',cx,cy);hitPoints.push({x:cx,y:cy,i:0});planet.forEach(([name,r,p,col],i)=>{let or=sz*.44*Math.sqrt(r/30.07)*scale;ring(cx,cy,or,'rgba(118,239,255,.28)');let a=t/p*TAU+i*.6,x=cx+or*Math.cos(a),y=cy+or*Math.sin(a);circle(x,y,Math.max(3,5-i*.2),col);c.fillStyle='#effaff';c.font='16px Arial';let dir=Math.cos(a)>=0?1:-1;c.textAlign=dir>0?'left':'right';let lr=i<4?or+26:or;c.fillText(name,cx+lr*Math.cos(a)+10*dir,cy+lr*Math.sin(a)-8-(i%2)*16);c.textAlign='left';hitPoints.push({x:x,y:y,i:i+1});});$('badge').textContent='太陽系｜軌道半径は圧縮表示、天体をタップで選択';}else if(region==='local'||region==='nebula'){let data=region==='local'?[[0,0,'太陽','#ffcf75','star'],[4.2,.6,'プロキシマ・ケンタウリ','#f58e82','star'],[4.4,2.4,'アルファ・ケンタウリ','#eacb9b','star'],[6,4,'バーナード星','#ed9c89','star'],[8.6,5.4,'シリウス','#b1d4ff','star']]:[[0,0,'太陽','#ffcf75','star'],[440,.7,'プレアデス星団','#95bdff','cloud'],[1350,2.3,'オリオン大星雲','#d58ef9','cloud'],[6500,4.1,'かに星雲','#ed8799','cloud'],[7000,5.2,'わし星雲','#8ddac9','cloud']];let max=region==='local'?11:7500,u=sz*.4/max*scale;data.forEach(([r,a,name,col,kind],di)=>{let x=cx+r*Math.cos(a)*u,y=cy-r*Math.sin(a)*u;if(kind==='cloud')glow(x,y,28,col);circle(x,y,4,col);text(name,x,y);let idx=region==='local'?di:[null,1,0,2,3][di];if(idx!==null&&idx!==undefined)hitPoints.push({x:x,y:y,i:idx});});$('badge').textContent=region==='local'?'近傍恒星系｜距離は概算・方向は模式配置':'星雲・星団｜距離は概算・方向は模式配置';}else if(region==='milky'){let R=sz*.37*scale;for(let arm=0;arm<4;arm++)for(let i=0;i<260;i++){let f=i/260,a=arm*Math.PI/2+f*4.6,r=R*(.08+.95*f);circle(cx+r*Math.cos(a),cy+r*Math.sin(a),1.1,'rgba(118,239,255,.4)')}glow(cx,cy,24,'#f9d39b');circle(cx,cy,5,'#b890f5');text('いて座A*',cx,cy);hitPoints.push({x:cx,y:cy,i:1});let a=t/230*TAU,rr=R*.66;circle(cx+rr*Math.cos(a),cy+rr*Math.sin(a),5,'#ffdb7d');text('太陽系',cx+rr*Math.cos(a),cy+rr*Math.sin(a));hitPoints.push({x:cx+rr*Math.cos(a),y:cy+rr*Math.sin(a),i:0});$('badge').textContent='天の川銀河｜模式図・太陽系の周回は概念モデル';}else{let d=sz*.24*scale;glow(cx-d,cy,48,'#ab8df0');circle(cx-d,cy,9,'#120d26');ring(cx-d,cy,14,'#c09bf4');text('M87*',cx-d,cy);hitPoints.push({x:cx-d,y:cy,i:0});glow(cx+d,cy,60,'#e9a9f2');circle(cx+d,cy,12,'#160b25');ring(cx+d,cy,19,'#d8a6ff');text('TON 618',cx+d,cy);hitPoints.push({x:cx+d,y:cy,i:1});$('badge').textContent='銀河系外｜実際の相対位置・大きさではありません';}let sel=hitPoints.find(p=>p.i===selObj);if(sel){ring(sel.x,sel.y,15,'rgba(98,251,255,.9)');ring(sel.x,sel.y,19,'rgba(207,92,255,.55)');}}
+function fmtFuture(v){let sc=$('scenario').value;if(sc==='sun')return '約'+v.toFixed(1)+'億年後';if(sc==='geo')return v<0.5?'現在の極性':'開始から約'+Math.round(v*100).toLocaleString()+'年';let man=Math.round(v*100);return man>=10000?'約1億年後':'約'+man.toLocaleString()+'万年後';}function sunLuminosity(y){const pts=[[0,1],[5.4,1.54],[6.5,12],[7,120],[7.3,600],[7.6,2700],[7.65,54],[7.7,60],[7.78,3000],[7.82,100],[7.9,1],[8.5,.05],[10,.003]];for(let i=1;i<pts.length;i++){if(y<=pts[i][0]){let a=pts[i-1],b=pts[i];return Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*(y-a[0])/(b[0]-a[0]));}}return .003;}const fateYears=[7.3,7.5,7.56,null,null,null,null,null];function sunRadiusAU(y){const pts=[[0,.00465],[5.4,.009],[6.5,.04],[7,.14],[7.3,.39],[7.5,.72],[7.56,1],[7.6,1.2],[7.65,.05],[7.7,.06],[7.78,.8],[7.82,.02],[7.9,.00005],[10,.00005]];for(let i=1;i<pts.length;i++){if(y<=pts[i][0]){let a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}}return .00005;}function sunStage(y){return y<5.4?'主系列（水素を燃やしている）':y<7.62?'赤色巨星へ膨張中':y<7.72?'ヘリウムフラッシュの後・水平分枝（ヘリウムを燃やしている）':y<7.8?'漸近巨星分枝（2度目の膨張）':y<7.95?'惑星状星雲（外層を放出）':'白色矮星（燃え尽きて冷えていく）';}function dispR(au,sz){return sz*.44*Math.sqrt(au/30.07);}function drawFuturePlanets(cx,cy,sz,years){planet.forEach(([name,au,per,col],i)=>{let r=dispR(au,sz),fy=fateYears[i],gone=i<2&&fy!==null&&years>=fy,scorched=i===2&&years>=7.56;ring(cx,cy,r,gone?'rgba(255,85,213,.16)':'rgba(118,239,255,.28)');if(gone)return;let a=t/Math.max(per,.24)*TAU*.35+i*1.7,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);circle(x,y,i<4?4:6,scorched?'#ff8c55':col);c.fillStyle='#effaff';c.font='16px Arial';let dir=Math.cos(a)>=0?1:-1;c.textAlign=dir>0?'left':'right';c.fillText(name+(scorched?'？':''),x+8*dir,y-8);c.textAlign='left';});}function fateList(years){return '<div class="fate-list">'+planet.map(([name],i)=>{let fy=fateYears[i];if(i<2)return `<span class="${years>=fy?'fate-gone':'fate-alive'}">${name}：${years>=fy?'消失':'残存'}（約${Math.round(fy*10)}億年後）</span>`;if(i===2)return `<span class="fate-unknown">地球：判定保留（約76億年後）</span>`;return `<span class="fate-alive">${name}：生き残る</span>`;}).join('')+'</div>';}function drawExperiment(cx,cy,sz){let sc=$('scenario').value,q=+$('progress').value/100,html='',note='';if(sc==='sun'){let years=10*q,au=sunRadiusAU(years),r=au/.00465,vis=Math.max(12,dispR(au,sz));glow(cx,cy,vis*1.9+Math.min(60,Math.log10(sunLuminosity(years)+1)*22),years>5.4?'#ff7a59':'#ffd177');drawFuturePlanets(cx,cy,sz,years);if(years>=7.78&&years<8.1){let sh=sz*(.1+(years-7.78)*.9);ring(cx,cy,sh,'rgba(98,251,255,.55)');ring(cx,cy,sh*.72,'rgba(207,92,255,.45)');ring(cx,cy,sh*1.25,'rgba(255,85,213,.3)');text('放出されたガス（惑星状星雲）',cx+sh*.72,cy-sh*.72);}circle(cx,cy,years>=7.9?6:vis,years>=7.9?'#eaf6ff':years>5.4?'#ff8c55':'#ffd070');text(years>=7.9?'白色矮星':'太陽',cx,cy);let L=sunLuminosity(years),Lf=L<0.01?L.toFixed(3):L<10?L.toFixed(2):Math.round(L).toLocaleString();html=`経過：<strong>約${(years*10).toFixed(1)}億年後</strong><br>段階：<strong>${sunStage(years)}</strong><br>太陽光度：<strong>現在の約${Lf}倍（模式値）</strong><br>太陽半径：<strong>${years>=7.9?'地球ほど（現在の約0.01倍）':'現在の約'+(r<10?r.toFixed(1):Math.round(r))+'倍（約'+(au<0.1?au.toFixed(3):au.toFixed(2))+' AU）'}</strong><br>地球の海：<strong>${years<1?'まだある（約10〜15億年後に消失の危機）':years<1.5?'消失の危機（約10〜15億年後）':'消失した頃'}</strong>`+fateList(years);note='太陽が燃え尽きるまでを一つの時間軸にまとめた模式モデルです（現在〜100億年後）。光度は主系列では10億年あたり約10％増加し、赤色巨星の最大半径は約1.2 AU（現在の約256倍、約76億年後）とするSchröder & Smith (2008)系の模式モデルです。その後、中心でヘリウムが一気に燃えるヘリウムフラッシュを経て太陽はいったん縮み（水平分枝）、約78億年後に2度目の膨張（漸近巨星分枝）のあと外層を放出して惑星状星雲となり、地球ほどの大きさの白色矮星が残ります。白色矮星は核融合を終えて冷えていくだけで、完全に冷えた黒色矮星になるには宇宙の現在の年齢をはるかに超える時間がかかると考えられています。水星と金星は膨張する太陽に飲み込まれ、火星以遠は生き残る見込みです。地球は、質量放出で軌道が広がる効果と潮汐で引き込まれる効果の綱引きで、飲み込まれる説と生き残る説があり確定していません。軌道半径は圧縮して表示しています。';$('badge').textContent='太陽の未来｜明るさ・膨張・8惑星の運命';}else if(sc==='moon'){let million=100*q,dist=384400+38*million,r=sz*(.18+.16*q),a=t*TAU/27.32,sx=cx-sz*.40;glow(sx,cy,44,'#ffda82');circle(sx,cy,15,'#ffca68');c.fillStyle='#effaff';c.font='16px Arial';c.textAlign='center';c.fillText('太陽',sx,cy+32);c.textAlign='left';c.strokeStyle='rgba(255,202,104,.45)';c.setLineDash([4,6]);c.lineWidth=1.5;c.beginPath();c.moveTo(sx+20,cy);c.lineTo(cx-34,cy);c.stroke();c.setLineDash([]);text('太陽の潮汐：月の約46%',sx+24,cy-14);ring(cx,cy,r,'rgba(118,239,255,.4)');c.strokeStyle='rgba(118,239,255,.55)';c.lineWidth=1.5;c.beginPath();c.ellipse(cx,cy,31,20,a,0,TAU);c.stroke();circle(cx,cy,24,'#6bb7ff');c.fillStyle='#effaff';c.textAlign='center';c.fillText('地球',cx,cy+42);c.textAlign='left';circle(cx+17*Math.cos(-t*2),cy+17*Math.sin(-t*2),3,'#effaff');circle(cx+r*Math.cos(a),cy+r*Math.sin(a),9,'#d6dce7');text('月',cx+r*Math.cos(a),cy+r*Math.sin(a));html=`経過：<strong>${million>=100?'約1億年後':'約'+Math.round(million*100).toLocaleString()+'万年後'}</strong><br>地球と月の平均距離：<strong>約${Math.round(dist).toLocaleString()} km</strong><br>現在との差：<strong>約${Math.round(dist-384400).toLocaleString()} km</strong><br>1日の長さ：<strong>約24時間${(23*million/60).toFixed(1)}分（現在より約${(23*million/60).toFixed(1)}分長い）</strong><br>現在の実測：<strong>月は年約3.8 cm後退、1日は1世紀あたり約2.3ミリ秒長く（潮汐分）</strong><br>太陽の潮汐：<strong>月の約46%</strong>`;note='月が遠ざかるのは仮定の話ではなく、アポロ計画で月面に置かれた反射器へのレーザー測距で実測されている、現在進行中の現象です。地球の自転が潮汐の膨らみを月より先へ運び、その膨らみが月を前方へ引くことで月は少しずつ外側へ移り、代わりに地球の自転は遅くなり、1日は1世紀あたり約2.3ミリ秒ずつ長くなっています（観測上の長期平均は、地殻の反動などの影響で約1.7ミリ秒/世紀です）。太陽も潮汐を起こしますが、はるかに遠いため月の約46%にとどまります。この画面の未来の距離と1日の長さは、現在のペースが続くと仮定した単純な外挿で、実際の速度は海の形などで変わります。月が地球を離れてしまう前に、太陽の進化（「太陽の未来」テーマ）が地球と月の運命を決めると考えられています。太陽までの距離は模式表示です。';$('badge').textContent='潮汐｜月は遠ざかり、1日は長くなる';}else if(sc==='geo'){let phi=-.18+Math.PI*q,str=Math.max(.1,Math.abs(Math.cos(Math.PI*q))),multi=Math.sin(Math.PI*q),R=sz*.2,ux=Math.sin(phi),uy=-Math.cos(phi);c.strokeStyle='rgba(167,234,255,.5)';c.setLineDash([5,6]);c.lineWidth=1.5;c.beginPath();c.moveTo(cx,cy-R*1.5);c.lineTo(cx,cy+R*1.5);c.stroke();c.setLineDash([]);text('自転軸（変わらない）',cx+6,cy-R*1.5);for(let L of [1.45,1.95,2.55,3.25]){for(let side of [1,-1]){c.strokeStyle=`rgba(98,251,255,${.18+.6*str})`;c.lineWidth=1.6;c.beginPath();for(let k=0;k<=60;k++){let th=k/60*Math.PI,r=L*R*Math.sin(th)*Math.sin(th),lx=side*r*Math.sin(th),ly=-r*Math.cos(th),x=cx+lx*Math.cos(phi)-ly*Math.sin(phi),y=cy+lx*Math.sin(phi)+ly*Math.cos(phi);k?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}}if(multi>.25){for(let k=0;k<6;k++){let a=k/6*TAU+t*.15,px=cx+R*1.12*Math.cos(a),py=cy+R*1.12*Math.sin(a);c.strokeStyle=`rgba(255,85,213,${.55*multi})`;c.lineWidth=1.5;c.beginPath();c.arc(px,py,R*.32,a,a+4.2);c.stroke();}}glow(cx+ux*R*1.25,cy+uy*R*1.25,R*(.55+.5*multi),'#62fbff');glow(cx-ux*R*1.25,cy-uy*R*1.25,R*(.55+.5*multi),'#cf5cff');for(let i=0;i<46;i++){let fx=((i*53+t*90)%(sz*1.1))/(sz*1.1),px=cx-sz*.55+fx*sz*1.1,py0=cy+((i*97)%100/100-.5)*sz*.92,dx=px-cx,dy=py0-cy,d=Math.hypot(dx,dy),push=str*R*2.3*Math.exp(-Math.pow(d/(R*2.1),2)),py=py0+(dy>=0?1:-1)*push;let hit=Math.hypot(px-cx,py-cy)<R*1.06;c.fillStyle=hit?'rgba(255,85,213,.95)':'rgba(255,209,119,.75)';c.beginPath();c.arc(px,py,hit?2.6:1.8,0,TAU);c.fill();}text('太陽風 →',cx-sz*.5,cy+sz*.37);c.strokeStyle=`rgba(98,251,255,${.15+.55*str})`;c.lineWidth=2;c.beginPath();c.arc(cx,cy,R*(1.25+.8*str),Math.PI*.62,Math.PI*1.38);c.stroke();text(str>.45?'磁気圏（防御）':'磁気圏が縮み、宇宙線が入りやすい',cx-sz*.52,cy+sz*.46);circle(cx,cy,R,'#2b6cb8');circle(cx-R*.35,cy-R*.3,R*.34,'#3f9e6e');circle(cx+R*.3,cy+R*.25,R*.28,'#3f9e6e');circle(cx+R*.45,cy-R*.45,R*.2,'#57b87e');circle(cx+ux*R,cy+uy*R,5,'#62fbff');circle(cx-ux*R,cy-uy*R,5,'#ff55d5');text('磁北極',cx+ux*R*1.18,cy+uy*R*1.18);text('磁南極',cx-ux*R*1.18,cy-uy*R*1.18);let kx=cx+sz*.34,ky=cy+sz*.3;circle(kx,ky,26,'rgba(3,8,16,.85)');ring(kx,ky,26,'rgba(167,234,255,.7)');let na=phi-Math.PI/2+multi*Math.sin(t*3)*.5;c.strokeStyle='#ff55d5';c.lineWidth=3;c.beginPath();c.moveTo(kx,ky);c.lineTo(kx+19*Math.cos(na),ky+19*Math.sin(na));c.stroke();c.strokeStyle='#a7eaff';c.beginPath();c.moveTo(kx,ky);c.lineTo(kx-19*Math.cos(na),ky-19*Math.sin(na));c.stroke();text('方位磁針',kx-24,ky+44);let stage=q<.05?'現在の極性':q<.3?'磁場が弱まり、磁極が移動':q<.65?'多極化（磁場が最も弱い）':q<.95?'逆向きに強まっていく':'逆転完了';html=`進行：<strong>${q<.005?'現在の極性':'開始から約'+Math.round(q*10000).toLocaleString()+'年'}</strong><br>段階：<strong>${stage}</strong><br>磁場の強さ：<strong>現在の約${Math.round(str*100)}%（模式値）</strong><br>方位磁針の北：<strong>${q<.3?'ほぼ北を指す':q<.7?'場所によって定まらない':'ほぼ南を指す'}</strong><br>オーロラ：<strong>${multi>.55?'低緯度でも見える可能性':'極地が中心'}</strong><br>前回の逆転：<strong>約78万年前</strong>`+'<div class="impact">'+[['磁気圏の防御力',str],['衛星・通信への影響',1-str],['方位の混乱',multi],['オーロラの広がり',multi]].map(([k,v])=>`<div class="impact-row"><span>${k}</span><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span></div>`).join('')+'</div>'+`<p>日本の四季：<strong>変わらない（自転軸の傾きで決まるため）</strong><br>気候：<strong>明確な影響は未確認（研究中）</strong><br>紫外線・皮膚：<strong>${multi>.55?'オゾンが減ると紫外線が増える可能性':'通常どおり'}</strong><br>地表の生物：<strong>${multi>.55?'大気が守るため直接の危機とは考えられていない':'通常どおり'}</strong></p>`;note='地磁気逆転は、自転軸（地軸）が倒れる現象ではなく、地球内部の外核の流れが作る磁場の南北が入れ替わる現象です。平均すると100万年に1.5回程度の割合で起きてきましたが間隔は不規則で、次がいつ起きるかは予測できません。前回は約78万年前です。逆転は一瞬ではなく数千年かけて進むと考えられており、この画面ではその過程を1万年に圧縮して模式表示しています。磁場が弱まる時期には、太陽風や宇宙線をそらす磁気圏の防御が弱くなり、人工衛星の故障や通信・測位・電力網への磁気嵐の影響が大きくなると考えられます。方位磁針が定まらなくなり、地磁気を使う渡り鳥などの方位感覚にも影響する可能性があります。オーロラは低緯度でも見えるようになるでしょう。宇宙飛行士や高高度を飛ぶ航空機の被ばくも増えると考えられます。日本の四季は自転軸の傾きと公転で決まるため、地磁気逆転では変わりません。気候への影響については、宇宙線が雲に影響するという説や、約4万2千年前の磁場弱化（ラシャンプ・エクスカーション）と気候変動を結びつける研究がありますが、明確な結論は出ていません。磁場が弱まる時期には高エネルギー粒子が大気上層に入りやすくなり、オゾンが減って紫外線が増え、皮膚への影響が大きくなる可能性は指摘されています。ただし大気自体が大きな防御であり、過去の逆転と大量絶滅の明確な対応も知られていません。気象庁地磁気観測所（柿岡など）では地磁気が継続観測されています。';$('badge').textContent='地磁気逆転｜いつ起きるかは予測できない模式過程';}$('experimentResult').innerHTML=html;$('assumption').textContent=note;}
+function resetView(){scale=1;panX=panY=0;}function setTab(v){tab=v;$('legacyLab').hidden=v!=='lab';$('modernMain').hidden=v==='lab';$('labTab').setAttribute('aria-pressed',v==='lab');$('observeTab').setAttribute('aria-pressed',v==='observe');$('experimentTab').setAttribute('aria-pressed',v==='experiment');resetView();}function save(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}function msg(x){$('notice').textContent=x;}$('observeTab').onclick=()=>setTab('observe');$('experimentTab').onclick=()=>setTab('experiment');$('labTab').onclick=()=>setTab('lab');$('region').onchange=e=>{region=e.target.value;resetView();setOptions();};$('resetView').onclick=resetView;$('pause').onclick=()=>{playing=!playing;$('pause').textContent=playing?'❚❚':'▶';$('pause').setAttribute('aria-label',playing?'一時停止':'再開');$('pause').title=playing?'一時停止':'再開';};$('scenario').onchange=()=>{expVal=0;$('progress').value=0;$('progressLabel').textContent=fmtFuture(0);expPlay=false;$('start').textContent='▶';$('start').setAttribute('aria-label','自動再生');$('start').title='自動再生';};$('progress').oninput=e=>{expVal=+$('progress').value;$('progressLabel').textContent=fmtFuture(expVal);};$('start').onclick=()=>{if(!expPlay&&expVal>=100){expVal=0;$('progress').value=0;$('progressLabel').textContent=fmtFuture(0);}expPlay=!expPlay;$('start').textContent=expPlay?'❚❚':'▶';$('start').setAttribute('aria-label',expPlay?'停止':'自動再生');$('start').title=expPlay?'停止':'自動再生';};$('resetExperiment').onclick=()=>{expVal=0;$('progress').value=0;$('progressLabel').textContent=fmtFuture(0);expPlay=false;$('start').textContent='▶';$('start').setAttribute('aria-label','自動再生');$('start').title='自動再生';};let pointers=new Map(),pinch=null;cv.addEventListener('pointerdown',e=>{downAt={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId};pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);if(pointers.size===2){let p=[...pointers.values()];pinch={d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),scale};}});cv.addEventListener('pointermove',e=>{let p=pointers.get(e.pointerId);if(!p)return;let dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(pointers.size===2){let a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinch)scale=Math.max(.1,Math.min(30,pinch.scale*d/Math.max(1,pinch.d)));}else{panX+=dx;panY+=dy;}});function up(e){if(downAt&&e.pointerId===downAt.id&&tab==='observe'&&Date.now()-downAt.t<500&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<8){let r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best=null,bd=40;for(let p of hitPoints){let d=Math.hypot(p.x-mx,p.y-my);if(d<bd){bd=d;best=p;}}if(best){selObj=best.i;detail();}}downAt=null;pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();scale=Math.max(.1,Math.min(30,scale*(e.deltaY<0?1.1:.9)));},{passive:false});function loop(now){let dt=Math.min(.05,(now-last)/1000);last=now;if(playing)t+=dt*.16;if(tab==='experiment'&&expPlay){expVal+=dt*($('scenario').value==='sun'&&expVal>=68?2:expVal<80?6:2.5);if(expVal>=100){expVal=100;expPlay=false;$('start').textContent='▶';$('start').setAttribute('aria-label','自動再生');$('start').title='自動再生';}$('progress').value=expVal;$('progressLabel').textContent=fmtFuture(expVal);}draw();requestAnimationFrame(loop);}setOptions();requestAnimationFrame(loop);})();
+</script>
+<script>
+(() => {
+  'use strict';
+  // Drawer navigation, same look/behaviour as the site's site-navigation.js.
+  const toggle = document.getElementById('navToggle');
+  const overlay = document.getElementById('navOverlay');
+  function setNav(open) {
+    document.body.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  toggle.addEventListener('click', () =>
+    setNav(!document.body.classList.contains('nav-open')));
+  overlay.addEventListener('click', () => setNav(false));
+  document.querySelectorAll('nav.site-nav a').forEach(a =>
+    a.addEventListener('click', () => setNav(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') setNav(false);
+  });
+
+  // Share buttons act on the page actually open, never a parent/index page.
+  const status = document.getElementById('puzzle-share-status');
+  const title = 'GRAVITY LAB | Eighty\'s Mind Judgement';
+  document.getElementById('puzzle-link-copy').addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = 'リンクをコピーしました';
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      status.textContent = ok ? 'リンクをコピーしました' : url;
+    }
+  });
+  document.getElementById('puzzle-share').addEventListener('click', async () => {
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title, url }); } catch (e) { /* user cancelled */ }
+    } else {
+      document.getElementById('puzzle-link-copy').click();
+    }
+  });
+  // QR panel: on the EMJ site emj-puzzle-share.js draws the QR code into the
+  // canvas. Standalone, the panel shows the page URL instead.
+  const qrPanel = document.getElementById('puzzle-qr-panel');
+  const qrToggle = document.getElementById('puzzle-qr-toggle');
+  qrToggle.addEventListener('click', () => {
+    document.getElementById('puzzle-qr-url').textContent = location.href;
+    if (typeof qrPanel.showModal === 'function') qrPanel.showModal();
+    qrToggle.setAttribute('aria-expanded', 'true');
+  });
+  document.getElementById('puzzle-qr-close').addEventListener('click', () => qrPanel.close());
+  qrPanel.addEventListener('close', () =>
+    qrToggle.setAttribute('aria-expanded', 'false'));
+
+  // Layout for every tool: compact settings on top, the drawing in the
+  // middle, information / results below.
+  const mainEl = document.getElementById('modernMain');
+  const stage = document.getElementById('stage');
+  const aside = mainEl.querySelector('aside');
+  const [obsCtl, obsInfo] =
+    document.querySelectorAll('#observePanel > section');
+  const [expCtl, expInfo] =
+    document.querySelectorAll('#experimentPanel > section');
+  obsCtl.classList.add('settings','obs-settings');
+  expCtl.classList.add('settings','exp-settings');
+  document.querySelectorAll('.settings label[for]').forEach(label => {
+    if (label.htmlFor === 'progress') return;
+    const ctl = document.getElementById(label.htmlFor);
+    if (!ctl) return;
+    const field = document.createElement('div');
+    field.className = 'field';
+    label.before(field);
+    field.append(label, ctl);
+  });
+  const sliderWrap = document.createElement('div');
+  sliderWrap.className = 'slider-wrap';
+  const progress = document.getElementById('progress');
+  progress.after(sliderWrap);
+  sliderWrap.append(document.querySelector('label[for="progress"]'), progress);
+  mainEl.append(obsCtl, expCtl, stage, obsInfo, expInfo);
+  aside.remove();
+  function syncLayout() {
+    const exp = document.getElementById('experimentTab')
+      .getAttribute('aria-pressed') === 'true';
+    obsCtl.hidden = exp;
+    obsInfo.hidden = exp;
+    expCtl.hidden = !exp;
+    expInfo.hidden = !exp;
+    document.querySelector('.app-shell').classList.toggle('exp-active', exp);
+    document.querySelector('.tip').textContent = exp
+      ? expTip()
+      : '天体をタップ（クリック）で選択 ／ 指1本で移動、2本指で拡大・縮小（PC：ドラッグ・ホイール）／ 配置・大きさは模式表示（太陽系は軌道半径を圧縮）';
+  }
+  ['observeTab', 'experimentTab', 'labTab'].forEach(id =>
+    document.getElementById(id).addEventListener('click', syncLayout));
+  syncLayout();
+  const scale = document.createElement('div');
+  scale.className = 'exp-scale';
+  progress.after(scale);
+  function expTip() {
+    const sc = document.getElementById('scenario').value;
+    const head = sc === 'geo'
+      ? '地磁気逆転｜いつ起きるかは予測できない模式過程'
+      : sc === 'moon'
+        ? '潮汐｜月は遠ざかり、1日は長くなる（実測ベースの外挿）'
+        : '太陽の未来｜明るさ・膨張・8惑星の運命（模式モデル）';
+    return head + ' ／ 指1本で移動、2本指で拡大・縮小（PC：ドラッグ・ホイール）';
+  }
+  function syncScale() {
+    const sc = document.getElementById('scenario').value;
+    const ticks = sc === 'sun'
+      ? ['現在', '25億', '50億', '75億', '100億年']
+      : sc === 'geo'
+        ? ['現在', '2,500年', '5,000年', '7,500年', '1万年']
+        : ['現在', '2,500万年', '5,000万年', '7,500万年', '1億年後'];
+    scale.replaceChildren(...ticks.map((t, i) => {
+      const sp = document.createElement('span');
+      sp.textContent = t;
+      sp.style.left = (i * 100 / (ticks.length - 1)) + '%';
+      return sp;
+    }));
+  }
+  document.getElementById('scenario').addEventListener('change', () => { syncScale(); syncLayout(); });
+  syncScale();
+
+  // The legacy gravity lab lives in an iframe (srcdoc). Size the frame to its
+  // content so the page scrolls as one, instead of a fixed-height frame with
+  // its own nested scrollbar on the phone.
+  const frame = document.getElementById('legacyFrame');
+  function fitFrame() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      // Measure the content box, not scrollHeight: on iPhone the inner
+      // body stretches to the frame height, so scrollHeight never shrinks
+      // back and a long blank area is left under the experiment tab.
+      const layout = doc.querySelector('.layout');
+      const h = layout ? Math.ceil(layout.getBoundingClientRect().height)
+                       : Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      if (h > 0) frame.style.height = h + 'px';
+    } catch (e) { /* same-origin srcdoc; ignore if unavailable */ }
+  }
+  frame.addEventListener('load', () => {
+    fitFrame();
+    try {
+      const doc = frame.contentDocument;
+      if (doc && window.ResizeObserver) {
+        const layout = doc.querySelector('.layout');
+        new ResizeObserver(fitFrame).observe(layout || doc.body);
+      }
+    } catch (e) { /* ignore */ }
+    setTimeout(fitFrame, 300);
+  });
+  document.getElementById('labTab').addEventListener('click', () => {
+    requestAnimationFrame(fitFrame);
+    setTimeout(fitFrame, 100);
+  });
+  window.addEventListener('resize', fitFrame);
+})();
+</script>
+</body>
+</html>
+
