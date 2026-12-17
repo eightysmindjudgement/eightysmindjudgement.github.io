@@ -132,6 +132,7 @@
 .tools-category-life { --tools-accent: var(--tools-cyan); }
 .tools-category-finance { --tools-accent: var(--tools-purple); }
 .tools-category-web { --tools-accent: var(--tools-pink); }
+.tools-category-other { --tools-accent: #a7eaff; }
 
 .tools-category-link:hover,
 .tools-category-link:focus-visible {
@@ -163,6 +164,12 @@
     background:
         radial-gradient(ellipse at 96% 0%, #c1a0ff0c, transparent 42%),
         linear-gradient(120deg, #c1a0ff04, transparent 48%, #c1a0ff09);
+}
+
+.tools-page.tools-showcase-page .tools-category-other.tools-directory-section {
+    background:
+        radial-gradient(ellipse at 50% 0%, #a7eaff0c, transparent 42%),
+        linear-gradient(120deg, #a7eaff04, transparent 48%, #a7eaff09);
 }
 
 .tools-page.tools-showcase-page .tools-section-heading {
