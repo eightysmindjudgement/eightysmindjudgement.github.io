@@ -1,0 +1,2747 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>SPACETIME RIFF LAB</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#050505; --panel:#0c0c0c; --panel2:#111; --line:#2a2a2a; --line2:#3a3a3a;
+    --text:#f5f5f5; --muted:#a8a8a8; --dim:#777; --red:#e10600; --red2:#ff2b1f;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65; -webkit-text-size-adjust:100%;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input{font:inherit}
+  button,select,input[type="text"]{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+  /* ---------- EMJ site header / nav (matches the official site pages) ---------- */
+  .site-header{padding:30px 0 18px;text-align:center}
+  .site-logo{display:inline-block;line-height:0;color:#fff;text-decoration:none}
+  .site-logo img{display:block;width:min(440px,88vw);max-height:190px;object-fit:contain;height:auto;margin:0 auto}
+  .site-logo:focus-visible,.site-nav a:focus-visible,.footer-sitemap a:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+  .site-name{margin:16px 0 0;font-size:clamp(18px,4.6vw,24px);line-height:1.35;font-weight:800;letter-spacing:.03em}
+  .site-name small{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.6;font-weight:600;letter-spacing:.12em}
+  .site-name small span{white-space:nowrap}
+  .site-tagline{margin:12px 0 0;color:var(--red2);font-size:13px;line-height:1.5;font-weight:900;letter-spacing:.32em;text-indent:.32em}
+  .site-nav{
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:4px 0;
+  }
+  .site-nav a{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+    padding:10px 11px;color:#ddd;text-decoration:none;font-size:13px;line-height:1.2;
+    font-weight:800;letter-spacing:.07em;white-space:nowrap;
+  }
+  .site-nav a + a{box-shadow:inset 1px 0 0 #222}
+  .site-nav a:hover{color:#fff;background:#141414}
+  .site-nav a[aria-current="page"]{color:#fff;background:var(--red);box-shadow:none}
+  /* share buttons from the reference header (puzzle-sharing) */
+  .puzzle-sharing{margin-top:14px}
+  .puzzle-share-buttons{display:flex;justify-content:center;gap:8px}
+  .puzzle-share-buttons button{
+    width:44px;height:44px;min-height:44px;padding:0;appearance:none;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#000;border:1px solid var(--line2);color:#fff;border-radius:0;
+  }
+  .puzzle-share-buttons button:hover{border-color:var(--red2);color:var(--red2)}
+  .puzzle-share-buttons button:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+  .puzzle-share-buttons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #puzzle-share-status{min-height:20px;margin:6px 0 0;color:var(--muted);font-size:13px}
+  #puzzle-copy-fallback{max-width:520px;margin:8px auto 0;text-align:left}
+  #puzzle-copy-fallback[hidden]{display:none}
+  #puzzle-copy-fallback label{display:block;margin-bottom:6px;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em}
+  #puzzle-copy-fallback input{width:100%;background:#000;color:#fff;border:1px solid var(--line2);padding:10px 12px;border-radius:0}
+  #puzzle-copy-fallback input:focus{outline:2px solid var(--red2);outline-offset:1px}
+  /* ---------- hero ---------- */
+  header.hero{padding:34px 0 20px;border-bottom:3px solid var(--red)}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--red2);font-weight:700;margin:0 0 8px}
+  h1{font-size:clamp(34px,8.5vw,64px);line-height:1.02;margin:0;font-weight:900;letter-spacing:.01em}
+  h1 .thin{color:var(--red2)}
+  .lead{color:#d8d8d8;max-width:44em;margin:14px 0 0;font-size:16px}
+  .lead strong{color:#fff}
+  .formulas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .formula{
+    display:inline-flex;align-items:center;gap:10px;max-width:100%;
+    border:1px solid var(--line2);padding:5px 6px 5px 12px;font-size:14px;background:#0a0a0a;
+  }
+  .formula .formula-text{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+  .formula b{color:var(--red2);font-weight:700;white-space:nowrap}
+  .formula span{color:var(--muted);font-size:12px}
+  .info-btn{
+    flex:0 0 auto;width:40px;height:40px;min-height:40px;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    appearance:none;border:1px solid var(--line2);border-radius:50%;
+    background:#000;color:#fff;font-size:19px;line-height:1;cursor:pointer;
+  }
+  .info-btn:hover{border-color:var(--red2);color:var(--red2)}
+  .info-btn:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+  /* ---------- law explanation modal ---------- */
+  .law-overlay{
+    position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.82);
+    display:flex;align-items:center;justify-content:center;
+    padding:18px;
+    padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .law-overlay[hidden]{display:none}
+  .law-panel{
+    width:100%;max-width:560px;max-height:calc(100dvh - 36px);overflow-y:auto;
+    background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--red);
+    padding:20px 20px 22px;outline:none;
+  }
+  .law-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .law-panel h2{font-size:clamp(21px,5.5vw,27px);margin:0}
+  .law-close{
+    flex:0 0 auto;width:44px;height:44px;min-height:44px;padding:0;
+    appearance:none;border:1px solid var(--line2);border-radius:50%;
+    background:#000;color:#fff;font-size:20px;line-height:1;cursor:pointer;
+  }
+  .law-close:hover{border-color:var(--red2);color:var(--red2)}
+  .law-close:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+  .law-panel p.law-formula{
+    margin:14px 0 16px;padding:14px 12px;background:#000;border:1px solid var(--line);
+    color:var(--red2);font-size:clamp(24px,7vw,34px);font-weight:900;
+    text-align:center;line-height:1.25;overflow-wrap:anywhere;
+  }
+  .law-panel h3{color:#fff;font-size:15px;margin:16px 0 4px}
+  .law-panel h3:first-of-type{margin-top:0}
+  .law-panel p{color:#ddd;margin:0}
+  .law-symbols{margin:0;display:grid;gap:6px}
+  .law-symbols div{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:baseline}
+  .law-symbols dt{color:var(--red2);font-weight:900;font-size:17px}
+  .law-symbols dd{margin:0;color:#ddd}
+  /* ---------- artwork preview modal ---------- */
+  .art-panel{
+    width:100%;max-width:640px;max-height:calc(100dvh - 36px);overflow-y:auto;
+    background:var(--panel);border:1px solid var(--line2);border-top:3px solid var(--red);
+    padding:18px;outline:none;
+  }
+  .art-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+  .art-head h2{margin:0}
+  .art-head h2 .en{color:var(--red2)}
+  .art-head p{color:var(--muted);font-size:13px;margin:2px 0 0}
+  canvas.art-canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#000;border:1px solid var(--line)}
+  .art-meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:12px 0;font-size:13px;color:var(--muted)}
+  .art-meta b{color:#fff;font-size:16px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .art-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .art-actions .btn{flex:1 1 0;padding:10px 6px;white-space:nowrap;font-size:15px}
+  .art-actions .btn.primary{font-size:16px;letter-spacing:.06em}
+  @media (max-width:760px){ .art-panel{padding:14px} }
+  /* ---------- sections ---------- */
+  section{margin-top:38px}
+  h2{font-size:clamp(22px,5vw,30px);margin:0 0 4px;font-weight:900;letter-spacing:.02em}
+  h2 .en{color:var(--red2)}
+  .sec-lead{color:var(--muted);margin:0 0 16px;max-width:46em}
+  h3{font-size:17px;margin:0 0 6px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  /* ---------- stage ---------- */
+  .stage-box{border:1px solid var(--line2);background:#050505}
+  canvas.stage{display:block;width:100%;height:clamp(340px,62vw,520px)}
+  .transport{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:12px}
+  .btn{
+    appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--text);
+    padding:10px 18px;font-weight:700;cursor:pointer;border-radius:0;min-height:48px;
+  }
+  .btn:hover{border-color:#555}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-size:18px;padding:10px 34px;letter-spacing:.12em}
+  .btn.primary.playing{background:#fff;border-color:#fff;color:#000}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .btn.subtle{background:transparent;color:var(--muted);font-size:13px;font-weight:600;min-height:40px;padding:8px 14px}
+  .seed-chip{display:flex;align-items:center;gap:10px;border:1px dashed var(--line2);padding:6px 14px;color:var(--muted);font-size:14px}
+  .seed-chip b{color:#fff;font-size:17px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  .audio-line{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-top:10px;font-size:13px;color:var(--muted)}
+  .audio-line b{color:#fff;font-variant-numeric:tabular-nums}
+  .audio-line .ok{color:#7ee787}
+  .audio-line .ng{color:#ffb3ad}
+  .audio-diag{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;line-height:1.6;color:#bdbdbd;background:#000;
+    border:1px solid var(--line);padding:8px 10px;margin-top:8px;
+    word-break:break-all;overflow-wrap:anywhere;
+  }
+  .hidden-audio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:12px;background:var(--panel)}
+  .stat{padding:12px 14px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .k{font-size:11px;letter-spacing:.18em;color:var(--dim);font-weight:700}
+  .stat .v{font-size:clamp(19px,4.6vw,27px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+  .stat .v small{font-size:13px;color:var(--muted);font-weight:600}
+  .stat.ship .v{color:var(--red2)}
+  .stat .sub{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  /* ---------- controls ---------- */
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .ctl{border:1px solid var(--line);background:var(--panel);padding:16px}
+  .ctl.wide{grid-column:1/-1}
+  .ctl label.ctl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;font-size:15px;margin-bottom:2px}
+  .ctl output{color:var(--red2);font-weight:900;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}
+  .ctl .hint{color:var(--muted);font-size:13px;margin:0 0 6px}
+  input[type="range"]{width:100%;height:44px;accent-color:var(--red);cursor:pointer;margin:0}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .chip{
+    appearance:none;border:1px solid var(--line2);background:#000;color:#ddd;cursor:pointer;
+    padding:8px 14px;min-height:40px;font-size:14px;font-weight:700;border-radius:999px;
+  }
+  .chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .chip small{color:inherit;opacity:.75;font-weight:600;margin-left:6px;font-variant-numeric:tabular-nums}
+  .selects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .amp-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .amp-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800;font-size:14px}
+  .amp-ctl output{color:var(--red2);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .amp-ctl .hint{margin:0;font-size:12px}
+  .export .btn + .btn{margin-top:8px}
+  .field label{display:block;font-size:12px;letter-spacing:.14em;color:var(--dim);font-weight:700;margin-bottom:6px}
+  .field-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-height:40px}
+  .field-head label{margin-bottom:0}
+  .amp-ctl.disabled{opacity:.42}
+  .amp-ctl input:disabled{cursor:not-allowed}
+  .law-symbols.tone-list div{grid-template-columns:112px 1fr}
+  .law-symbols.tone-list dt{font-size:14px;line-height:1.5;padding-top:2px}
+  select,input[type="text"]{
+    width:100%;background:#000;color:#fff;border:1px solid var(--line2);padding:10px 12px;border-radius:0;
+  }
+  select:focus,input[type="text"]:focus{outline:2px solid var(--red);outline-offset:1px}
+  /* ---------- export ---------- */
+  .exports{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .export{border:1px solid var(--line);background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:8px}
+  .export h3{margin:0}
+  .export p{color:var(--muted);font-size:14px;flex:1}
+  .export .btn{width:100%}
+  .code-row{display:flex;gap:8px}
+  .code-row input{flex:1 1 auto;min-width:0;font-size:13px}
+  .export .code-row .btn{flex:0 0 auto;width:auto;padding:10px 14px}
+  #status{min-height:26px;color:#ffb3ad;font-size:14px;margin-top:12px;font-weight:600}
+  /* ---------- experiments ---------- */
+  .tabs{display:flex;gap:0;border:1px solid var(--line2);margin-bottom:0;overflow:hidden}
+  .tab{
+    flex:1;appearance:none;background:#000;color:var(--muted);border:0;border-right:1px solid var(--line);
+    padding:14px 6px;font-weight:800;cursor:pointer;min-height:52px;font-size:15px;line-height:1.3;
+  }
+  .tab:last-child{border-right:0}
+  .tab small{display:block;font-size:10px;letter-spacing:.22em;color:var(--dim);font-weight:700}
+  .tab[aria-selected="true"]{background:var(--red);color:#fff}
+  .tab[aria-selected="true"] small{color:#ffd9d6}
+  .panel{border:1px solid var(--line2);border-top:0;background:var(--panel);padding:18px}
+  .panel[hidden]{display:none}
+  .exp-head{margin-bottom:12px}
+  .exp-head h3{font-size:20px;margin:0}
+  .exp-purpose{color:var(--muted);margin:2px 0 0;font-size:14px}
+  .exp-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+  canvas.exp{display:block;width:100%;height:clamp(280px,52vw,380px);background:#050505;border:1px solid var(--line)}
+  /* sliders sit immediately under the diagram they change */
+  .exp-controls{margin-top:10px;border:1px solid var(--line2);background:#000;padding:12px 14px 4px}
+  .exp-control + .exp-control{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+  .exp-control label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:16px}
+  .exp-control output{color:var(--red2);font-weight:900;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .exp-control input[type="range"]{touch-action:pan-y}
+  .exp-controls .presets{margin:0 0 10px}
+  .exp-diagram-bars{border:1px solid var(--line);background:#050505;padding:16px 14px 4px}
+  .exp-diagram-bars .bars{margin:0}
+  .exp-details{border:1px solid var(--line2);background:#000}
+  .exp-details summary{
+    min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;
+  }
+  .exp-details summary::-webkit-details-marker{display:none}
+  .exp-details summary::after{content:"+";color:var(--red2);font-size:24px;font-weight:900;line-height:1}
+  .exp-details[open] summary::after{content:"\2212"}
+  .exp-details summary:focus-visible{outline:2px solid var(--red2);outline-offset:-2px}
+  .exp-details-body{padding:2px 14px 8px;color:#ddd}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0}
+  .readout .cell{border:1px solid var(--line);padding:9px 12px;background:#000}
+  .readout .k{font-size:11px;letter-spacing:.14em;color:var(--dim);font-weight:700}
+  .readout .v{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
+  .readout .v small{font-size:12px;color:var(--muted)}
+  .try{margin-top:14px;border:1px solid var(--line2);padding:12px 14px;background:#000}
+  .try b{color:var(--red2);letter-spacing:.1em;font-size:13px}
+  .bars{margin:14px 0 4px}
+  .bar-row{margin-bottom:12px}
+  .bar-row .bar-k{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}
+  .bar-row .bar-k b{color:#fff}
+  .bar-track{height:18px;background:#1a1a1a;position:relative}
+  .bar-fill{height:100%;background:#e8e8e8;transition:width .25s ease}
+  .bar-fill.ship{background:var(--red)}
+  /* ---------- creation ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .step{border:1px solid var(--line);background:var(--panel);padding:18px}
+  .step .num{font-size:34px;font-weight:900;color:var(--red2);line-height:1}
+  .step h3{margin:8px 0 6px}
+  .step p{color:var(--muted);font-size:14px;margin:0}
+  .challenge{border:1px solid var(--line2);background:#000;padding:16px 18px;margin-top:14px}
+  .challenge ul{margin:8px 0 0;padding-left:1.2em;color:#ddd}
+  .challenge li{margin-bottom:4px}
+  /* ---------- EMJ site footer (matches the official site pages) ---------- */
+  footer{margin-top:52px;border-top:1px solid var(--line);padding:22px 0 4px;color:var(--muted);font-size:13px;line-height:1.85;text-align:center}
+  footer p{margin:0}
+  .footer-sitemap{margin-top:10px}
+  .footer-sitemap a{color:#ddd;font-weight:800;letter-spacing:.14em;text-decoration:none}
+  .footer-sitemap a:hover{color:var(--red2);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:760px){
+    .site-header{padding-top:24px}
+    .site-logo img{width:min(360px,88vw)}
+    .site-tagline{font-size:12px;letter-spacing:.22em;text-indent:.22em}
+    .site-nav a{padding:10px 9px;font-size:12.5px}
+    .controls{grid-template-columns:1fr}
+    .exports{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .exp-grid{grid-template-columns:1fr;gap:14px}
+    /* one phone screen: title + diagram + slider(s) + key numbers */
+    canvas.exp{height:clamp(220px,38dvh,340px)}
+    .exp-head{margin-bottom:10px}
+    .exp-head h3{font-size:18px}
+    .exp-purpose{font-size:13px}
+    .readout{gap:8px}
+    .readout .cell{padding:8px 10px}
+    .readout .k{font-size:10px}
+    .readout .v{font-size:19px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-bottom:1px solid var(--line)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+    .selects{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .amp-controls{grid-template-columns:1fr 1fr;gap:10px 14px}
+    .selects select{padding:10px 6px;font-size:14px}
+    .transport .btn.primary{flex:1}
+    .panel{padding:12px}
+    .tab{font-size:14px;padding:10px 2px;min-height:56px}
+    .law-symbols.tone-list div{grid-template-columns:88px 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bar-fill{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- EMJ site header/nav, following article-003-japan-real-estate-future.html.
+       Logo and links use absolute site URLs so they work in this preview;
+       when this page is placed inside the site, change them to relative
+       paths (../EMJ_logo2026.png, ../ for HOME, ../<page>.html for the rest). -->
+  <header class="site-header">
+    <a class="site-logo" href="https://eightysmindjudgement.github.io/" aria-label="Home"><img src="https://eightysmindjudgement.github.io/EMJ_logo2026.png" alt="Eighty's Mind Judgement"></a>
+    <p class="site-name">Eighty's Mind Judgement Official Website<br><small><span>エイティズマインドジャッジメント</span> <span>オフィシャルウェブサイト</span></small></p>
+    <p class="site-tagline">WORKING PEOPLE'S HEAVY METAL</p>
+    <!-- Share group from the reference header. The QR button is omitted in
+         this prototype (no self-contained QR encoder); add it back when
+         placing this page inside the site. Both buttons share the current
+         page URL (location.href at click time), so they are correct in
+         this preview and after the page is placed inside the site. -->
+    <div class="puzzle-sharing" role="group" aria-label="Share this page" data-share-title="SPACETIME RIFF LAB | Eighty's Mind Judgement" data-share-text="重力と相対論からリフを生む実験室 SPACETIME RIFF LAB">
+      <div class="puzzle-share-buttons">
+        <button type="button" id="puzzle-link-copy" aria-label="Copy page link" title="Copy page link"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 3 2h2"/></svg></button>
+        <button type="button" id="puzzle-share" aria-label="Share this page" title="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+      </div>
+      <p id="puzzle-share-status" role="status" aria-live="polite"></p>
+      <div id="puzzle-copy-fallback" hidden><label for="puzzle-share-url">Copy this URL</label><input id="puzzle-share-url" type="url" readonly spellcheck="false"></div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Site navigation">
+    <a href="https://eightysmindjudgement.github.io/">HOME</a>
+    <a href="https://eightysmindjudgement.github.io/visions.html">VISIONS</a>
+    <a href="https://eightysmindjudgement.github.io/biography.html">BIOGRAPHY</a>
+    <a href="https://eightysmindjudgement.github.io/discography.html">DISCOGRAPHY</a>
+    <a href="https://eightysmindjudgement.github.io/videos.html">VIDEOS</a>
+    <a href="https://eightysmindjudgement.github.io/tools.html" aria-current="page">TOOLS</a>
+    <a href="https://eightysmindjudgement.github.io/blog.html">BLOG</a>
+    <a href="https://eightysmindjudgement.github.io/games.html">GAMES</a>
+    <a href="../EMJ_ORIGINAL_COLLECTION.html">COLLECTION</a>
+    <a href="https://eightysmindjudgement.github.io/links.html">LINKS</a>
+    <a href="https://eightysmindjudgement.github.io/sitemap.html">SITEMAP</a>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">EIGHTY'S MIND JUDGEMENT — PHYSICS × MUSIC</p>
+    <h1>SPACETIME<br><span class="thin">RIFF</span> LAB</h1>
+    <p class="lead">長さの違う10本の振り子が、最下点を通過するたびに音を鳴らす。重力を変えればテンポが変わり、<strong>宇宙船の速度を光速に近づけると、時間そのものが遅れてリフが伸び、音程が沈んでいく。</strong>アインシュタインの相対性理論を、耳で体感する実験室です。生まれた偶然のリフはMIDIで持ち帰って、あなたの曲の素材にできます。</p>
+    <div class="formulas" aria-label="このページで使う物理の式">
+      <div class="formula">
+        <span class="formula-text"><b>T = 2π√(L/g)</b><span>振り子の周期</span></span>
+        <button type="button" class="info-btn" data-law="pendulum" aria-haspopup="dialog" aria-label="振り子の周期の法則の説明を開く">ⓘ</button>
+      </div>
+      <div class="formula">
+        <span class="formula-text"><b>γ = 1/√(1−β²)</b><span>ローレンツ因子 β=v/c</span></span>
+        <button type="button" class="info-btn" data-law="lorentz" aria-haspopup="dialog" aria-label="ローレンツ因子の法則の説明を開く">ⓘ</button>
+      </div>
+      <div class="formula">
+        <span class="formula-text"><b>E = mc²</b><span>質量とエネルギーは等価</span></span>
+        <button type="button" class="info-btn" data-law="emc2" aria-haspopup="dialog" aria-label="E = mc² の法則の説明を開く">ⓘ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Law explanation modal (opened by the ⓘ buttons in the header) -->
+  <div class="law-overlay" id="lawOverlay" hidden>
+    <div class="law-panel" id="lawPanel" role="dialog" aria-modal="true" aria-labelledby="lawTitle" tabindex="-1">
+      <div class="law-panel-head">
+        <h2 id="lawTitle"></h2>
+        <button type="button" class="law-close" id="lawClose" aria-label="法則の説明を閉じる">✕</button>
+      </div>
+      <p class="law-formula" id="lawFormula"></p>
+      <h3 id="lawOneHeading">ひとことで</h3>
+      <p id="lawOneLiner"></p>
+      <h3 id="lawSymbolsHeading">記号の意味</h3>
+      <dl class="law-symbols" id="lawSymbols"></dl>
+      <h3 id="lawExampleHeading">このページでは</h3>
+      <p id="lawExample"></p>
+    </div>
+  </div>
+
+  <!-- Artwork preview modal (opened by アートワークを生成) -->
+  <div class="law-overlay" id="artOverlay" hidden>
+    <div class="art-panel" id="artPanel" role="dialog" aria-modal="true" aria-labelledby="artTitle" tabindex="-1">
+      <div class="art-head">
+        <div>
+          <h2 id="artTitle"><span class="en">ARTWORK</span> アートワーク</h2>
+          <p>振り子の軌道の重なりと音の波形を混ぜ合わせた一枚です。シード・重力・速度・ルート・スケール・音色・アンプ設定の組み合わせから生まれるので、どんな絵になるかは予想できませんが、同じ設定では必ず同じ絵になります。</p>
+        </div>
+        <button type="button" class="law-close" id="artCloseX" aria-label="アートワークを閉じる">✕</button>
+      </div>
+      <canvas id="artCanvas" class="art-canvas" width="1200" height="1200" role="img" aria-label="生成された正方形のアートワーク。振り子の軌道が重なり合い、音の波形が織り込まれています"></canvas>
+      <p class="art-meta"><span>ART ID <b id="artIdView">—</b></span><span id="artMeta"></span></p>
+      <div class="art-actions">
+        <button type="button" class="btn" id="artChangeBtn">設定を変える</button>
+        <button type="button" class="btn primary" id="artSaveBtn">PNG保存</button>
+        <button type="button" class="btn" id="artCloseBtn">閉じる</button>
+      </div>
+      <p class="muted small" style="margin:12px 0 0">設定を変えると絵も変わります。同じ設定では同じ絵になります。録音した長さには依存しません。再生中でも生成でき、音は止まりません。</p>
+    </div>
+  </div>
+
+  <!-- ============ MAIN STAGE ============ -->
+  <section aria-labelledby="stage-h">
+    <h2 id="stage-h"><span class="en">01</span> 重力と時間で鳴らすリフ</h2>
+    <p class="sec-lead">振り子の周期は長さと重力だけで決まります（T = 2π√(L/g)）。少しずつ周期の違う10本を並べると、ずれがポリリズムになります。そこへ相対論を持ち込むと――速く動く船の中では時間が遅れるので、リフ全体がゆっくりになり、音程も下がります。地球の時計と船の時計が、実際にずれていく様子を見てください。</p>
+
+    <div class="stage-box">
+      <canvas id="stage" class="stage" role="img" aria-label="10本の振り子が揺れ、最下点を通過するたびに音が鳴るアニメーション"></canvas>
+    </div>
+
+    <div class="transport">
+      <button id="playBtn" class="btn primary" type="button">▶ 再生</button>
+      <button id="testBtnA" class="btn" type="button">🔊 テスト音A（メディア再生）</button>
+      <button id="testBtnB" class="btn" type="button">🔊 テスト音B（リフと同じ経路）</button>
+      <button id="randomBtn" class="btn" type="button">🎲 新しいシード</button>
+      <button id="resetBtn" class="btn" type="button">リセット</button>
+      <div class="seed-chip">SEED <b id="seedView">—</b></div>
+    </div>
+    <p class="audio-line"><span>音声の状態: <b id="audioStatus">未起動（「再生」かテスト音を押すと起動します）</b></span><span>音が聞こえない場合は、まず「テスト音A」と「テスト音B」を順に押して、どちらが聞こえたか確認してください（Aだけ聞こえる／両方聞こえない、など）。あわせて下の診断表示の内容も分かると原因を特定できます。ダウンロードは不要で、この画面のまま鳴ります。</span></p>
+    <p class="audio-diag" id="audioDiag" aria-label="音声の診断表示">診断 ctx=未起動 t=- sr=- route=- mediaEl[-] err=なし</p>
+    <audio id="riffAudioEl" class="hidden-audio" playsinline preload="auto" aria-hidden="true"></audio>
+    <audio id="testAudioEl" class="hidden-audio" playsinline preload="auto" aria-hidden="true"></audio>
+
+    <div class="stats" aria-label="相対論の状態">
+      <div class="stat">
+        <div class="k">地球の時計 EARTH</div>
+        <div class="v"><span id="earthClock">0.0</span><small> 秒</small></div>
+        <div class="sub">止まっている観測者の時間</div>
+      </div>
+      <div class="stat ship">
+        <div class="k">船の時計 SHIP</div>
+        <div class="v"><span id="shipClock">0.0</span><small> 秒</small></div>
+        <div class="sub" id="clockDiff">差 0.0 秒</div>
+      </div>
+      <div class="stat">
+        <div class="k">ローレンツ因子 γ</div>
+        <div class="v" id="gammaView">1.000</div>
+        <div class="sub" id="betaView">β = v/c = 0.00</div>
+      </div>
+      <div class="stat">
+        <div class="k">音程の低下 REDSHIFT</div>
+        <div class="v"><span id="pitchView">0.0</span><small> 半音</small></div>
+        <div class="sub" id="periodView">最長周期 — 秒</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctl">
+        <label class="ctl-head" for="gravity">重力 g <output id="gravityOut" for="gravity">9.81 m/s²</output></label>
+        <p class="hint">重力が強いほど振り子は速く揺れ、リフのテンポが上がります。周期の比率は保たれるので、ポリリズムの形は変わりません。</p>
+        <input id="gravity" type="range" min="1.6" max="24.8" step="0.01" value="9.81" aria-label="重力（メートル毎秒毎秒）">
+        <div class="presets" id="gravityPresets">
+          <button type="button" class="chip" data-g="1.62">月<small>1.62</small></button>
+          <button type="button" class="chip" data-g="3.71">火星<small>3.71</small></button>
+          <button type="button" class="chip" data-g="9.81">地球<small>9.81</small></button>
+          <button type="button" class="chip" data-g="24.79">木星<small>24.79</small></button>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <label class="ctl-head" for="velocity">宇宙船の速度 v <output id="velocityOut" for="velocity">0.00c</output></label>
+        <p class="hint">光速 c に近づくほど γ が跳ね上がり、船の時間が遅れます。リフは伸び、音程は f′ = f/γ へ沈みます。これが「時間の遅れを聴く」体験です。なお極端な速度では、スマホでも聞こえる範囲で音程の低下を止めています（表示の半音数は理論値です）。</p>
+        <input id="velocity" type="range" min="0" max="0.99" step="0.01" value="0" aria-label="宇宙船の速度（光速比）">
+        <div class="presets" id="velocityPresets">
+          <button type="button" class="chip" data-b="0">静止<small>0</small></button>
+          <button type="button" class="chip" data-b="0.5">0.5c</button>
+          <button type="button" class="chip" data-b="0.9">0.9c</button>
+          <button type="button" class="chip" data-b="0.99">0.99c</button>
+        </div>
+      </div>
+
+      <div class="ctl wide">
+        <div class="selects">
+          <div class="field">
+            <label for="root">ルート音 ROOT</label>
+            <select id="root">
+              <option value="36">C</option>
+              <option value="38">D</option>
+              <option value="40" selected>E</option>
+              <option value="41">F</option>
+              <option value="43">G</option>
+              <option value="45">A</option>
+              <option value="47">B</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scale">スケール SCALE</label>
+            <select id="scale">
+              <option value="minorPent" selected>マイナーペンタ</option>
+              <option value="naturalMinor">ナチュラルマイナー</option>
+              <option value="harmonicMinor">ハーモニックマイナー</option>
+              <option value="phrygian">フリジアン</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="tone">音色 TONE</label>
+              <button type="button" class="info-btn" data-law="tone" aria-haspopup="dialog" aria-label="音色の説明を開く">ⓘ</button>
+            </div>
+            <select id="tone">
+              <option value="distortion" selected>メタルギター</option>
+              <option value="original">オリジナル</option>
+              <option value="clean">クリーン弦</option>
+              <option value="synth">シンセ</option>
+              <option value="bell">ベル</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" style="margin-top:10px">10本の振り子には、低い方から順にスケールの音が割り当てられます。スケールを固定してあるので、偶然の組み合わせでも不協和になりにくく、リフの種として使えます。音色は再生中でも切り替えられます。振り子が決める音程とタイミング（ベースとなる音）は同じで、響かせ方だけが変わります。各音色がベースの音に何を加えているかは、音色欄のⓘボタンで説明しています。メタルギターでは、弦をはじく物理モデルにルート＋5度＋オクターブのパワーコードと左右のダブルトラッキングを重ね、ハイゲイン・アンプを通しています。低い振り子ほどパームミュートの「ズクッ」とした刻みに、高い振り子ほど長く響く音になります。</p>
+        <div class="amp-controls" aria-label="アンプ設定">
+          <div class="amp-ctl">
+            <label for="ampGain">ゲイン <output id="ampGainOut" for="ampGain">70</output></label>
+            <input id="ampGain" type="range" min="0" max="100" step="1" value="70" aria-label="アンプのゲイン">
+            <p class="hint">歪みの深さとサステイン</p>
+          </div>
+          <div class="amp-ctl">
+            <label for="ampMute">ミュート感 <output id="ampMuteOut" for="ampMute">55</output></label>
+            <input id="ampMute" type="range" min="0" max="100" step="1" value="55" aria-label="パームミュートの強さ">
+            <p class="hint">低い音の刻みのタイトさ</p>
+          </div>
+          <div class="amp-ctl">
+            <label for="ampBright">明るさ <output id="ampBrightOut" for="ampBright">60</output></label>
+            <input id="ampBright" type="range" min="0" max="100" step="1" value="60" aria-label="明るさ（プレゼンス）">
+            <p class="hint">ピックのアタックと抜け</p>
+          </div>
+          <div class="amp-ctl">
+            <label for="ampSpace">空間 <output id="ampSpaceOut" for="ampSpace">35</output></label>
+            <input id="ampSpace" type="range" min="0" max="100" step="1" value="35" aria-label="空間（ディレイとリバーブ）">
+            <p class="hint">ディレイ＋リバーブの量</p>
+          </div>
+        </div>
+        <p class="hint" id="ampNote" style="margin-top:10px"></p>
+      </div>
+    </div>
+
+    <div class="exports">
+      <div class="export">
+        <h3>MIDI / WAVで持ち帰る</h3>
+        <p>再生中に鳴った音はすべて記録されています（現在 <b id="noteCount">0</b> 音）。MIDIは聴こえたままのタイミングと音程でDAWへ。WAVは今選んでいる音色とアンプ設定のまま書き出すので、そのままデモや動画に使えます（長い録音ほど書き出しに時間がかかります）。</p>
+        <button id="midiBtn" class="btn" type="button" disabled>MIDIを保存 (.mid)</button>
+        <button id="wavBtn" class="btn" type="button" disabled>WAVを保存 (.wav)</button>
+      </div>
+      <div class="export">
+        <h3>軌跡をアートワークに</h3>
+        <p>画面のコピーではありません。10本の振り子の軌道を重ね合わせ、設定から生まれる音の波形を織り込んだ、正方形の生成アートワーク（1200×1200）をPNGで保存できます。色と構図はシード・重力・速度・音色・アンプなど今の設定の組み合わせで決まるので、どんな絵になるかは予想できなくても、同じ設定なら同じ一枚が再現できます。ジャケットや動画背景の素材にどうぞ。</p>
+        <button id="pngBtn" class="btn" type="button">アートワークを生成</button>
+        <button id="stagePngBtn" class="btn subtle" type="button">画面をそのまま保存</button>
+      </div>
+      <div class="export">
+        <h3>共有リンクで渡す</h3>
+        <p>ボタンを押すと、シードと設定がURL末尾の「#」以降に入ります。そのリンクを開くだけで、まったく同じ偶然が自動で復元されます。コードも同時にコピーされるので、下の欄への貼り付けでも再現できます。</p>
+        <button id="copyBtn" class="btn" type="button">共有用URLを反映＋コピー</button>
+        <div class="code-row">
+          <input id="codeInput" type="text" placeholder="#seed=… を貼り付け" aria-label="設定コードを貼り付ける">
+          <button id="applyBtn" class="btn" type="button">適用</button>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ============ EXPERIMENTS ============ -->
+  <section aria-labelledby="exp-h">
+    <h2 id="exp-h"><span class="en">02</span> 仮想実験室</h2>
+    <p class="sec-lead">リフで感じた「時間の遅れ」の正体を、3つの思考実験で確かめます。図のすぐ下にあるバーを動かすと、その場で変化が見えます。詳しい解説は各実験の下に折りたたんであります。</p>
+
+    <div class="tabs" role="tablist" aria-label="仮想実験の切り替え">
+      <button class="tab" role="tab" id="tab-light" aria-controls="panel-light" aria-selected="true" type="button"><small>EXPERIMENT 1</small>光時計</button>
+      <button class="tab" role="tab" id="tab-twin" aria-controls="panel-twin" aria-selected="false" type="button"><small>EXPERIMENT 2</small>双子の旅</button>
+      <button class="tab" role="tab" id="tab-warp" aria-controls="panel-warp" aria-selected="false" type="button"><small>EXPERIMENT 3</small>時空のゆがみ</button>
+    </div>
+
+    <!-- Light clock -->
+    <div class="panel" id="panel-light" role="tabpanel" aria-labelledby="tab-light">
+      <div class="exp-head">
+        <h3>なぜ動く時計は遅れるのか</h3>
+        <p class="exp-purpose">光の速さが誰にとっても同じことから、動く時計の遅れを確かめます。</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-main">
+          <canvas id="lightCanvas" class="exp" role="img" aria-label="静止した光時計と、高速で動く光時計の中で光が跳ね返るアニメーション"></canvas>
+          <div class="exp-controls">
+            <div class="exp-control">
+              <label for="lcBeta">船の速度 <output id="lcBetaOut" for="lcBeta">0.80c</output></label>
+              <input id="lcBeta" type="range" min="0" max="0.95" step="0.01" value="0.8" aria-label="光時計の船の速度（光速比）">
+            </div>
+          </div>
+          <div class="readout">
+            <div class="cell"><div class="k">ローレンツ因子 γ</div><div class="v" id="lcGamma">1.667</div></div>
+            <div class="cell"><div class="k">船の1秒 ＝ 地球では</div><div class="v"><span id="lcTick">1.67</span><small> 秒</small></div></div>
+            <div class="cell"><div class="k">船の長さ（進行方向）</div><div class="v"><span id="lcLength">60</span><small> % に縮む</small></div></div>
+            <div class="cell"><div class="k">光の道のり</div><div class="v"><span id="lcPath">1.67</span><small> 倍に伸びる</small></div></div>
+          </div>
+        </div>
+        <div class="exp-side">
+          <details class="exp-details" open>
+            <summary>解説を読む</summary>
+            <div class="exp-details-body">
+              <p>上下の鏡の間を光が往復する「光時計」を考えます。光の速さは、誰から見ても同じ c です。これが相対性理論の出発点でした。</p>
+              <p>船が高速で進むと、地球から見た光は斜めに進むぶん<strong>長い道のり</strong>を走ります。速さが同じなら、往復にかかる時間は長くなる。つまり船の時計の1刻みが、地球では γ 倍の時間に伸びて見えるのです。時計が壊れたのではなく、<strong>時間そのもの</strong>が遅れています。</p>
+              <p class="muted small">ついでに、進行方向の長さは L = L₀/γ に縮んで見えます（ローレンツ収縮）。図の右の船が細くなっているのがそれです。※図は模式図です。</p>
+            </div>
+          </details>
+          <div class="try"><b>試してみよう</b><br>速度を 0.95c まで上げると γ は約3.2。船の1秒が地球の3.2秒になります。上のリフ実験室で同じ速度にすると、テンポがどうなるか聴き比べてみてください。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Twin paradox -->
+    <div class="panel" id="panel-twin" role="tabpanel" aria-labelledby="tab-twin" hidden>
+      <div class="exp-head">
+        <h3>双子のパラドックス／星間旅行</h3>
+        <p class="exp-purpose">高速で星へ往復した旅人と、地球に残った双子の年齢差を比べます。</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-main">
+          <div class="exp-diagram-bars">
+            <div class="bars">
+              <div class="bar-row">
+                <div class="bar-k"><span>地球に残った双子</span><b id="twinEarthBarLabel">—</b></div>
+                <div class="bar-track"><div class="bar-fill" id="twinEarthBar" style="width:100%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-k"><span>旅した双子（船の時間）</span><b id="twinShipBarLabel">—</b></div>
+                <div class="bar-track"><div class="bar-fill ship" id="twinShipBar" style="width:40%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="exp-controls">
+            <div class="exp-control">
+              <label for="twinDistInput">目的地までの距離 <output id="twinDistOut" for="twinDistInput">4.24 光年</output></label>
+              <input id="twinDistInput" type="range" min="1" max="100" step="0.01" value="4.24" aria-label="目的地までの距離（光年）">
+              <div class="presets" id="twinPresets">
+                <button type="button" class="chip" data-d="4.24">プロキシマ・ケンタウリ<small>4.24光年</small></button>
+                <button type="button" class="chip" data-d="10">10光年</button>
+                <button type="button" class="chip" data-d="100">100光年</button>
+              </div>
+            </div>
+            <div class="exp-control">
+              <label for="twinBeta">船の速度 <output id="twinBetaOut" for="twinBeta">0.90c</output></label>
+              <input id="twinBeta" type="range" min="0.1" max="0.99" step="0.01" value="0.9" aria-label="星間旅行の船の速度（光速比）">
+            </div>
+          </div>
+          <div class="readout">
+            <div class="cell"><div class="k">地球で過ぎる時間（往復）</div><div class="v"><span id="twinEarth">—</span><small> 年</small></div></div>
+            <div class="cell"><div class="k">旅人の体感時間（往復）</div><div class="v"><span id="twinShip">—</span><small> 年</small></div></div>
+            <div class="cell"><div class="k">帰還時の年齢差</div><div class="v"><span id="twinDiff">—</span><small> 歳</small></div></div>
+            <div class="cell"><div class="k">旅人から見た距離</div><div class="v"><span id="twinDist">—</span><small> 光年</small></div></div>
+          </div>
+          <p class="muted small" style="margin:10px 0 0">20歳で出発した場合、帰還時の年齢は地球の双子が <b id="twinAgeEarth" style="color:#fff">—</b> 歳、旅人が <b id="twinAgeShip" style="color:#fff">—</b> 歳。折り返しの加速は一瞬として計算しています。</p>
+        </div>
+        <div class="exp-side">
+          <details class="exp-details" open>
+            <summary>解説を読む</summary>
+            <div class="exp-details-body">
+              <p>双子の片方が高速の船で星へ往復すると、帰ってきた旅人の方が若いままです。矛盾のように聞こえますが、折り返しで加速する旅人と、ずっと慣性系にいる地球側は対等ではないため、実際に年齢差が生じます。</p>
+              <p>旅人にとっては、目的地までの距離そのものが L₀/γ に縮んで見えるので、短い体感時間で到達できます。光速に近づけば、銀河の向こうへも「自分の時間」では行ける――ただし地球では何万年も過ぎています。</p>
+            </div>
+          </details>
+          <div class="try"><b>試してみよう</b><br>100光年先へ 0.99c で行くと、地球では約202年、旅人は約28年。速度を少し上げるだけで年齢差が跳ね上がる、γ の非線形さを感じてみてください。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spacetime warp -->
+    <div class="panel" id="panel-warp" role="tabpanel" aria-labelledby="tab-warp" hidden>
+      <div class="exp-head">
+        <h3>重力とは、時空のゆがみである</h3>
+        <p class="exp-purpose">質量が時空をゆがませ、光の進路まで曲げる様子を確かめます。</p>
+      </div>
+      <div class="exp-grid">
+        <div class="exp-main">
+          <canvas id="warpCanvas" class="exp" role="img" aria-label="質量によってゆがんだ時空の格子と、その近くで曲がる光の進路のアニメーション"></canvas>
+          <div class="exp-controls">
+            <div class="exp-control">
+              <label for="warpMass">中心の質量 <output id="warpMassOut" for="warpMass">55</output></label>
+              <input id="warpMass" type="range" min="0" max="100" step="1" value="55" aria-label="中心の質量">
+            </div>
+            <div class="exp-control">
+              <label for="warpImpact">光の近さ（中心からの距離） <output id="warpImpactOut" for="warpImpact">55</output></label>
+              <input id="warpImpact" type="range" min="15" max="100" step="1" value="55" aria-label="光が中心に近づく距離">
+            </div>
+          </div>
+          <div class="readout">
+            <div class="cell"><div class="k">光の曲がり角（模式）</div><div class="v"><span id="warpAngle">—</span><small> 度</small></div></div>
+            <div class="cell"><div class="k">時空のゆがみ</div><div class="v" id="warpLevel">—</div></div>
+          </div>
+        </div>
+        <div class="exp-side">
+          <details class="exp-details" open>
+            <summary>解説を読む</summary>
+            <div class="exp-details-body">
+              <p>一般相対性理論では、質量が時空をゆがませ、物体や光はそのゆがみに沿って進みます。「引っ張られている」のではなく、曲がった道をまっすぐ進んでいる、という描像です。</p>
+              <p>星の光が太陽のそばで曲がる現象は<strong>重力レンズ</strong>として実際に観測され、水星の軌道のずれもこの理論で説明できました。質量を極限まで詰め込むと、光さえ脱出できない<strong>ブラックホール</strong>になります。E = mc² が示す通り、質量はエネルギーそのものであり、時空をゆがませる源なのです。</p>
+            </div>
+          </details>
+          <div class="try"><b>試してみよう</b><br>質量を最大にして光をぎりぎりまで近づけると、進路は大きく折れ曲がります。実際のブラックホールのそばでは、光が何周も回ってから飛び去ることさえあります。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREATION ============ -->
+  <section aria-labelledby="create-h">
+    <h2 id="create-h"><span class="en">03</span> ここから、あなたの創作へ</h2>
+    <p class="sec-lead">この実験室の出口は「理解して終わり」ではありません。物理が生んだ偶然を持ち帰って、作品に変えるための3つの持ち帰り方を用意しました。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>MIDI / WAVをDAWへ</h3>
+        <p>気に入ったリフが流れたらMIDIを保存して、DAWに読み込みます。ドラムとベースを付ければ曲の骨格に。アンプ設定込みの音そのものが欲しいときはWAVで。月の引力で生まれた遅いリフを、木星のテンポで再生し直すのも一つのアレンジです。</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>軌跡をジャケットに</h3>
+        <p>「アートワークを生成」で生まれる一枚は、振り子の軌道の重なりと音の波形が混ざり合った生成アートです。そのままジャケットアートや動画の背景素材になります。設定から決まるIDと設定が画像の隅に刻まれ、同じ設定で生成し直せば同じ一枚になるので、曲とアートワークの由来が一致します。</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>リンクでリミックス</h3>
+        <p>共有リンクを渡せば、相手は開くだけでまったく同じ偶然を再現できます。重力だけ変える、速度だけ変える――同じ種から違う曲が育つ様子を比べ合うのも面白いはずです。</p>
+      </div>
+    </div>
+    <div class="challenge">
+      <h3>創作のお題</h3>
+      <ul>
+        <li>月の重力（1.62）で1分録音し、DAWで2倍速にしてリフにする。</li>
+        <li>0.9c のまま録音した「沈んだリフ」を、イントロの不穏なドローンとして使う。</li>
+        <li>同じシードで地球版と木星版を録り、Aメロとサビに分ける。</li>
+        <li>フリジアンスケール＋火星の重力で、乾いた荒野のようなフレーズを探す。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EMJ site footer, following article-003-japan-real-estate-future.html.
+       The SITEMAP link is absolute for this preview; use ../sitemap.html
+       when this page is placed inside the site. -->
+  <footer>
+    <p>Designed &amp; Developed by Eighty's Mind Judgement<br>℗ 2025 - 2026 Eighty's Mind Judgement<br>© 2025 - 2026 Eighty's Mind Judgement<br>Based in Japan | Active since November 8, 2025</p>
+    <p class="footer-sitemap"><a href="https://eightysmindjudgement.github.io/sitemap.html">SITEMAP</a></p>
+  </footer>
+</div>
+
+<script>
+/* Header share group (copy-link + Web Share, as in the reference header).
+   Both buttons use the current page URL, read from location.href at click
+   time, so they share this page in the preview and after site placement. */
+(function(){
+  "use strict";
+  var group = document.querySelector(".puzzle-sharing");
+  if(!group) return;
+  var title = group.getAttribute("data-share-title") || "SPACETIME RIFF LAB | Eighty's Mind Judgement";
+  var text = group.getAttribute("data-share-text") || "";
+  var status = document.getElementById("puzzle-share-status");
+  var fallbackBox = document.getElementById("puzzle-copy-fallback");
+  var fallbackInput = document.getElementById("puzzle-share-url");
+  function setStatus(msg){ if(status) status.textContent = msg; }
+  function copyLink(){
+    var url = window.location.href;
+    function done(){
+      if(fallbackBox) fallbackBox.hidden = true;
+      setStatus("リンクをコピーしました");
+    }
+    function fallback(){
+      if(fallbackBox && fallbackInput){
+        fallbackInput.value = url;
+        fallbackBox.hidden = false;
+        fallbackInput.focus();
+        fallbackInput.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+        if(ok){ done(); return; }
+        setStatus("下のURLをコピーしてください");
+      } else {
+        setStatus(url);
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+  function sharePage(){
+    var url = window.location.href;
+    if(navigator.share){
+      navigator.share({ title: title, text: text, url: url }).then(function(){
+        setStatus("");
+      }, function(err){
+        if(err && err.name === "AbortError") return; // user dismissed the sheet
+        copyLink();
+      });
+    } else {
+      copyLink();
+    }
+  }
+  var copyBtn = document.getElementById("puzzle-link-copy");
+  if(copyBtn) copyBtn.addEventListener("click", copyLink);
+  var shareBtn = document.getElementById("puzzle-share");
+  if(shareBtn) shareBtn.addEventListener("click", sharePage);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= state ================= */
+  var SCALES = {
+    minorPent:      [0,3,5,7,10],
+    naturalMinor:   [0,2,3,5,7,8,10],
+    harmonicMinor:  [0,2,3,5,7,8,11],
+    phrygian:       [0,1,3,5,7,8,10]
+  };
+  var N_PEND = 10, CYCLES = 24, L0 = 0.90; // longest pendulum length (m)
+  var state = {
+    seed: 20261215, gravity: 9.81, beta: 0,
+    root: 40, scale: "minorPent", tone: "distortion",
+    amp: { gain: 0.70, mute: 0.55, brightness: 0.60, space: 0.35 },
+    playing: false, earthTime: 0, shipTime: 0,
+    phases: [], amps: [], accents: [], flashes: [],
+    recorded: []
+  };
+  var NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+  function midiName(m){ return NOTE_NAMES[((m%12)+12)%12] + (Math.floor(m/12)-1); }
+  function gammaOf(beta){ return 1/Math.sqrt(1-beta*beta); }
+  function pendulumLength(i){ var r = CYCLES/(CYCLES+i); return L0*r*r; }
+  function pendulumPeriod(i){ return 2*Math.PI*Math.sqrt(pendulumLength(i)/state.gravity); }
+  function noteMidi(i){
+    var scale = SCALES[state.scale];
+    return state.root + scale[i % scale.length] + 12*Math.floor(i/scale.length);
+  }
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a>>>15, 1 | a);
+      t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t;
+      return ((t ^ t>>>14) >>> 0) / 4294967296;
+    };
+  }
+  function initPendulums(){
+    var rng = mulberry32(state.seed);
+    state.phases = []; state.amps = []; state.accents = []; state.flashes = [];
+    for(var i=0;i<N_PEND;i++){
+      state.phases.push(Math.floor(rng()*16) * (Math.PI*2/16)); // quantized phase offset
+      state.amps.push(0.48 + rng()*0.28);
+      state.accents.push(rng() < 0.3 ? 1.0 : 0.55 + rng()*0.3);
+      state.flashes.push(-1e9);
+    }
+  }
+  function setStatus(msg){ $("status").textContent = msg || ""; }
+
+  /* ================= audio ================= */
+  // iOS (incl. Edge, which is WebKit there) mutes plain Web Audio output
+  // with the silent switch, while media-element playback is treated as
+  // "playback" audio and is not muted. So on iOS the master chain is
+  // routed through createMediaStreamDestination() into a hidden
+  // <audio playsinline> element; elsewhere it goes straight to
+  // ctx.destination (never both, to avoid double volume).
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var audio = null;
+  var lastAudioError = "";
+  var testToneUrl = null;
+  var lastResumeAttempt = 0;
+
+  function noteAudioError(label, err){
+    var detail = err ? ((err.name ? err.name + ": " : "") + (err.message || String(err))) : "unknown";
+    lastAudioError = label + " " + detail;
+    updateAudioDiag();
+  }
+  function setAudioSession(){
+    try {
+      if(navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch(e){ noteAudioError("audioSession", e); }
+  }
+  function updateAudioDiag(){
+    var el = $("audioDiag");
+    if(!el) return;
+    var route = audio ? audio.route : (IS_IOS ? "media(予定)" : "direct(予定)");
+    var mediaTxt;
+    if(audio && audio.route === "media" && audio.mediaEl){
+      mediaTxt = "paused=" + audio.mediaEl.paused + " readyState=" + audio.mediaEl.readyState;
+    } else if(IS_IOS){
+      var riffEl = $("riffAudioEl");
+      mediaTxt = riffEl ? ("paused=" + riffEl.paused + " readyState=" + riffEl.readyState) : "-";
+    } else {
+      mediaTxt = "対象外(direct経路)";
+    }
+    el.textContent = "診断 ctx=" + (audio ? audio.ctx.state : "未起動") +
+      " t=" + (audio ? audio.ctx.currentTime.toFixed(2) + "s" : "-") +
+      " sr=" + (audio ? audio.ctx.sampleRate : "-") +
+      " route=" + route +
+      " mediaEl[" + mediaTxt + "]" +
+      " err=" + (lastAudioError || "なし");
+  }
+  setInterval(updateAudioDiag, 500);
+
+  function ensureAudio(){
+    if(audio) return audio;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    setAudioSession();
+    var ctx = new AC();
+    // Gain chain: notes -> master(1.25) -> compressor -> output.
+    // The compressor only tames peaks when many notes overlap; its
+    // threshold is high enough not to squash a single note.
+    var master = ctx.createGain(); master.gain.value = 1.25;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4;
+    comp.attack.value = 0.003; comp.release.value = 0.25;
+    master.connect(comp);
+    var route = "direct", mediaEl = null, streamDest = null;
+    if(IS_IOS && ctx.createMediaStreamDestination && $("riffAudioEl")){
+      try {
+        streamDest = ctx.createMediaStreamDestination();
+        comp.connect(streamDest);
+        mediaEl = $("riffAudioEl");
+        mediaEl.srcObject = streamDest.stream;
+        mediaEl.muted = false; mediaEl.volume = 1;
+        route = "media";
+      } catch(e){
+        noteAudioError("mediaStreamDestination", e);
+        try { comp.disconnect(); } catch(e2){ /* ignore */ }
+        master.connect(comp);
+        comp.connect(ctx.destination);
+        route = "direct"; mediaEl = null; streamDest = null;
+      }
+    } else {
+      comp.connect(ctx.destination);
+    }
+    // small generated reverb (feeds the compressor, so it follows the route)
+    var conv = ctx.createConvolver();
+    var len = Math.floor(ctx.sampleRate * 1.4);
+    var impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+    for(var ch=0; ch<2; ch++){
+      var d = impulse.getChannelData(ch);
+      for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 2.6); }
+    }
+    conv.buffer = impulse;
+    var wet = ctx.createGain(); wet.gain.value = state.amp.space * 0.38;
+    master.connect(conv); conv.connect(wet); wet.connect(comp);
+    // slap/echo delay send (空間 control blends this with the reverb)
+    var delayNode = ctx.createDelay(1.0); delayNode.delayTime.value = 0.27;
+    var delayFilter = ctx.createBiquadFilter(); delayFilter.type = "lowpass"; delayFilter.frequency.value = 2800;
+    var delayFb = ctx.createGain(); delayFb.gain.value = 0.34;
+    var delayWet = ctx.createGain(); delayWet.gain.value = state.amp.space * 0.20;
+    master.connect(delayNode); delayNode.connect(delayFilter);
+    delayFilter.connect(delayFb); delayFb.connect(delayNode);
+    delayFilter.connect(delayWet); delayWet.connect(comp);
+    // white-noise buffer: excites the Karplus-Strong strings and pick clicks
+    var whiteNoise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    var wd = whiteNoise.getChannelData(0);
+    for(var k=0;k<wd.length;k++){ wd[k] = Math.random()*2-1; }
+    audio = { ctx:ctx, master:master, comp:comp, whiteNoise:whiteNoise,
+              reverbWet:wet, delayWet:delayWet,
+              route:route, mediaEl:mediaEl, streamDest:streamDest };
+    if(ctx.addEventListener) ctx.addEventListener("statechange", updateAudioStatus);
+    updateAudioStatus();
+    return audio;
+  }
+  function applySpace(){
+    if(!audio) return;
+    var t = audio.ctx.currentTime;
+    audio.reverbWet.gain.setTargetAtTime(state.amp.space * 0.38, t, 0.05);
+    audio.delayWet.gain.setTargetAtTime(state.amp.space * 0.20, t, 0.05);
+  }
+  function updateAudioStatus(){
+    var el = $("audioStatus");
+    if(el){
+      if(!audio){
+        el.textContent = "未起動（「再生」かテスト音を押すと起動します）";
+        el.className = "";
+      } else if(audio.ctx.state === "running"){
+        el.textContent = "起動中（running）— 音が出る状態です";
+        el.className = "ok";
+      } else {
+        el.textContent = "停止中（" + audio.ctx.state + "）— 「再生」かテスト音Bを押してください";
+        el.className = "ng";
+      }
+    }
+    updateAudioDiag();
+  }
+  function startMediaElement(){
+    if(!audio || !audio.mediaEl) return;
+    var el = audio.mediaEl;
+    el.muted = false; el.volume = 1;
+    if(el.paused){
+      try {
+        var p = el.play();
+        if(p && p.catch) p.catch(function(e){ noteAudioError("mediaEl.play()", e); });
+      } catch(e){ noteAudioError("mediaEl.play()", e); }
+    }
+  }
+  // iOS only unlocks audio inside a user-gesture handler. Everything here
+  // is synchronous in the tap handler, with no await in between:
+  // audioSession -> create -> resume() -> silent buffer -> media element.
+  function unlockAudio(){
+    setAudioSession();
+    var a = ensureAudio();
+    if(!a){ setStatus("このブラウザではWeb Audioが使えないため、音を鳴らせません。"); return null; }
+    var ctx = a.ctx;
+    if(ctx.state !== "running" && ctx.resume){
+      try {
+        var p = ctx.resume();
+        if(p && p.then) p.then(updateAudioStatus, function(e){
+          noteAudioError("ctx.resume()", e); updateAudioStatus();
+        });
+      } catch(e){ noteAudioError("ctx.resume()", e); }
+    }
+    try {
+      var buf = ctx.createBuffer(1, 1, ctx.sampleRate);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(a.master);
+      src.start(0);
+    } catch(e){ /* unlock buffer is best-effort */ }
+    startMediaElement();
+    updateAudioStatus();
+    return a;
+  }
+  // Test A: plain media-element playback of a generated 440Hz WAV.
+  // No Web Audio involved — if this is audible, device volume and the
+  // silent switch are fine and the problem is in the Web Audio path.
+  function makeTestToneWavUrl(){
+    var sampleRate = 44100, duration = 0.9;
+    var frames = Math.floor(sampleRate * duration);
+    var bytes = new ArrayBuffer(44 + frames * 2);
+    var view = new DataView(bytes);
+    function writeStr(offset, s){
+      for(var i=0;i<s.length;i++) view.setUint8(offset+i, s.charCodeAt(i));
+    }
+    writeStr(0, "RIFF"); view.setUint32(4, 36 + frames*2, true);
+    writeStr(8, "WAVE"); writeStr(12, "fmt ");
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate*2, true); view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data"); view.setUint32(40, frames*2, true);
+    for(var n=0;n<frames;n++){
+      var t = n / sampleRate;
+      var env = Math.min(1, t/0.02) * Math.min(1, Math.max(0, (duration-t)/0.25));
+      var v = env * 0.85 * (0.75*Math.sin(2*Math.PI*440*t) + 0.25*Math.sin(2*Math.PI*880*t));
+      view.setInt16(44 + n*2, Math.max(-32767, Math.min(32767, Math.round(v*32767))), true);
+    }
+    return URL.createObjectURL(new Blob([bytes], {type:"audio/wav"}));
+  }
+  function playTestToneA(){
+    setAudioSession();
+    var el = $("testAudioEl");
+    if(!el){ setStatus("テスト音Aの再生要素が見つかりません。"); return; }
+    if(!testToneUrl) testToneUrl = makeTestToneWavUrl();
+    if(el.getAttribute("src") !== testToneUrl) el.src = testToneUrl;
+    el.muted = false; el.volume = 1;
+    try { el.currentTime = 0; } catch(e){ /* not seekable yet; play() still works */ }
+    try {
+      var p = el.play();
+      if(p && p.catch) p.catch(function(e){
+        noteAudioError("testA.play()", e);
+        setStatus("テスト音Aの再生が拒否されました: " + lastAudioError);
+      });
+    } catch(e){
+      noteAudioError("testA.play()", e);
+      setStatus("テスト音Aの再生に失敗しました: " + lastAudioError);
+      return;
+    }
+    setStatus("テスト音A（メディア再生）: 440Hzを鳴らしました。聞こえましたか？ 次にテスト音Bも試してください。");
+    updateAudioDiag();
+  }
+  // Test B: 440Hz through the exact master chain the riff uses,
+  // scheduled slightly after unlock so it is not swallowed by it.
+  function playTestToneB(){
+    var a = unlockAudio();
+    if(!a) return;
+    var ctx = a.ctx, t = ctx.currentTime + 0.05;
+    var out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.65, t + 0.02);
+    out.gain.setValueAtTime(0.65, t + 0.5);
+    out.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+    out.connect(a.master);
+    var o1 = ctx.createOscillator(); o1.type = "sine"; o1.frequency.value = 440;
+    var o2 = ctx.createOscillator(); o2.type = "triangle"; o2.frequency.value = 880;
+    var g2 = ctx.createGain(); g2.gain.value = 0.3;
+    o1.connect(out); o2.connect(g2); g2.connect(out);
+    o1.start(t); o2.start(t); o1.stop(t + 0.95); o2.stop(t + 0.95);
+    setStatus("テスト音B（リフと同じ経路）: 440Hzを鳴らしました。聞こえましたか？ Aだけ聞こえてBが聞こえない場合は、診断表示の内容を教えてください。");
+  }
+  function playTestTone(){ playTestToneB(); }
+  /* ================= guitar synthesis =================
+     Karplus-Strong plucked strings (noise burst into a feedback delay
+     tuned to 1/f, damping lowpass in the loop) voiced as a power chord
+     (root + fifth + octave), double-tracked a few cents apart into
+     left/right high-gain amp chains: pre-EQ tightening -> two stages of
+     asymmetric saturation -> cabinet filtering -> gate envelope.
+     Clean = same strings without saturation. Synth = the old oscillator.
+     The same functions render the WAV export on an OfflineAudioContext. */
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, k){ return a + (b - a) * k; }
+  var driveCurves = null;
+  function makeDriveCurve(k, offset){
+    var curve = new Float32Array(1024);
+    var norm = Math.tanh(k * (1 + Math.abs(offset))) - Math.tanh(k * offset);
+    for(var i=0;i<1024;i++){
+      var x = i/511.5 - 1;
+      curve[i] = (Math.tanh(k * (x + offset)) - Math.tanh(k * offset)) / norm;
+    }
+    return curve;
+  }
+  function getDriveCurves(){
+    if(!driveCurves){
+      driveCurves = { stage1: makeDriveCurve(2.4, 0.07), stage2: makeDriveCurve(3.6, -0.05) };
+    }
+    return driveCurves;
+  }
+  // How palm-muted a note is: low strings chug, high strings ring.
+  // Harder pendulum hits (velocity) mute a touch tighter.
+  function muteAmount(midiFloat, velocity, amp){
+    var pitchFactor = clamp((58 - midiFloat) / 22, 0, 1);
+    return clamp(amp.mute * (0.30 + 0.70 * pitchFactor) + (velocity - 0.65) * 0.12, 0, 1);
+  }
+  function gateSeconds(midiFloat, velocity, amp, tone){
+    var m = muteAmount(midiFloat, velocity, amp);
+    if(tone === "clean") return lerp(2.4, 0.55, m * 0.75);
+    return lerp(1.5, 0.20, m) * (1 + amp.gain * 0.15);
+  }
+  function makeWhiteNoise(ctx){
+    var buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<d.length;i++) d[i] = Math.random()*2 - 1;
+    return buf;
+  }
+  function scheduleCleanup(opts, ctx, when, gate, nodes){
+    if(opts.cleanupRegistry){
+      opts.cleanupRegistry.push({ time: when + gate + 0.12, nodes: nodes });
+    } else if(opts.live){
+      var ms = Math.max(50, (when - ctx.currentTime + gate + 0.15) * 1000);
+      setTimeout(function(){
+        nodes.forEach(function(n){ try { n.disconnect(); } catch(e){ /* already gone */ } });
+      }, ms);
+    }
+  }
+  // One plucked string. opts: velocity, brightness, muteEff, t60, gainScale,
+  // detuneCents, noiseBuffer, nodes (cleanup list)
+  function stringVoice(ctx, dest, freq, when, opts){
+    var f = freq * Math.pow(2, (opts.detuneCents || 0) / 1200);
+    var period = 1 / f;
+    var delay = ctx.createDelay(0.05);
+    // pitch settles from a hair sharp, like a hard-picked string
+    delay.delayTime.setValueAtTime(period * 0.997, when);
+    delay.delayTime.linearRampToValueAtTime(period, when + 0.06);
+    var damp = ctx.createBiquadFilter();
+    damp.type = "lowpass"; damp.Q.value = 0.4;
+    damp.frequency.value = clamp(
+      (1700 + opts.brightness * 5600 + opts.velocity * 1800) * (1 - opts.muteEff * 0.55),
+      700, 11000);
+    var fb = ctx.createGain();
+    fb.gain.value = Math.min(0.99, Math.pow(10, -3 / (f * opts.t60)));
+    var out = ctx.createGain(); out.gain.value = opts.gainScale * 0.85 * opts.velocity;
+    delay.connect(damp); damp.connect(fb); fb.connect(delay);
+    delay.connect(out); out.connect(dest);
+    // excitation: one period of pick-shaped noise
+    var pick = ctx.createBiquadFilter();
+    pick.type = "lowpass"; pick.Q.value = 0.7;
+    pick.frequency.value = 2400 + opts.brightness * 4600 + opts.velocity * 2600;
+    pick.connect(delay);
+    var src = ctx.createBufferSource();
+    src.buffer = opts.noiseBuffer; src.loop = true;
+    src.connect(pick);
+    src.start(when, Math.random() * 0.8);
+    src.stop(when + Math.max(period, 0.004));
+    opts.nodes.push(delay, damp, fb, out, pick, src);
+  }
+  // One side of the amp. Returns the input node; gate envelope + pan inside.
+  function ampChain(ctx, dest, when, gate, peak, pan, tone, amp, muteEff, nodes){
+    var input = ctx.createGain();
+    var output = ctx.createGain();
+    output.gain.setValueAtTime(0.0001, when);
+    output.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), when + 0.004);
+    output.gain.exponentialRampToValueAtTime(Math.max(peak * 0.6, 0.0002), when + 0.09);
+    output.gain.exponentialRampToValueAtTime(0.0001, when + gate);
+    output.gain.linearRampToValueAtTime(0, when + gate + 0.02);
+    var panner = null;
+    if(ctx.createStereoPanner){
+      panner = ctx.createStereoPanner(); panner.pan.value = pan;
+      output.connect(panner); panner.connect(dest); nodes.push(panner);
+    } else {
+      output.connect(dest);
+    }
+    nodes.push(input, output);
+    function biquad(type, freq, q, gainDb){
+      var flt = ctx.createBiquadFilter();
+      flt.type = type; flt.frequency.value = freq; flt.Q.value = q;
+      if(gainDb !== undefined) flt.gain.value = gainDb;
+      nodes.push(flt);
+      return flt;
+    }
+    if(tone === "clean"){
+      input.gain.value = 0.55;
+      var hp = biquad("highpass", 70, 0.7);
+      var toneLp = biquad("lowpass", 3600 + amp.brightness * 4200, 0.5);
+      var presence = biquad("peaking", 3200, 0.9, amp.brightness * 4 - 1);
+      input.connect(hp); hp.connect(toneLp); toneLp.connect(presence); presence.connect(output);
+      return input;
+    }
+    // pre-EQ: tighten lows before they hit the gain stages (no flub)
+    var preHp = biquad("highpass", 92 + muteEff * 46, 0.8);
+    var preCut = biquad("peaking", 270, 1.0, -5);
+    var preBite = biquad("peaking", 1900, 0.8, 2);
+    var curves = getDriveCurves();
+    var drive1 = ctx.createGain(); drive1.gain.value = 1.1 + amp.gain * 5.2;
+    var shaper1 = ctx.createWaveShaper(); shaper1.curve = curves.stage1; shaper1.oversample = "2x";
+    var drive2 = ctx.createGain(); drive2.gain.value = 0.8 + amp.gain * 2.4;
+    var shaper2 = ctx.createWaveShaper(); shaper2.curve = curves.stage2; shaper2.oversample = "2x";
+    // cabinet: rolled-off top, presence peak, scooped mids
+    var cabLp = biquad("lowpass", 4300 + amp.brightness * 2400, 0.6);
+    var cabPresence = biquad("peaking", 3400, 0.9, -2 + amp.brightness * 7);
+    var cabScoop = biquad("peaking", 720, 0.8, -3);
+    nodes.push(drive1, shaper1, drive2, shaper2);
+    input.connect(preHp); preHp.connect(preCut); preCut.connect(preBite);
+    preBite.connect(drive1); drive1.connect(shaper1); shaper1.connect(drive2);
+    drive2.connect(shaper2); shaper2.connect(cabLp);
+    cabLp.connect(cabPresence); cabPresence.connect(cabScoop); cabScoop.connect(output);
+    return input;
+  }
+  // opts: amp {gain,mute,brightness,space}, tone, noiseBuffer, live,
+  //       cleanupRegistry (offline rendering)
+  function synthGuitarNote(ctx, dest, freq, midiFloat, velocity, when, opts){
+    var amp = opts.amp, tone = opts.tone;
+    var muteEff = muteAmount(midiFloat, velocity, amp);
+    var gate = gateSeconds(midiFloat, velocity, amp, tone);
+    var t60 = tone === "clean" ? lerp(3.0, 0.5, muteEff * 0.8) : lerp(1.7, 0.20, muteEff);
+    var peak = (tone === "clean" ? 0.40 : 0.31 * (1.12 - amp.gain * 0.30)) * velocity;
+    var nodes = [];
+    var panAmt = tone === "clean" ? 0.22 : 0.34;
+    var ampL = ampChain(ctx, dest, when, gate, peak, -panAmt, tone, amp, muteEff, nodes);
+    var ampR = ampChain(ctx, dest, when, gate, peak * 0.92, panAmt, tone, amp, muteEff, nodes);
+    var fifth = Math.pow(2, 7/12);
+    // power chord split across the double-tracked amps (mono sum is whole)
+    var voices = [
+      { dest: ampL, mult: 1,     gain: 1.00, detune: 0, t60k: 1.0 },
+      { dest: ampL, mult: fifth, gain: 0.52, detune: 0, t60k: 0.85 },
+      { dest: ampR, mult: 1,     gain: 0.76, detune: 7, t60k: 1.0 },
+      { dest: ampR, mult: 2,     gain: 0.40, detune: 5, t60k: 0.7 }
+    ];
+    voices.forEach(function(v){
+      stringVoice(ctx, v.dest, freq * v.mult, when, {
+        velocity: velocity, brightness: amp.brightness, muteEff: muteEff,
+        t60: t60 * v.t60k, gainScale: v.gain, detuneCents: v.detune,
+        noiseBuffer: opts.noiseBuffer, nodes: nodes
+      });
+    });
+    // pick attack: short filtered noise click into both amps + a hint direct
+    var pickSrc = ctx.createBufferSource();
+    pickSrc.buffer = opts.noiseBuffer; pickSrc.loop = true;
+    var pickBp = ctx.createBiquadFilter();
+    pickBp.type = "bandpass"; pickBp.Q.value = 0.9;
+    pickBp.frequency.value = 2100 + amp.brightness * 2200 + velocity * 1400;
+    var pickGain = ctx.createGain();
+    var pickPeak = (tone === "clean" ? 0.35 : 0.55) * velocity;
+    pickGain.gain.setValueAtTime(pickPeak, when);
+    pickGain.gain.exponentialRampToValueAtTime(0.0001, when + 0.035);
+    pickSrc.connect(pickBp); pickBp.connect(pickGain);
+    pickGain.connect(ampL); pickGain.connect(ampR);
+    pickSrc.start(when, Math.random() * 0.8);
+    pickSrc.stop(when + 0.06);
+    nodes.push(pickSrc, pickBp, pickGain);
+    scheduleCleanup(opts, ctx, when, gate, nodes);
+  }
+  function synthOscNote(ctx, dest, freq, velocity, when, opts){
+    var amp = (opts && opts.amp) || state.amp;
+    var decay = lerp(1.05, 0.30, amp.mute), peak = 0.45 * velocity;
+    var out = ctx.createGain(); out.connect(dest);
+    out.gain.setValueAtTime(0.0001, when);
+    out.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), when + 0.008);
+    out.gain.exponentialRampToValueAtTime(0.0001, when + decay);
+    var flt = ctx.createBiquadFilter(); flt.type = "lowpass"; flt.Q.value = 7;
+    flt.frequency.setValueAtTime(Math.min(freq * (4 + amp.brightness * 9), 8000), when);
+    flt.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 120), when + decay * 0.8);
+    flt.connect(out);
+    var nodes = [out, flt];
+    [-6, 6].forEach(function(det){
+      var o = ctx.createOscillator(); o.type = "square"; o.frequency.value = freq; o.detune.value = det;
+      o.connect(flt); o.start(when); o.stop(when + decay + 0.05);
+      nodes.push(o);
+    });
+    scheduleCleanup(opts || {}, ctx, when, decay, nodes);
+  }
+  // オリジナル: the pre-polish sound — plain oscillator waveforms pushed
+  // through one simple waveshaper. No string model, no power chord.
+  var originalCurveCache = {};
+  function getOriginalCurve(gain){
+    var key = Math.round(gain * 20);
+    if(!originalCurveCache[key]) originalCurveCache[key] = makeDriveCurve(1.4 + gain * 4.2, 0);
+    return originalCurveCache[key];
+  }
+  function synthOriginalNote(ctx, dest, freq, midiFloat, velocity, when, opts){
+    var amp = opts.amp;
+    var muteEff = muteAmount(midiFloat, velocity, amp);
+    var decay = lerp(1.05, 0.20, muteEff);
+    var peak = 0.36 * velocity * (1.05 - amp.gain * 0.18);
+    var out = ctx.createGain(); out.connect(dest);
+    out.gain.setValueAtTime(0.0001, when);
+    out.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), when + 0.006);
+    out.gain.exponentialRampToValueAtTime(0.0001, when + decay);
+    var flt = ctx.createBiquadFilter(); flt.type = "lowpass"; flt.Q.value = 0.7;
+    flt.frequency.value = 1000 + amp.brightness * 5200;
+    flt.connect(out);
+    var shaper = ctx.createWaveShaper();
+    shaper.curve = getOriginalCurve(amp.gain); shaper.oversample = "2x";
+    shaper.connect(flt);
+    var pre = ctx.createGain(); pre.gain.value = 0.9 + amp.gain * 2.6;
+    pre.connect(shaper);
+    var nodes = [out, flt, shaper, pre];
+    [["sawtooth", -5, 1.0], ["square", 5, 0.35]].forEach(function(spec){
+      var o = ctx.createOscillator(); o.type = spec[0]; o.frequency.value = freq; o.detune.value = spec[1];
+      var g = ctx.createGain(); g.gain.value = spec[2];
+      o.connect(g); g.connect(pre);
+      o.start(when); o.stop(when + decay + 0.05);
+      nodes.push(o, g);
+    });
+    scheduleCleanup(opts, ctx, when, decay, nodes);
+  }
+  // ベル: FM synthesis — a modulator shakes the carrier frequency to
+  // create inharmonic, metallic partials, plus one fast-decaying partial.
+  function synthBellNote(ctx, dest, freq, midiFloat, velocity, when, opts){
+    var amp = opts.amp;
+    var muteEff = muteAmount(midiFloat, velocity, amp);
+    var decay = lerp(2.4, 0.55, muteEff * 0.85);
+    var peak = 0.42 * velocity;
+    var out = ctx.createGain(); out.connect(dest);
+    out.gain.setValueAtTime(0.0001, when);
+    out.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), when + 0.004);
+    out.gain.exponentialRampToValueAtTime(0.0001, when + decay);
+    var carrier = ctx.createOscillator(); carrier.type = "sine"; carrier.frequency.value = freq;
+    carrier.connect(out);
+    var mod = ctx.createOscillator(); mod.type = "sine"; mod.frequency.value = freq * 3.01;
+    var modGain = ctx.createGain();
+    var index = freq * (1.5 + amp.brightness * 6);
+    modGain.gain.setValueAtTime(index, when);
+    modGain.gain.exponentialRampToValueAtTime(Math.max(freq * 0.08, 1), when + decay * 0.55);
+    mod.connect(modGain); modGain.connect(carrier.frequency);
+    var partial = ctx.createOscillator(); partial.type = "sine"; partial.frequency.value = freq * 2.76;
+    var partialGain = ctx.createGain();
+    partialGain.gain.setValueAtTime(0.18 * velocity, when);
+    partialGain.gain.exponentialRampToValueAtTime(0.0001, when + decay * 0.45);
+    partial.connect(partialGain); partialGain.connect(out);
+    carrier.start(when); mod.start(when); partial.start(when);
+    carrier.stop(when + decay + 0.05); mod.stop(when + decay + 0.05); partial.stop(when + decay + 0.05);
+    scheduleCleanup(opts, ctx, when, decay, [out, carrier, mod, modGain, partial, partialGain]);
+  }
+  function playNote(midiFloat, velocity){
+    var a = audio; if(!a) return; // context is created/unlocked in gesture handlers only
+    var ctx = a.ctx;
+    if(ctx.state !== "running"){
+      // e.g. iOS interrupted the context: retry the unlock at most once a
+      // second, and skip this note rather than piling scheduled notes up
+      // for a burst on resume.
+      var nowMs = performance.now();
+      if(nowMs - lastResumeAttempt > 1000){
+        lastResumeAttempt = nowMs;
+        unlockAudio();
+      }
+      return;
+    }
+    // Clamp the redshifted pitch so extreme velocities stay faintly audible
+    // on a phone speaker instead of dropping below hearing range.
+    var freq = Math.max(65, 440 * Math.pow(2, (midiFloat-69)/12));
+    if(state.tone === "synth"){
+      synthOscNote(ctx, a.master, freq, velocity, ctx.currentTime, { amp: state.amp, live: true });
+    } else if(state.tone === "original"){
+      synthOriginalNote(ctx, a.master, freq, midiFloat, velocity, ctx.currentTime, { amp: state.amp, live: true });
+    } else if(state.tone === "bell"){
+      synthBellNote(ctx, a.master, freq, midiFloat, velocity, ctx.currentTime, { amp: state.amp, live: true });
+    } else {
+      synthGuitarNote(ctx, a.master, freq, midiFloat, velocity, ctx.currentTime, {
+        amp: state.amp, tone: state.tone, noiseBuffer: a.whiteNoise, live: true
+      });
+    }
+  }
+  /* ================= main stage ================= */
+  var stage = $("stage");
+  var stars = [];
+  (function(){ var r = mulberry32(777); for(var i=0;i<110;i++) stars.push({x:r(), y:r(), s:r()*1.4+0.4, a:0.25+r()*0.6}); })();
+
+  function fitCanvas(canvas){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if(canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)){
+      canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return { ctx:ctx, w:w, h:h };
+  }
+
+  function drawStage(now){
+    var f = fitCanvas(stage), ctx = f.ctx, W = f.w, H = f.h;
+    ctx.fillStyle = "#050505"; ctx.fillRect(0,0,W,H);
+    // stars
+    for(var s=0;s<stars.length;s++){
+      var st = stars[s];
+      ctx.globalAlpha = st.a * (0.75 + 0.25*Math.sin(now/900 + s));
+      ctx.fillStyle = "#cfcfcf";
+      ctx.fillRect(st.x*W, st.y*H, st.s, st.s);
+    }
+    ctx.globalAlpha = 1;
+    // warped spacetime rings behind
+    var cx = W/2, cy = H*0.52;
+    for(var ring=1; ring<=6; ring++){
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, ring*W*0.085, ring*H*0.075, 0, 0, Math.PI*2);
+      ctx.strokeStyle = ring===3 ? "rgba(225,6,0,0.20)" : "rgba(255,255,255,0.055)";
+      ctx.lineWidth = 1; ctx.stroke();
+    }
+    var margin = Math.max(26, W*0.055);
+    var pivotY = 52;
+    var maxLen = H - pivotY - 64;
+    // pivot bar
+    ctx.strokeStyle = "#3d3d3d"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(margin-14, pivotY); ctx.lineTo(W-margin+14, pivotY); ctx.stroke();
+    ctx.lineWidth = 1;
+    for(var i=0;i<N_PEND;i++){
+      var px = margin + (W-2*margin) * (i/(N_PEND-1));
+      var lenPx = maxLen * (pendulumLength(i)/L0);
+      var phase = state.phases[i], amp = state.amps[i];
+      // trail (analytic past positions)
+      ctx.beginPath();
+      for(var k=14;k>=0;k--){
+        var th = amp * Math.cos(phase - k*0.05);
+        var tx = px + lenPx*Math.sin(th), ty = pivotY + lenPx*Math.cos(th);
+        if(k===14) ctx.moveTo(tx,ty); else ctx.lineTo(tx,ty);
+      }
+      ctx.strokeStyle = "rgba(255,43,31," + (state.playing ? 0.34 : 0.16) + ")";
+      ctx.lineWidth = 2; ctx.stroke();
+      // string + bob
+      var theta = amp * Math.cos(phase);
+      var bx = px + lenPx*Math.sin(theta), by = pivotY + lenPx*Math.cos(theta);
+      ctx.beginPath(); ctx.moveTo(px,pivotY); ctx.lineTo(bx,by);
+      ctx.strokeStyle = "#8a8a8a"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(px,pivotY,3.5,0,Math.PI*2); ctx.fillStyle = "#ddd"; ctx.fill();
+      var flashAge = now - state.flashes[i];
+      var flashing = flashAge < 420;
+      if(flashing){
+        ctx.beginPath();
+        ctx.arc(bx, by, 15 + flashAge*0.055, 0, Math.PI*2);
+        ctx.strokeStyle = "rgba(255,43,31," + (0.85*(1-flashAge/420)).toFixed(3) + ")";
+        ctx.lineWidth = 2.5; ctx.stroke();
+      }
+      var r = 12.5 - i*0.35 + (flashing ? 2.2*(1-flashAge/420) : 0);
+      ctx.beginPath(); ctx.arc(bx,by,r,0,Math.PI*2);
+      ctx.fillStyle = flashing ? "#ffffff" : "hsl(4,92%," + (42 + i*5.2) + "%)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(0,0,0,0.55)"; ctx.lineWidth = 1; ctx.stroke();
+      // note label
+      ctx.font = (flashing ? "800 " : "600 ") + "11px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = flashing ? "#ff2b1f" : "#8f8f8f";
+      ctx.fillText(midiName(noteMidi(i)), px, H-16);
+    }
+    // artwork HUD (also baked into PNG export)
+    ctx.textAlign = "left";
+    ctx.font = "900 13px sans-serif"; ctx.fillStyle = "#f5f5f5";
+    ctx.fillText("SPACETIME RIFF LAB", 14, 24);
+    ctx.font = "600 11px sans-serif"; ctx.fillStyle = "#9a9a9a";
+    ctx.fillText("SEED " + state.seed + "  ·  g=" + state.gravity.toFixed(2) + " m/s²  ·  v=" + state.beta.toFixed(2) + "c  ·  γ=" + gammaOf(state.beta).toFixed(3), 14, 40);
+    ctx.textAlign = "right";
+    ctx.fillStyle = state.playing ? "#ff2b1f" : "#666";
+    ctx.font = "800 11px sans-serif";
+    ctx.fillText(state.playing ? "● REC " + state.recorded.length + " NOTES" : "STANDBY", W-14, 24);
+  }
+
+  function advance(dt, now){
+    var gamma = gammaOf(state.beta);
+    state.earthTime += dt;
+    state.shipTime += dt / gamma;
+    var shift = 12 * Math.log2(1/gamma); // transverse Doppler / time-dilation redshift
+    var trigger = Math.PI * 1.5; // bottom point, moving rightward
+    for(var i=0;i<N_PEND;i++){
+      var prev = state.phases[i];
+      var next = prev + (Math.PI*2 * dt) / (pendulumPeriod(i) * gamma);
+      state.phases[i] = next;
+      if(Math.floor((next-trigger)/(Math.PI*2)) > Math.floor((prev-trigger)/(Math.PI*2))){
+        state.flashes[i] = now;
+        var midi = noteMidi(i);
+        var vel = state.accents[i] * (1 - i*0.035);
+        playNote(midi + shift, vel);
+        state.recorded.push({
+          time: state.earthTime,
+          midi: Math.max(12, Math.min(108, Math.round(midi + shift))),
+          velocity: Math.round(55 + vel*65),
+          duration: state.tone === "synth" ? 0.30
+            : state.tone === "bell" ? Math.max(0.4, 1.6 * (1 - state.amp.mute * 0.5))
+            : state.tone === "original" ? Math.max(0.15, lerp(0.9, 0.2, muteAmount(midi + shift, vel, state.amp)))
+            : Math.max(0.12, gateSeconds(midi + shift, vel, state.amp, state.tone))
+        });
+        updateNoteCount();
+      }
+    }
+  }
+
+  /* ================= UI sync ================= */
+  function fmt(n, d){ return n.toFixed(d); }
+  function syncStats(){
+    var gamma = gammaOf(state.beta);
+    $("earthClock").textContent = fmt(state.earthTime,1);
+    $("shipClock").textContent = fmt(state.shipTime,1);
+    $("clockDiff").textContent = "差 " + fmt(state.earthTime - state.shipTime,1) + " 秒（船が若い）";
+    $("gammaView").textContent = fmt(gamma,3);
+    $("betaView").textContent = "β = v/c = " + fmt(state.beta,2);
+    $("pitchView").textContent = fmt(12*Math.log2(1/gamma),1);
+    $("periodView").textContent = "最長周期 " + fmt(pendulumPeriod(0)*gamma,2) + " 秒（船の時間の遅れ込み）";
+    $("seedView").textContent = state.seed;
+  }
+  function updateNoteCount(){
+    $("noteCount").textContent = state.recorded.length;
+    $("midiBtn").disabled = state.recorded.length === 0;
+    $("wavBtn").disabled = state.recorded.length === 0;
+  }
+  function syncPresetChips(containerId, attr, value, tol){
+    var chips = $(containerId).querySelectorAll(".chip");
+    chips.forEach(function(chip){
+      var v = parseFloat(chip.getAttribute(attr));
+      chip.setAttribute("aria-pressed", Math.abs(v-value) <= tol ? "true" : "false");
+    });
+  }
+  var TONE_AMP_NOTES = {
+    distortion: "メタルギターでは、4つのつまみがすべて効きます。ゲインは2段歪みの深さです。",
+    original: "オリジナルでは、4つのつまみがすべて効きます。ゲインは単純な歪み回路への突っ込み具合です。",
+    clean: "クリーン弦には歪みがないので、ゲインは無効です（薄く表示されています）。ミュート感・明るさ・空間は効きます。",
+    synth: "シンセには歪みがないので、ゲインは無効です（薄く表示されています）。ミュート感は音の長さ、明るさはフィルター、空間は効きます。",
+    bell: "ベルには歪みがないので、ゲインは無効です（薄く表示されています）。ミュート感は余韻の長さ、明るさは金属的な倍音の量、空間は効きます。"
+  };
+  function syncAmpApplicability(){
+    var gainApplies = state.tone === "distortion" || state.tone === "original";
+    var gainInput = $("ampGain");
+    gainInput.disabled = !gainApplies;
+    var wrap = gainInput.closest(".amp-ctl");
+    if(wrap) wrap.classList.toggle("disabled", !gainApplies);
+    $("ampNote").textContent = TONE_AMP_NOTES[state.tone] || "";
+  }
+  function syncControls(){
+    $("gravity").value = state.gravity;
+    $("gravityOut").textContent = fmt(state.gravity,2) + " m/s²";
+    $("velocity").value = state.beta;
+    $("velocityOut").textContent = fmt(state.beta,2) + "c";
+    $("root").value = String(state.root);
+    $("scale").value = state.scale;
+    $("tone").value = state.tone;
+    $("ampGain").value = Math.round(state.amp.gain * 100);
+    $("ampGainOut").textContent = Math.round(state.amp.gain * 100);
+    $("ampMute").value = Math.round(state.amp.mute * 100);
+    $("ampMuteOut").textContent = Math.round(state.amp.mute * 100);
+    $("ampBright").value = Math.round(state.amp.brightness * 100);
+    $("ampBrightOut").textContent = Math.round(state.amp.brightness * 100);
+    $("ampSpace").value = Math.round(state.amp.space * 100);
+    $("ampSpaceOut").textContent = Math.round(state.amp.space * 100);
+    applySpace();
+    syncAmpApplicability();
+    syncPresetChips("gravityPresets","data-g",state.gravity,0.02);
+    syncPresetChips("velocityPresets","data-b",state.beta,0.005);
+    syncStats(); updateNoteCount();
+  }
+
+  $("gravity").addEventListener("input", function(e){
+    if(audio && audio.ctx.state !== "running") unlockAudio();
+    state.gravity = parseFloat(e.target.value); syncControls();
+  });
+  $("velocity").addEventListener("input", function(e){
+    if(audio && audio.ctx.state !== "running") unlockAudio();
+    state.beta = parseFloat(e.target.value); syncControls();
+  });
+  $("gravityPresets").addEventListener("click", function(e){
+    var b = e.target.closest("[data-g]"); if(!b) return;
+    state.gravity = parseFloat(b.getAttribute("data-g")); syncControls();
+  });
+  $("velocityPresets").addEventListener("click", function(e){
+    var b = e.target.closest("[data-b]"); if(!b) return;
+    state.beta = parseFloat(b.getAttribute("data-b")); syncControls();
+    if(state.beta >= 0.9) setStatus("γ = " + fmt(gammaOf(state.beta),2) + "。船の時間は地球の約1/" + fmt(gammaOf(state.beta),1) + " の速さで流れています。");
+  });
+  $("root").addEventListener("change", function(e){ state.root = parseInt(e.target.value,10); syncStats(); });
+  $("scale").addEventListener("change", function(e){ state.scale = e.target.value; });
+  $("tone").addEventListener("change", function(e){
+    // Live switch: only the voicing changes. Playback, recording, clocks
+    // and pendulum phases are untouched, so the riff never restarts.
+    state.tone = e.target.value;
+    syncAmpApplicability();
+  });
+  [["ampGain","gain"],["ampMute","mute"],["ampBright","brightness"],["ampSpace","space"]].forEach(function(pair){
+    $(pair[0]).addEventListener("input", function(e){
+      state.amp[pair[1]] = parseFloat(e.target.value) / 100;
+      $(pair[0] + "Out").textContent = e.target.value;
+      if(pair[1] === "space") applySpace();
+    });
+  });
+
+  function setPlaying(on){
+    state.playing = on;
+    var btn = $("playBtn");
+    btn.textContent = on ? "■ 停止" : "▶ 再生";
+    btn.classList.toggle("playing", on);
+    if(on){
+      unlockAudio(); // synchronous, inside the tap handler — required on iOS
+      setStatus("再生中。鳴った音はMIDI用に記録されています。重力と速度を動かしながら聴いてみてください。");
+    } else {
+      setStatus(state.recorded.length ? "停止しました。" + state.recorded.length + " 音を記録済みです。MIDIで持ち帰れます。" : "停止しました。");
+    }
+  }
+  $("playBtn").addEventListener("click", function(){ setPlaying(!state.playing); });
+  $("testBtnA").addEventListener("click", function(){ playTestToneA(); });
+  $("testBtnB").addEventListener("click", function(){ playTestToneB(); });
+  // Any later gesture also re-unlocks audio if iOS suspended/interrupted it
+  // (e.g. after a phone call, switching apps, or locking the screen).
+  document.addEventListener("pointerdown", function(){
+    if(audio && (audio.ctx.state !== "running" || (audio.mediaEl && audio.mediaEl.paused))) unlockAudio();
+  }, true);
+  function resumeIfPlaying(){
+    if(state.playing && audio && (audio.ctx.state !== "running" || (audio.mediaEl && audio.mediaEl.paused))) unlockAudio();
+    updateAudioStatus();
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) resumeIfPlaying();
+  });
+  window.addEventListener("pageshow", resumeIfPlaying);
+  $("randomBtn").addEventListener("click", function(){
+    state.seed = 1 + Math.floor(Math.random()*999999);
+    initPendulums();
+    state.earthTime = 0; state.shipTime = 0; state.recorded = [];
+    syncControls();
+    setStatus("新しいシード " + state.seed + "。位相の組み合わせが変わり、別のポリリズムが生まれます。");
+  });
+  $("resetBtn").addEventListener("click", function(){
+    if(state.playing) setPlaying(false);
+    initPendulums();
+    state.earthTime = 0; state.shipTime = 0; state.recorded = [];
+    syncControls();
+    setStatus("リセットしました。同じシードから、同じ偶然をもう一度たどれます。");
+  });
+
+  /* ================= exports ================= */
+  function download(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function vlq(value){
+    var bytes = [value & 0x7F];
+    value >>= 7;
+    while(value > 0){ bytes.unshift((value & 0x7F) | 0x80); value >>= 7; }
+    return bytes;
+  }
+  function buildMidi(notes, tone){
+    var PPQ = 480, TICKS_PER_SEC = PPQ * 2; // 120 BPM
+    var program = tone === "clean" ? 27 : tone === "synth" ? 81 : tone === "bell" ? 14 : 30;
+    var events = [];
+    notes.forEach(function(n){
+      var start = Math.round(n.time * TICKS_PER_SEC);
+      var end = start + Math.max(60, Math.round(n.duration * TICKS_PER_SEC));
+      events.push({ tick:start, bytes:[0x90, n.midi, Math.max(1,Math.min(127,n.velocity))] });
+      events.push({ tick:end,   bytes:[0x80, n.midi, 0] });
+    });
+    events.sort(function(a,b){ return a.tick - b.tick || a.bytes[0] - b.bytes[0]; });
+    var track = [];
+    function pushAll(arr){ for(var i=0;i<arr.length;i++) track.push(arr[i]); }
+    var name = "SPACETIME RIFF LAB seed " + state.seed;
+    pushAll(vlq(0)); pushAll([0xFF,0x03,name.length]);
+    for(var c=0;c<name.length;c++) track.push(name.charCodeAt(c) & 0x7F);
+    pushAll(vlq(0)); pushAll([0xFF,0x51,0x03,0x07,0xA1,0x20]); // 500000 µs = 120 BPM
+    pushAll(vlq(0)); pushAll([0xC0, program]);
+    var last = 0;
+    events.forEach(function(ev){
+      pushAll(vlq(ev.tick - last)); pushAll(ev.bytes); last = ev.tick;
+    });
+    pushAll(vlq(0)); pushAll([0xFF,0x2F,0x00]);
+    var bytes = [];
+    function str(s){ for(var i=0;i<s.length;i++) bytes.push(s.charCodeAt(i)); }
+    function u32(v){ bytes.push((v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255); }
+    function u16(v){ bytes.push((v>>>8)&255, v&255); }
+    str("MThd"); u32(6); u16(0); u16(1); u16(PPQ);
+    str("MTrk"); u32(track.length);
+    pushAllBytes(track);
+    function pushAllBytes(arr){ for(var i=0;i<arr.length;i++) bytes.push(arr[i]); }
+    return new Uint8Array(bytes);
+  }
+  $("midiBtn").addEventListener("click", function(){
+    if(!state.recorded.length){ setStatus("まだ音が記録されていません。再生してから保存してください。"); return; }
+    var bytes = buildMidi(state.recorded, state.tone);
+    download(new Blob([bytes], {type:"audio/midi"}), "spacetime-riff-seed" + state.seed + ".mid");
+    setStatus(state.recorded.length + " 音をMIDIに書き出しました。DAWに読み込んで、ドラムやベースを重ねてみてください。");
+  });
+  /* ---- WAV export: re-render the recorded riff offline with the
+     current amp settings (same synth functions as live playback) ---- */
+  function encodeWav(buffer){
+    var channels = Math.min(2, buffer.numberOfChannels);
+    var frames = buffer.length, rate = buffer.sampleRate;
+    var bytes = new ArrayBuffer(44 + frames * channels * 2);
+    var view = new DataView(bytes);
+    function writeStr(offset, s){
+      for(var i=0;i<s.length;i++) view.setUint8(offset+i, s.charCodeAt(i));
+    }
+    writeStr(0, "RIFF"); view.setUint32(4, 36 + frames*channels*2, true);
+    writeStr(8, "WAVE"); writeStr(12, "fmt ");
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+    view.setUint16(22, channels, true); view.setUint32(24, rate, true);
+    view.setUint32(28, rate*channels*2, true); view.setUint16(32, channels*2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data"); view.setUint32(40, frames*channels*2, true);
+    var chans = [];
+    for(var c=0;c<channels;c++) chans.push(buffer.getChannelData(c));
+    var offset = 44;
+    for(var n=0;n<frames;n++){
+      for(var ch=0;ch<channels;ch++){
+        var v = Math.max(-1, Math.min(1, chans[ch][n]));
+        view.setInt16(offset, Math.round(v * 32767), true);
+        offset += 2;
+      }
+    }
+    return new Blob([bytes], {type:"audio/wav"});
+  }
+  var WAV_MAX_SECONDS = 180;
+  function renderRecordedWavBlob(){
+    var notes = state.recorded;
+    if(!notes.length) return Promise.reject(new Error("no notes recorded"));
+    var OfflineAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if(!OfflineAC) return Promise.reject(new Error("OfflineAudioContext unavailable"));
+    var first = notes[0].time;
+    var usable = notes.filter(function(n){ return n.time - first <= WAV_MAX_SECONDS - 3; });
+    var last = usable[usable.length - 1].time;
+    var duration = Math.max(1.5, (last - first) + 2.5); // tail for ring-out + space
+    var rate = 44100;
+    var ctx = new OfflineAC(2, Math.ceil(duration * rate), rate);
+    var master = ctx.createGain(); master.gain.value = 1.15;
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4;
+    comp.attack.value = 0.003; comp.release.value = 0.25;
+    master.connect(comp); comp.connect(ctx.destination);
+    // space sends, mirroring the live chain
+    var conv = ctx.createConvolver();
+    var impLen = Math.floor(rate * 1.4);
+    var impulse = ctx.createBuffer(2, impLen, rate);
+    for(var ch=0; ch<2; ch++){
+      var d = impulse.getChannelData(ch);
+      for(var i=0;i<impLen;i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/impLen, 2.6);
+    }
+    conv.buffer = impulse;
+    var wet = ctx.createGain(); wet.gain.value = state.amp.space * 0.38;
+    master.connect(conv); conv.connect(wet); wet.connect(comp);
+    var delayNode = ctx.createDelay(1.0); delayNode.delayTime.value = 0.27;
+    var delayFilter = ctx.createBiquadFilter(); delayFilter.type = "lowpass"; delayFilter.frequency.value = 2800;
+    var delayFb = ctx.createGain(); delayFb.gain.value = 0.34;
+    var delayWet = ctx.createGain(); delayWet.gain.value = state.amp.space * 0.20;
+    master.connect(delayNode); delayNode.connect(delayFilter);
+    delayFilter.connect(delayFb); delayFb.connect(delayNode);
+    delayFilter.connect(delayWet); delayWet.connect(comp);
+    var noiseBuffer = makeWhiteNoise(ctx);
+    var cleanupRegistry = [];
+    usable.forEach(function(n){
+      var when = 0.05 + (n.time - first);
+      var freq = Math.max(65, 440 * Math.pow(2, (n.midi-69)/12));
+      var velocity = Math.max(0.15, Math.min(1, n.velocity / 127));
+      if(state.tone === "synth"){
+        synthOscNote(ctx, master, freq, velocity, when, { amp: state.amp, cleanupRegistry: cleanupRegistry });
+      } else if(state.tone === "original"){
+        synthOriginalNote(ctx, master, freq, n.midi, velocity, when, { amp: state.amp, cleanupRegistry: cleanupRegistry });
+      } else if(state.tone === "bell"){
+        synthBellNote(ctx, master, freq, n.midi, velocity, when, { amp: state.amp, cleanupRegistry: cleanupRegistry });
+      } else {
+        synthGuitarNote(ctx, master, freq, n.midi, velocity, when, {
+          amp: state.amp, tone: state.tone, noiseBuffer: noiseBuffer,
+          cleanupRegistry: cleanupRegistry
+        });
+      }
+    });
+    // Disconnect finished string loops in 0.25s buckets so a long render
+    // does not keep thousands of feedback loops processing to the end.
+    if(ctx.suspend){
+      var buckets = {};
+      cleanupRegistry.forEach(function(entry){
+        var bucket = Math.ceil(entry.time * 4) / 4;
+        if(bucket > 0 && bucket < duration - 0.05){
+          if(!buckets[bucket]) buckets[bucket] = [];
+          buckets[bucket].push(entry);
+        }
+      });
+      Object.keys(buckets).forEach(function(key){
+        var entries = buckets[key];
+        ctx.suspend(parseFloat(key)).then(function(){
+          entries.forEach(function(entry){
+            entry.nodes.forEach(function(node){ try { node.disconnect(); } catch(e){ /* ignore */ } });
+          });
+          ctx.resume();
+        });
+      });
+    }
+    return ctx.startRendering().then(function(buffer){
+      return { blob: encodeWav(buffer), duration: buffer.duration,
+               notes: usable.length, truncated: usable.length < notes.length };
+    });
+  }
+  $("wavBtn").addEventListener("click", function(){
+    if(!state.recorded.length){ setStatus("まだ音が記録されていません。再生してから保存してください。"); return; }
+    var btn = $("wavBtn");
+    btn.disabled = true;
+    setStatus("WAVを書き出しています…（今選んでいる音色とアンプ設定で再演奏しています）");
+    renderRecordedWavBlob().then(function(result){
+      download(result.blob, "spacetime-riff-seed" + state.seed + ".wav");
+      setStatus(result.notes + " 音・約" + result.duration.toFixed(1) + "秒をWAVに書き出しました。" +
+        (result.truncated ? "（長いため冒頭" + WAV_MAX_SECONDS + "秒分のみ）" : "") +
+        "そのままデモや動画の素材にどうぞ。");
+      updateNoteCount();
+    }, function(err){
+      setStatus("WAVの書き出しに失敗しました: " + (err && err.message ? err.message : err));
+      updateNoteCount();
+    });
+  });
+  /* ---- Generative artwork: NOT a screenshot, and NOT random. The 10
+     pendulums are re-simulated over a fixed span; each bob's trajectory
+     is drawn as a luminous thread while its swing plane slowly
+     precesses (Foucault / frame-dragging style), so the arcs weave into
+     overlapping rosettes. The riff waveform is synthesized from the
+     pendulum simulation over that same fixed span (never from how long
+     the user happened to record) and woven through the threads.
+     Palette, composition, symmetry, waveform placement, nebula and
+     grain all derive from a hash of the current settings (riff seed,
+     gravity, velocity, root, scale, tone, amp controls): the result is
+     hard to predict, but the same settings always produce the same
+     piece, including after restoring a share link/code. Generation
+     only reads state, so playback is never stopped. ---- */
+  var ART_SIZE = 1200;
+  var ART_PALETTES = [
+    { name: "EMBER",       colors: [[4,95,55],[22,100,55],[42,100,58],[355,90,44],[48,95,72]] },
+    { name: "NEON VOID",   colors: [[188,100,60],[265,95,68],[318,100,62],[222,100,66],[174,90,55]] },
+    { name: "ACID ORBIT",  colors: [[95,95,55],[160,95,50],[190,90,55],[65,100,55],[130,90,45]] },
+    { name: "BLOOD MOON",  colors: [[4,95,55],[0,0,92],[355,85,38],[18,90,62],[0,0,66]] },
+    { name: "ULTRAVIOLET", colors: [[275,95,68],[330,100,64],[18,100,60],[245,90,66],[300,90,58]] },
+    { name: "SOLAR ICE",   colors: [[45,100,60],[195,100,62],[0,0,94],[215,95,60],[160,85,55]] }
+  ];
+  var lastArtInfo = null;
+  // Quantized settings fingerprint. Quantization matches the share
+  // code's precision (gravity/beta to 0.01, amp controls to integers),
+  // so float noise cannot change the artwork, while any deliberate
+  // setting change produces a different hash and a visibly different
+  // piece. The riff seed also fixes each pendulum's swing amplitude.
+  function artSettingsKey(){
+    return "srl-art-v2" +
+      "|seed=" + Math.floor(state.seed) +
+      "|g=" + Math.round(state.gravity * 100) +
+      "|b=" + Math.round(state.beta * 100) +
+      "|root=" + state.root +
+      "|scale=" + state.scale +
+      "|tone=" + state.tone +
+      "|gain=" + Math.round(state.amp.gain * 100) +
+      "|mute=" + Math.round(state.amp.mute * 100) +
+      "|bright=" + Math.round(state.amp.brightness * 100) +
+      "|space=" + Math.round(state.amp.space * 100);
+  }
+  function hashArtKey(key){
+    var h = 0x811c9dc5; // FNV-1a
+    for(var i=0;i<key.length;i++){
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    // avalanche finalizer so a one-step setting change reshuffles all
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function artIdOf(hash){
+    var hex = hash.toString(16).toUpperCase();
+    while(hex.length < 8) hex = "0" + hex;
+    return hex;
+  }
+  function clampNum(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  function artColor(palette, idx, alpha, lightBoost){
+    var n = palette.colors.length;
+    var wrapped = ((idx % n) + n) % n;
+    var i0 = Math.floor(wrapped), frac = wrapped - i0;
+    var c0 = palette.colors[i0], c1 = palette.colors[(i0 + 1) % n];
+    var dh = ((c1[0] - c0[0] + 540) % 360) - 180;
+    var h = (c0[0] + dh * frac + 360) % 360;
+    var s = c0[1] + (c1[1] - c0[1]) * frac;
+    var l = clampNum(c0[2] + (c1[2] - c0[2]) * frac + (lightBoost || 0), 6, 94);
+    return "hsla(" + h.toFixed(1) + "," + s.toFixed(1) + "%," + l.toFixed(1) + "%," + clampNum(alpha, 0, 1).toFixed(3) + ")";
+  }
+  // Fresh pendulum parameters derived from the riff seed (same sequence as
+  // initPendulums), so the artwork does not depend on playback position.
+  function derivedPendulums(){
+    var rng = mulberry32(state.seed), out = [];
+    for(var i=0;i<N_PEND;i++){
+      out.push({
+        phase: Math.floor(rng() * 16) * (Math.PI * 2 / 16),
+        amp: 0.48 + rng() * 0.28,
+        accent: rng() < 0.3 ? 1.0 : 0.55 + rng() * 0.3
+      });
+    }
+    return out;
+  }
+  function buildArtWaveform(spanSec, derived, gamma){
+    // Always synthesized from the settings over the fixed span: the
+    // recording (and how long it ran) never affects the artwork.
+    var notes = [], duration = spanSec, i, t;
+    var shift = 12 * Math.log2(1 / gamma), trigger = Math.PI * 1.5;
+    for(i=0;i<N_PEND;i++){
+      var period = pendulumPeriod(i) * gamma;
+      var first = (((trigger - derived[i].phase) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      first = first / (Math.PI * 2) * period;
+      for(t=first; t<spanSec; t+=period){
+        notes.push({ time: t, midi: noteMidi(i) + shift, vel: derived[i].accent * (1 - i * 0.035) });
+      }
+    }
+    // Tone and amp settings shape the woven waveform itself: decay from
+    // tone + mute, harmonic bite from brightness, saturation from gain.
+    var toneDecay = { distortion: 2.2, original: 2.6, clean: 1.8, synth: 3.8, bell: 1.1 }[state.tone] || 2.2;
+    var decayCoeff = toneDecay + state.amp.mute * 1.6;
+    var harmonic = 0.16 + state.amp.brightness * 0.5;
+    var saturation = 1.05 + state.amp.gain * 0.7;
+    var M = 900, values = new Array(M), k;
+    for(k=0;k<M;k++) values[k] = 0;
+    notes.forEach(function(n){
+      var startIdx = Math.max(0, Math.floor(n.time / duration * M));
+      var endIdx = Math.min(M - 1, Math.ceil((n.time + 2.6) / duration * M));
+      var freqV = 2.6 + Math.max(0, n.midi - 34) * 0.16;
+      var phaseJ = (n.midi * 1.7) % (Math.PI * 2);
+      for(var idx=startIdx; idx<=endIdx; idx++){
+        var dt = idx / M * duration - n.time;
+        if(dt < 0) continue;
+        var env = Math.exp(-decayCoeff * dt) * (1 - Math.exp(-45 * dt));
+        values[idx] += n.vel * env * (Math.sin(2 * Math.PI * freqV * dt + phaseJ) +
+          harmonic * Math.sin(2 * Math.PI * freqV * 2.01 * dt + phaseJ * 1.3));
+      }
+    });
+    var peak = 0;
+    for(k=0;k<M;k++) peak = Math.max(peak, Math.abs(values[k]));
+    if(peak > 0) for(k=0;k<M;k++) values[k] = Math.tanh(values[k] / peak * saturation);
+    var envelope = new Array(M);
+    for(k=0;k<M;k++){
+      var sum = 0, cnt = 0;
+      for(var j=-5;j<=5;j++){
+        var q = k + j;
+        if(q >= 0 && q < M){ sum += Math.abs(values[q]); cnt++; }
+      }
+      envelope[k] = Math.min(1, sum / cnt * 1.7);
+    }
+    return { values: values, envelope: envelope, noteCount: notes.length, source: "settings", duration: duration };
+  }
+
+  function generateArtwork(){
+    var canvas = $("artCanvas");
+    if(!canvas) return null;
+    canvas.width = ART_SIZE; canvas.height = ART_SIZE;
+    var ctx = canvas.getContext("2d"), S = ART_SIZE;
+    var gamma = gammaOf(state.beta);
+    var settingsKey = artSettingsKey();
+    var artHash = hashArtKey(settingsKey);
+    var artId = artIdOf(artHash);
+    var rng = mulberry32(artHash);
+    var derived = derivedPendulums();
+
+    /* seeded composition */
+    var palette = ART_PALETTES[Math.floor(rng() * ART_PALETTES.length)];
+    var cx = S/2 + (rng() - 0.5) * 220;
+    var cy = S/2 - 22 + (rng() - 0.5) * 190;
+    var rotation = rng() * Math.PI * 2;
+    var baseR = 518 + rng() * 92;
+    var ellipseX = 0.88 + rng() * 0.22;
+    var ellipseY = 0.88 + rng() * 0.22;
+    ellipseX *= 1 - 0.30 * state.beta; // Lorentz contraction squeezes the piece
+    baseR *= 1 / Math.sqrt(Math.max(0.55, ellipseX * ellipseY));
+    var spanSec = 48; // fixed simulation span: settings, not recording length, decide the piece
+    var echoCount = 3 + (rng() < 0.45 ? 1 : 0);
+    var echoTwist = (rng() - 0.5) * 0.8;
+    var symRoll = rng();
+    var symmetry = symRoll < 0.42 ? "none" : symRoll < 0.62 ? "mirrorX" : symRoll < 0.82 ? "mirrorY" : "rot180";
+    var waveRoll = rng();
+    var waveMode = waveRoll < 0.45 ? "ring" : waveRoll < 0.75 ? "strata" : "spiral";
+    var waveRFactor = 0.22 + rng() * 0.52;
+    var waveAmp = 40 + rng() * 60;
+    var waveRot = rng() * Math.PI * 2;
+    var strataBands = 3 + Math.floor(rng() * 3);
+    var spiralTurns = 2 + rng() * 2;
+    var sweepBase = (1.1 + rng() * 2.4) * (1 + state.beta * 1.4);
+    var sweepDir = rng() < 0.5 ? -1 : 1;
+    var phi0 = [], precRate = [], pivotOff = [], i;
+    for(i=0;i<N_PEND;i++){
+      phi0.push(rotation + i * 2.399963 + (rng() - 0.5) * 0.7);
+      precRate.push(sweepDir * sweepBase / spanSec *
+        (0.72 + 0.55 * Math.sqrt(L0 / pendulumLength(i))) * (0.85 + rng() * 0.3));
+      // each pendulum hangs from its own offset pivot, so trajectories
+      // interfere instead of collapsing into perfect concentric rings
+      var pa = rng() * Math.PI * 2, pd = 40 + rng() * 155;
+      pivotOff.push([Math.cos(pa) * pd, Math.sin(pa) * pd]);
+    }
+    var transforms = [[1,1]];
+    if(symmetry === "mirrorX") transforms.push([-1,1]);
+    else if(symmetry === "mirrorY") transforms.push([1,-1]);
+    else if(symmetry === "rot180") transforms.push([-1,-1]);
+    var symAlpha = symmetry === "none" ? 1 : 0.7;
+    var cycles0 = spanSec / (pendulumPeriod(0) * gamma);
+    var alphaScale = clampNum(15 / Math.max(4, cycles0), 0.42, 1.55);
+
+    var wave = buildArtWaveform(spanSec, derived, gamma);
+    var M = wave.values.length;
+
+    /* background: tinted black, nebula, stars, faint spacetime rings */
+    var bg = ctx.createRadialGradient(cx, cy, 60, cx, cy, S * 0.78);
+    bg.addColorStop(0, "hsl(" + palette.colors[0][0] + ",42%,7%)");
+    bg.addColorStop(0.55, "#050505");
+    bg.addColorStop(1, "#020202");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, S, S);
+    ctx.globalCompositeOperation = "lighter";
+    for(var nb=0; nb<7; nb++){
+      var na = rng() * Math.PI * 2, nd = 300 + rng() * 520;
+      var nx = S/2 + Math.cos(na) * nd, ny = S/2 + Math.sin(na) * nd;
+      var nr = 300 + rng() * 460;
+      var neb = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+      neb.addColorStop(0, artColor(palette, nb * 1.3, 0.20, -18));
+      neb.addColorStop(1, artColor(palette, nb * 1.3, 0, -18));
+      ctx.fillStyle = neb;
+      ctx.beginPath(); ctx.arc(nx, ny, nr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+    for(var st=0; st<230; st++){
+      var sx = rng() * S, sy = rng() * S, sr = 0.6 + rng() * 1.5;
+      ctx.globalAlpha = 0.12 + rng() * 0.55;
+      ctx.fillStyle = rng() < 0.3 ? artColor(palette, rng() * 5, 1, 22) : "#e8e8e8";
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "lighter";
+    for(var ring=1; ring<=4; ring++){
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, baseR * (0.34 + ring * 0.19) * ellipseX,
+        baseR * (0.34 + ring * 0.19) * ellipseY, rotation * 0.3, 0, Math.PI * 2);
+      ctx.strokeStyle = artColor(palette, ring * 1.1, 0.055, 0);
+      ctx.lineWidth = 1.2; ctx.stroke();
+    }
+
+    /* pendulum trajectories */
+    var SAMPLES = 2400, CHUNK = 60;
+    var threads = [], dots = [];
+    for(i=0;i<N_PEND;i++){
+      var lenRatio = pendulumLength(i) / L0;
+      var R = baseR * (0.24 + 0.76 * lenRatio);
+      var period = pendulumPeriod(i) * gamma;
+      var pivotX = cx + pivotOff[i][0] * ellipseX;
+      var pivotY = cy + pivotOff[i][1] * ellipseY;
+      var pts = [], prevPhase = derived[i].phase;
+      for(var k=0;k<SAMPLES;k++){
+        var u = k / (SAMPLES - 1), t = u * spanSec;
+        var phase = derived[i].phase + Math.PI * 2 * t / period;
+        var theta = derived[i].amp * Math.cos(phase);
+        var phi = phi0[i] + precRate[i] * t;
+        var envIdx = Math.min(M - 1, Math.floor(u * M));
+        var rMod = R * (1 + 0.07 * wave.envelope[envIdx] +
+          0.09 * Math.sin(Math.PI * 2 * t / (period * 6.3) + derived[i].phase * 2));
+        var px = pivotX + ellipseX * rMod * Math.sin(theta - phi);
+        var py = pivotY + ellipseY * rMod * Math.cos(theta - phi);
+        pts.push([px, py, Math.abs(Math.sin(phase)), u]);
+        if(k > 0 && Math.floor((phase - Math.PI * 1.5) / (Math.PI * 2)) >
+                     Math.floor((prevPhase - Math.PI * 1.5) / (Math.PI * 2))){
+          dots.push({ x: px, y: py, i: i, vel: derived[i].accent * (1 - i * 0.035) });
+        }
+        prevPhase = phase;
+      }
+      threads.push(pts);
+    }
+    function strokeThread(pts, pendIdx, scale, twist, alphaBase, widthBase){
+      var cosT = Math.cos(twist), sinT = Math.sin(twist);
+      var pitchLight = (noteMidi(pendIdx) - 40) * 0.35;
+      transforms.forEach(function(tr){
+        for(var s=0; s<pts.length - 1; s+=CHUNK){
+          var end = Math.min(pts.length - 1, s + CHUNK);
+          var energy = 0;
+          for(var q=s;q<=end;q++) energy += pts[q][2];
+          energy /= (end - s + 1);
+          ctx.beginPath();
+          for(var p=s;p<=end;p++){
+            var dx = pts[p][0] - cx, dy = pts[p][1] - cy;
+            var rx = (dx * cosT - dy * sinT) * scale * tr[0];
+            var ry = (dx * sinT + dy * cosT) * scale * tr[1];
+            if(p === s) ctx.moveTo(cx + rx, cy + ry); else ctx.lineTo(cx + rx, cy + ry);
+          }
+          var uMid = pts[Math.floor((s + end) / 2)][3];
+          ctx.strokeStyle = artColor(palette, pendIdx * 0.72 + uMid * 1.35,
+            alphaBase * (0.45 + 0.85 * energy), pitchLight + energy * 15);
+          ctx.lineWidth = widthBase * (0.65 + 0.85 * energy);
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+      });
+    }
+
+    /* waveform geometry (ring / strata / spiral), woven between passes */
+    function waveBands(variant){
+      var bands = [], band, idx, u, v;
+      if(waveMode === "ring"){
+        var pts = [], Rw = baseR * waveRFactor * (variant ? 0.93 : 1);
+        for(idx=0;idx<M;idx++){
+          u = idx / M; v = wave.values[idx];
+          var ang = waveRot + u * Math.PI * 2;
+          var rr = Rw + v * waveAmp;
+          pts.push([cx + ellipseX * rr * Math.cos(ang), cy + ellipseY * rr * Math.sin(ang)]);
+        }
+        bands.push(pts);
+      } else if(waveMode === "spiral"){
+        var spts = [];
+        for(idx=0;idx<M;idx++){
+          u = idx / (M - 1); v = wave.values[idx];
+          var sang = waveRot + u * spiralTurns * Math.PI * 2 + variant * 0.05;
+          var srr = (30 + u * baseR * 0.98 + v * waveAmp * 0.8) * (variant ? 0.96 : 1);
+          spts.push([cx + ellipseX * srr * Math.cos(sang), cy + ellipseY * srr * Math.sin(sang)]);
+        }
+        bands.push(spts);
+      } else {
+        for(band=0; band<strataBands; band++){
+          var bpts = [];
+          var yBase = cy + (strataBands === 1 ? 0 :
+            (band / (strataBands - 1) - 0.5) * baseR * 1.15) + variant * 7;
+          var shiftIdx = Math.floor(band * M / (strataBands + 1));
+          for(idx=0;idx<M;idx++){
+            u = idx / (M - 1);
+            v = wave.values[(idx + shiftIdx) % M];
+            bpts.push([-60 + u * (S + 120), yBase + v * waveAmp * (0.75 + band * 0.14)]);
+          }
+          bands.push(bpts);
+        }
+      }
+      return bands;
+    }
+    function strokeWave(variant, width, alpha, colorOffset, lightBoost){
+      var closed = waveMode === "ring";
+      waveBands(variant).forEach(function(pts, bandIdx){
+        var total = closed ? pts.length : pts.length - 1;
+        for(var s=0; s<total; s+=45){
+          var end = Math.min(total, s + 45);
+          ctx.beginPath();
+          for(var p=s;p<=end;p++){
+            var pt = pts[p % pts.length];
+            if(p === s) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.strokeStyle = artColor(palette, colorOffset + bandIdx * 0.9 + (s / total) * 2.2, alpha, lightBoost);
+          ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.stroke();
+        }
+      });
+    }
+
+    /* draw order: echoes -> waveform -> main threads -> note sparks */
+    var echoScales = [1, 0.845, 0.685, 0.525];
+    var echoWidths = [2.6, 1.8, 1.3, 1.0];
+    for(var e=echoCount - 1; e>=1; e--){
+      for(i=0;i<N_PEND;i++){
+        strokeThread(threads[i], i, echoScales[e], echoTwist * e,
+          0.115 * alphaScale * symAlpha * Math.pow(0.58, e), echoWidths[e]);
+      }
+    }
+    strokeWave(1, 16, 0.07, 1.5, -6);
+    strokeWave(1, 5, 0.26, 2.4, 2);
+    strokeWave(0, 2.8, 0.78, 0.6, 12);
+    for(i=0;i<N_PEND;i++){
+      strokeThread(threads[i], i, 1, 0, 0.115 * alphaScale * symAlpha, echoWidths[0]);
+    }
+    dots.forEach(function(d){
+      transforms.forEach(function(tr){
+        var dx = cx + (d.x - cx) * tr[0], dy = cy + (d.y - cy) * tr[1];
+        ctx.beginPath(); ctx.arc(dx, dy, 9 + d.vel * 11, 0, Math.PI * 2);
+        ctx.fillStyle = artColor(palette, d.i * 0.72, 0.10 * symAlpha, 10); ctx.fill();
+        ctx.beginPath(); ctx.arc(dx, dy, 2 + d.vel * 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = artColor(palette, d.i * 0.72, 0.85, 26); ctx.fill();
+        if(d.vel > 0.85){
+          ctx.beginPath(); ctx.arc(dx, dy, 1.1, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.fill();
+        }
+      });
+    });
+
+    /* grain + vignette + jacket caption */
+    ctx.globalCompositeOperation = "source-over";
+    for(var g=0; g<1600; g++){
+      ctx.globalAlpha = rng() * 0.07;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(rng() * S, rng() * S, 1 + rng() * 0.8, 1 + rng() * 0.8);
+    }
+    ctx.globalAlpha = 1;
+    var vig = ctx.createRadialGradient(cx, cy, S * 0.34, cx, cy, S * 0.74);
+    vig.addColorStop(0, "rgba(0,0,0,0)");
+    vig.addColorStop(1, "rgba(0,0,0,0.52)");
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, S, S);
+    var foot = ctx.createLinearGradient(0, S - 270, 0, S);
+    foot.addColorStop(0, "rgba(0,0,0,0)");
+    foot.addColorStop(1, "rgba(0,0,0,0.85)");
+    ctx.fillStyle = foot; ctx.fillRect(0, S - 270, S, 270);
+    ctx.fillStyle = artColor(palette, 0, 0.95, 4);
+    ctx.fillRect(56, S - 156, 64, 4);
+    ctx.textAlign = "left";
+    try { ctx.letterSpacing = "6px"; } catch(err){ /* older engines */ }
+    ctx.font = "800 27px sans-serif"; ctx.fillStyle = "#f5f5f5";
+    ctx.fillText("SPACETIME RIFF LAB", 56, S - 112);
+    try { ctx.letterSpacing = "1px"; } catch(err){ /* older engines */ }
+    ctx.font = "500 20px sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.8)";
+    ctx.fillText("SEED " + state.seed + " · ID " + artId +
+      " · g=" + state.gravity.toFixed(2) + " m/s² · v=" + state.beta.toFixed(2) +
+      "c · γ=" + gamma.toFixed(3), 56, S - 78);
+    ctx.font = "500 16px sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.6)";
+    ctx.fillText("© Eighty's Mind Judgement", 56, S - 46);
+    ctx.textAlign = "right";
+    try { ctx.letterSpacing = "4px"; } catch(err){ /* older engines */ }
+    ctx.font = "700 19px sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.55)";
+    ctx.fillText(palette.name, S - 56, S - 112);
+    try { ctx.letterSpacing = "1px"; } catch(err){ /* older engines */ }
+    ctx.font = "500 18px sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.fillText("1200 × 1200", S - 56, S - 78);
+    ctx.textAlign = "left";
+    try { ctx.letterSpacing = "0px"; } catch(err){ /* older engines */ }
+
+    lastArtInfo = { artId: artId, settingsKey: settingsKey, palette: palette.name,
+      width: canvas.width, height: canvas.height, noteCount: wave.noteCount,
+      source: wave.source, waveMode: waveMode, symmetry: symmetry };
+    $("artIdView").textContent = artId;
+    $("artMeta").textContent = palette.name + " · 設定から生成した" +
+      wave.noteCount + "音の波形入り · 1200×1200";
+    return lastArtInfo;
+  }
+
+  /* artwork preview modal (pure overlay; playback keeps sounding) */
+  var artOverlay = $("artOverlay"), artPanel = $("artPanel");
+  var artReturnFocus = null, artPrevOverflow = "";
+  function openArtwork(trigger){
+    generateArtwork();
+    artReturnFocus = trigger || null;
+    artPrevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    artOverlay.hidden = false;
+    artPanel.focus();
+  }
+  function closeArtwork(){
+    if(!artOverlay || artOverlay.hidden) return;
+    artOverlay.hidden = true;
+    document.body.style.overflow = artPrevOverflow;
+    if(artReturnFocus && artReturnFocus.focus) artReturnFocus.focus();
+    artReturnFocus = null;
+  }
+  $("pngBtn").addEventListener("click", function(){ openArtwork(this); });
+  $("stagePngBtn").addEventListener("click", function(){
+    drawStage(performance.now());
+    if(stage.toBlob){
+      stage.toBlob(function(blob){
+        if(blob){ download(blob, "spacetime-riff-seed" + state.seed + ".png"); setStatus("画面をPNGで保存しました。"); }
+      }, "image/png");
+    }
+  });
+  $("artChangeBtn").addEventListener("click", closeArtwork);
+  $("artSaveBtn").addEventListener("click", function(){
+    var canvas = $("artCanvas");
+    if(canvas && canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(blob){
+          download(blob, "spacetime-riff-art-" + (lastArtInfo ? lastArtInfo.artId : "settings") + ".png");
+          setStatus("アートワークをPNGで保存しました（ID " + (lastArtInfo ? lastArtInfo.artId : "—") + "・1200×1200）。同じ設定では同じ絵・同じファイル名になります。");
+        } else {
+          setStatus("PNGの書き出しに失敗しました。もう一度お試しください。");
+        }
+      }, "image/png");
+    }
+  });
+  $("artCloseBtn").addEventListener("click", closeArtwork);
+  $("artCloseX").addEventListener("click", closeArtwork);
+  if(artOverlay) artOverlay.addEventListener("click", function(e){
+    if(e.target === artOverlay) closeArtwork();
+  });
+  document.addEventListener("keydown", function(e){
+    if(!artOverlay || artOverlay.hidden) return;
+    if(e.key === "Escape" || e.key === "Esc"){ closeArtwork(); return; }
+    if(e.key === "Tab"){
+      var focusables = [artPanel, $("artCloseX"), $("artChangeBtn"), $("artSaveBtn"), $("artCloseBtn")];
+      var idx = focusables.indexOf(document.activeElement);
+      e.preventDefault();
+      if(e.shiftKey) idx = idx <= 0 ? focusables.length - 1 : idx - 1;
+      else idx = idx === -1 || idx === focusables.length - 1 ? 0 : idx + 1;
+      focusables[idx].focus();
+    }
+  });
+
+  function settingsCode(){
+    return "#seed=" + state.seed +
+      "&g=" + state.gravity.toFixed(2) +
+      "&b=" + state.beta.toFixed(2) +
+      "&root=" + state.root +
+      "&scale=" + state.scale +
+      "&tone=" + state.tone +
+      "&gain=" + Math.round(state.amp.gain * 100) +
+      "&mute=" + Math.round(state.amp.mute * 100) +
+      "&bright=" + Math.round(state.amp.brightness * 100) +
+      "&space=" + Math.round(state.amp.space * 100);
+  }
+  function applySettingsCode(code){
+    var text = String(code || "").trim();
+    var hashIdx = text.indexOf("#");
+    if(hashIdx >= 0) text = text.slice(hashIdx+1);
+    var params = new URLSearchParams(text);
+    if(!params.has("seed") && !params.has("g") && !params.has("b")) return false;
+    var seed = parseInt(params.get("seed"),10);
+    if(isFinite(seed) && seed > 0) state.seed = seed;
+    var g = parseFloat(params.get("g"));
+    if(isFinite(g)) state.gravity = Math.max(1.6, Math.min(24.8, g));
+    var b = parseFloat(params.get("b"));
+    if(isFinite(b)) state.beta = Math.max(0, Math.min(0.99, b));
+    var root = parseInt(params.get("root"),10);
+    if([36,38,40,41,43,45,47].indexOf(root) >= 0) state.root = root;
+    if(SCALES[params.get("scale")]) state.scale = params.get("scale");
+    if(["distortion","original","clean","synth","bell"].indexOf(params.get("tone")) >= 0) state.tone = params.get("tone");
+    [["gain","gain"],["mute","mute"],["bright","brightness"],["space","space"]].forEach(function(pair){
+      var v = parseFloat(params.get(pair[0]));
+      if(isFinite(v)) state.amp[pair[1]] = Math.max(0, Math.min(100, v)) / 100;
+    });
+    initPendulums();
+    state.earthTime = 0; state.shipTime = 0; state.recorded = [];
+    syncControls();
+    return true;
+  }
+  function reflectHash(){
+    try { history.replaceState(null, "", settingsCode()); } catch(e){ /* sandboxed frame may refuse */ }
+  }
+  $("copyBtn").addEventListener("click", function(){
+    var code = settingsCode();
+    reflectHash(); // the page URL itself becomes the share link; opening it restores these settings
+    $("codeInput").value = code;
+    function done(){ setStatus("URLに設定を反映し、コードをコピーしました。このリンクを開くと自動で復元されます: " + code); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var input = $("codeInput");
+      input.focus(); input.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ setStatus("コードを表示しました。長押し／選択してコピーしてください: " + code); }
+    }
+  });
+  $("applyBtn").addEventListener("click", function(){
+    if(applySettingsCode($("codeInput").value)){
+      reflectHash();
+      setStatus("設定コードを適用しました。シード " + state.seed + " の偶然を再現できます。再生してみてください。");
+    } else {
+      setStatus("コードを読み取れませんでした。「#seed=…」の形式で貼り付けてください。");
+    }
+  });
+
+  /* ================= experiments: tabs ================= */
+  // On phone widths the long explanations start folded, so each panel is
+  // title -> diagram -> slider(s) -> key numbers within one screen.
+  // Desktop keeps them open beside the diagram.
+  if(window.matchMedia && window.matchMedia("(max-width: 760px)").matches){
+    document.querySelectorAll(".exp-details").forEach(function(d){ d.open = false; });
+  }
+  var activeTab = "light";
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        $(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      activeTab = tab.id.replace("tab-","");
+    });
+  });
+
+  /* ---- experiment 1: light clock ---- */
+  var lcBeta = 0.8;
+  $("lcBeta").addEventListener("input", function(e){ lcBeta = parseFloat(e.target.value); syncLightClock(); });
+  function syncLightClock(){
+    var gamma = gammaOf(lcBeta);
+    $("lcBetaOut").textContent = fmt(lcBeta,2) + "c";
+    $("lcGamma").textContent = fmt(gamma,3);
+    $("lcTick").textContent = fmt(gamma,2);
+    $("lcLength").textContent = Math.round(100/gamma);
+    $("lcPath").textContent = fmt(gamma,2);
+  }
+  function drawLightClock(now){
+    var f = fitCanvas($("lightCanvas")), ctx = f.ctx, W = f.w, H = f.h;
+    ctx.fillStyle = "#050505"; ctx.fillRect(0,0,W,H);
+    var gamma = gammaOf(lcBeta);
+    var topY = 64, botY = H - 64, midX = W/2;
+    ctx.strokeStyle = "#2a2a2a"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(midX, 14); ctx.lineTo(midX, H-14); ctx.stroke();
+    ctx.textAlign = "center"; ctx.font = "800 13px sans-serif"; ctx.fillStyle = "#ddd";
+    ctx.fillText("静止した船", W*0.25, 30);
+    ctx.fillStyle = "#ff2b1f";
+    ctx.fillText("高速の船 " + fmt(lcBeta,2) + "c", W*0.75, 30);
+    var t = reducedMotion ? 0.35 : now/1000;
+    // rest ship
+    drawShip(ctx, W*0.25, topY, botY, 104, "#8a8a8a");
+    var restPhase = (t / 1.6) % 1;
+    var restY = photonY(restPhase, topY, botY);
+    ctx.setLineDash([4,5]); ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.beginPath(); ctx.moveTo(W*0.25, topY); ctx.lineTo(W*0.25, botY); ctx.stroke();
+    ctx.setLineDash([]);
+    drawPhoton(ctx, W*0.25, restY);
+    ctx.font = "600 11px sans-serif"; ctx.fillStyle = "#9a9a9a";
+    ctx.fillText("光はまっすぐ往復", W*0.25, H-20);
+    // moving ship: diagonal path, period stretched by gamma, hull contracted
+    var shipW = Math.max(30, 104/gamma);
+    var cxm = W*0.75;
+    var dx = Math.min(W*0.16, lcBeta * W*0.20);
+    var A = {x:cxm-dx, y:botY}, B = {x:cxm, y:topY}, C = {x:cxm+dx, y:botY};
+    drawShip(ctx, cxm, topY, botY, shipW, "#ff2b1f");
+    ctx.setLineDash([4,5]); ctx.strokeStyle = "rgba(255,43,31,0.55)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(C.x,C.y); ctx.stroke();
+    ctx.setLineDash([]); ctx.lineWidth = 1;
+    var movePhase = (t / (1.6*gamma)) % 1;
+    var p = movePhase < 0.5
+      ? lerpPoint(A, B, movePhase*2)
+      : lerpPoint(B, C, (movePhase-0.5)*2);
+    drawPhoton(ctx, p.x, p.y);
+    ctx.font = "600 11px sans-serif"; ctx.fillStyle = "#9a9a9a";
+    ctx.fillText("光は斜めに進み、道のりが長い", cxm, H-20);
+    ctx.fillStyle = "#ff8a80";
+    ctx.fillText("長さ " + Math.round(100/gamma) + "%", cxm, topY-14);
+  }
+  function photonY(phase, topY, botY){
+    var tri = phase < 0.5 ? phase*2 : 2 - phase*2; // 0 bottom -> 1 top -> 0
+    return botY - (botY-topY)*tri;
+  }
+  function lerpPoint(a,b,k){ return { x:a.x+(b.x-a.x)*k, y:a.y+(b.y-a.y)*k }; }
+  function drawShip(ctx, cx, topY, botY, width, color){
+    ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+    var x = cx - width/2, y = topY - 22, h = (botY-topY) + 44;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(x, y, width, h, 16); else ctx.rect(x,y,width,h);
+    ctx.stroke();
+    // mirrors
+    ctx.lineWidth = 4; ctx.strokeStyle = "#e8e8e8";
+    ctx.beginPath(); ctx.moveTo(cx-Math.min(34,width*0.42), topY); ctx.lineTo(cx+Math.min(34,width*0.42), topY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx-Math.min(34,width*0.42), botY); ctx.lineTo(cx+Math.min(34,width*0.42), botY); ctx.stroke();
+    ctx.lineWidth = 1;
+  }
+  function drawPhoton(ctx, x, y){
+    ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2);
+    ctx.fillStyle = "rgba(255,43,31,0.22)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x,y,5.5,0,Math.PI*2);
+    ctx.fillStyle = "#fff"; ctx.fill();
+    ctx.strokeStyle = "#ff2b1f"; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1;
+  }
+
+  /* ---- experiment 2: twin paradox ---- */
+  var twinDist = 4.24, twinBeta = 0.9;
+  function syncTwin(){
+    var gamma = gammaOf(twinBeta);
+    var earth = 2*twinDist/twinBeta;
+    var ship = earth/gamma;
+    $("twinDistOut").textContent = fmt(twinDist,2) + " 光年";
+    $("twinBetaOut").textContent = fmt(twinBeta,2) + "c";
+    $("twinEarth").textContent = fmt(earth, earth<20?2:1);
+    $("twinShip").textContent = fmt(ship, ship<20?2:1);
+    $("twinDiff").textContent = fmt(earth-ship,1);
+    $("twinDist").textContent = fmt(twinDist/gamma,2);
+    $("twinEarthBarLabel").textContent = fmt(earth,1) + " 年";
+    $("twinShipBarLabel").textContent = fmt(ship,1) + " 年";
+    $("twinEarthBar").style.width = "100%";
+    $("twinShipBar").style.width = Math.max(2, ship/earth*100) + "%";
+    $("twinAgeEarth").textContent = fmt(20+earth,1);
+    $("twinAgeShip").textContent = fmt(20+ship,1);
+    syncPresetChips("twinPresets","data-d",twinDist,0.01);
+  }
+  $("twinDistInput").addEventListener("input", function(e){ twinDist = parseFloat(e.target.value); syncTwin(); });
+  $("twinBeta").addEventListener("input", function(e){ twinBeta = parseFloat(e.target.value); syncTwin(); });
+  $("twinPresets").addEventListener("click", function(e){
+    var b = e.target.closest("[data-d]"); if(!b) return;
+    twinDist = parseFloat(b.getAttribute("data-d"));
+    $("twinDistInput").value = twinDist;
+    syncTwin();
+  });
+
+  /* ---- experiment 3: spacetime warp ---- */
+  var warpMass = 55, warpImpact = 55;
+  function warpAngleDeg(){ return Math.min(62, (warpMass/Math.max(warpImpact,1)) * 26); }
+  function syncWarp(){
+    $("warpMassOut").textContent = warpMass;
+    $("warpImpactOut").textContent = warpImpact;
+    $("warpAngle").textContent = fmt(warpAngleDeg(),1);
+    $("warpLevel").textContent = warpMass < 25 ? "惑星レベル" : warpMass < 55 ? "恒星レベル" : warpMass < 85 ? "中性子星級" : "ブラックホール級";
+  }
+  $("warpMass").addEventListener("input", function(e){ warpMass = parseFloat(e.target.value); syncWarp(); });
+  $("warpImpact").addEventListener("input", function(e){ warpImpact = parseFloat(e.target.value); syncWarp(); });
+
+  function drawWarp(now){
+    var f = fitCanvas($("warpCanvas")), ctx = f.ctx, W = f.w, H = f.h;
+    ctx.fillStyle = "#050505"; ctx.fillRect(0,0,W,H);
+    var cx = W/2, cy = H/2;
+    var strength = warpMass/100;
+    var sigma = Math.min(W,H)*0.34;
+    function warpPoint(x,y){
+      var dx = x-cx, dy = y-cy;
+      var r = Math.sqrt(dx*dx+dy*dy) || 1;
+      var pull = strength * 46 * Math.exp(-(r*r)/(2*sigma*sigma));
+      return { x:x - dx/r*pull, y:y - dy/r*pull };
+    }
+    // grid
+    ctx.lineWidth = 1;
+    var step = Math.max(30, W/13);
+    var gx, gy, p;
+    for(gx = step/2; gx < W; gx += step){
+      ctx.beginPath();
+      for(gy = 0; gy <= H; gy += 8){
+        p = warpPoint(gx, gy);
+        if(gy===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.13)"; ctx.stroke();
+    }
+    for(gy = step/2; gy < H; gy += step){
+      ctx.beginPath();
+      for(gx = 0; gx <= W; gx += 8){
+        p = warpPoint(gx, gy);
+        if(gx===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+      }
+      ctx.strokeStyle = "rgba(255,255,255,0.13)"; ctx.stroke();
+    }
+    // light ray bending toward mass
+    var impactPx = 26 + (warpImpact-15)/85 * (H*0.36);
+    var y0 = cy - impactPx;
+    var bend = (warpAngleDeg()*Math.PI/180) * W*0.30;
+    function rayY(x){
+      return y0 + bend * (Math.atan((x-cx)/(W*0.16))/Math.PI + 0.5);
+    }
+    // undeflected reference
+    ctx.setLineDash([3,6]); ctx.strokeStyle = "rgba(255,255,255,0.30)";
+    ctx.beginPath(); ctx.moveTo(0,y0); ctx.lineTo(W,y0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath();
+    for(var x=0;x<=W;x+=4){
+      var y = rayY(x);
+      if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = "#ff2b1f"; ctx.lineWidth = 2.4; ctx.stroke(); ctx.lineWidth = 1;
+    // photon travelling along ray
+    var t = reducedMotion ? 0.3 : ((now/2600) % 1);
+    var pxp = t*(W+40)-20;
+    drawPhoton(ctx, pxp, rayY(Math.max(0,Math.min(W,pxp))));
+    ctx.font = "700 11px sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#ffb3ad";
+    ctx.fillText("光の進路", 12, Math.max(16, y0-10));
+    ctx.fillStyle = "#888";
+    ctx.fillText("曲がらなかった場合", 12, Math.max(16, y0-26));
+    // central mass
+    var massR = 7 + strength*30;
+    ctx.beginPath(); ctx.arc(cx,cy,massR+9+strength*8,0,Math.PI*2);
+    ctx.strokeStyle = "rgba(255,43,31,0.45)"; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx,cy,massR,0,Math.PI*2);
+    ctx.fillStyle = warpMass >= 85 ? "#000" : "#e8e8e8"; ctx.fill();
+    ctx.strokeStyle = "#ff2b1f"; ctx.lineWidth = 2; ctx.stroke(); ctx.lineWidth = 1;
+    ctx.textAlign = "center"; ctx.font = "800 12px sans-serif"; ctx.fillStyle = "#ddd";
+    ctx.fillText(warpMass >= 85 ? "ブラックホール" : "質量", cx, cy + massR + 30);
+  }
+
+  /* ================= main loop ================= */
+  var lastNow = performance.now(), statTick = 0;
+  function frame(now){
+    var dt = Math.min(0.05, (now - lastNow)/1000);
+    lastNow = now;
+    if(state.playing) advance(dt, now);
+    drawStage(now);
+    if(activeTab === "light") drawLightClock(now);
+    else if(activeTab === "warp") drawWarp(now);
+    if(now - statTick > 120){ statTick = now; if(state.playing) syncStats(); }
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= law explanation modal =================
+     Pure overlay UI: it never touches the audio chain, so a playing
+     riff keeps sounding while an explanation is open. */
+  var LAW_INFO = {
+    pendulum: {
+      title: "振り子の周期",
+      formula: "T = 2π√(L/g)",
+      oneLiner: "振り子が一往復する時間は、ひもの長さと重力の強さだけで決まります。おもりの重さは関係ありません。",
+      symbols: [
+        ["T", "周期。振り子が一往復する時間（秒）"],
+        ["L", "ひもの長さ（メートル）。長いほどゆっくり揺れます"],
+        ["g", "重力の強さ。地球では約9.81、月では約1.62"],
+        ["π", "円周率（約3.14）"]
+      ],
+      example: "このページの10本の振り子は長さが少しずつ違うので、周期も少しずつずれ、そのずれがポリリズムになります。重力を月に変えると周期が長くなってリフはゆっくりに、木星に変えると速くなります。"
+    },
+    lorentz: {
+      title: "ローレンツ因子 γ",
+      formula: "γ = 1/√(1−β²)",
+      oneLiner: "速く動くものの中で、時間がどれだけ遅れるかを表す倍率です。光速に近づくほど、γは急に大きくなります。",
+      symbols: [
+        ["γ", "時間の遅れの倍率。止まっていれば1"],
+        ["β", "光速に対する速さの割合（β = v/c）"],
+        ["v", "宇宙船の速さ"],
+        ["c", "光の速さ（秒速約30万km）"]
+      ],
+      example: "船の速度を0.9cにするとγは約2.29。船の中の1秒が、地球では約2.29秒に伸びます。このページではその分リフ全体がゆっくりになり、音程も約14半音沈みます。時間の遅れを耳で聴く仕組みです。"
+    },
+    tone: {
+      title: "音色のしくみ",
+      formula: "振り子の音 → 音色",
+      headings: ["ベースとなる音", "音色ごとの変化", "つまみの効き方"],
+      listClass: "tone-list",
+      closeLabel: "音色の説明を閉じる",
+      oneLiner: "ベースとなる音は、振り子が最下点を通過した瞬間に決まる「音程・タイミング・強さ」です。重力や宇宙船の速度で変わるのもこのベースで、音色はその一音をどう響かせるかだけを変えます。だから再生中に切り替えても、リズムや記録は途切れません。",
+      symbols: [
+        ["メタルギター", "弦をはじく物理モデル（Karplus-Strong）でピックのアタックと弦らしい減衰を作り、5度とオクターブを重ねたパワーコードを左右に少しずらして鳴らします（ダブルトラッキング）。そのうえで2段の歪みとキャビネット風のEQを通し、低い音ほどパームミュートの「ズクッ」という刻みに、高い音ほど長く響く音にしています。"],
+        ["オリジナル", "ギターらしく磨く前の、初期版の音です。電子的な波形（のこぎり波など）を単純な歪み回路に通しただけで、弦のモデルもパワーコードの重なりもありません。その分、素朴で金属的なざらつきが残ります。"],
+        ["クリーン弦", "メタルギターと同じ弦の物理モデルから、歪みだけを外した音です。ピックのアタックと弦の減衰はそのままに、澄んで長く響きます。"],
+        ["シンセ", "弦を模さず、電子波形をフィルターで丸めて伸ばす音です。アタックは柔らかく、減衰もなめらかで、ギターとは違う浮遊感があります。"],
+        ["ベル", "FM合成の音です。ある波で別の波の周波数を揺らすことで、鐘のような金属的倍音を作ります。振り子の一打が、チャイムのように長く澄んで響きます。"]
+      ],
+      example: "ゲインは歪みのあるメタルギターとオリジナルだけに効きます（他の音色では薄く表示されて無効になります）。ミュート感・明るさ・空間は全音色に効きます。WAV保存は今選んでいる音色で書き出され、MIDIは音程とタイミングの記録なので、音色はDAW側で自由に差し替えられます。選んだ音色は共有リンクにも含まれます。"
+    },
+    emc2: {
+      title: "E = mc²（質量とエネルギーの等価性）",
+      formula: "E = mc²",
+      oneLiner: "質量はエネルギーの一つの姿であり、ほんの少しの質量にも膨大なエネルギーが詰まっている、というアインシュタインの式です。",
+      symbols: [
+        ["E", "エネルギー"],
+        ["m", "質量（ものの重さのもと）"],
+        ["c", "光の速さ（秒速約30万km）"],
+        ["c²", "光速の2乗。とてつもなく大きな数なので、少しの質量でも大きなエネルギーになります"]
+      ],
+      example: "たとえば1グラムの質量がすべてエネルギーに変わると、約9×10¹³ジュールにもなります。このページのリフ計算には直接使いませんが、下の「時空のゆがみ」実験で、質量（とエネルギー）が時空をゆがませる源になることにつながっています。"
+    }
+  };
+  var lawOverlay = $("lawOverlay"), lawPanel = $("lawPanel"), lawCloseBtn = $("lawClose");
+  var lawReturnFocus = null, lawPrevOverflow = "";
+  function openLaw(key, trigger){
+    var info = LAW_INFO[key];
+    if(!info || !lawOverlay) return;
+    $("lawTitle").textContent = info.title;
+    $("lawFormula").textContent = info.formula;
+    $("lawOneLiner").textContent = info.oneLiner;
+    $("lawExample").textContent = info.example;
+    var headings = info.headings || ["ひとことで", "記号の意味", "このページでは"];
+    $("lawOneHeading").textContent = headings[0];
+    $("lawSymbolsHeading").textContent = headings[1];
+    $("lawExampleHeading").textContent = headings[2];
+    lawCloseBtn.setAttribute("aria-label", info.closeLabel || "法則の説明を閉じる");
+    var dl = $("lawSymbols");
+    dl.className = "law-symbols" + (info.listClass ? " " + info.listClass : "");
+    while(dl.firstChild) dl.removeChild(dl.firstChild);
+    info.symbols.forEach(function(pair){
+      var row = document.createElement("div");
+      var dt = document.createElement("dt"); dt.textContent = pair[0];
+      var dd = document.createElement("dd"); dd.textContent = pair[1];
+      row.appendChild(dt); row.appendChild(dd); dl.appendChild(row);
+    });
+    lawReturnFocus = trigger || null;
+    lawPrevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lawOverlay.hidden = false;
+    lawPanel.focus();
+  }
+  function closeLaw(){
+    if(!lawOverlay || lawOverlay.hidden) return;
+    lawOverlay.hidden = true;
+    document.body.style.overflow = lawPrevOverflow;
+    if(lawReturnFocus && lawReturnFocus.focus) lawReturnFocus.focus();
+    lawReturnFocus = null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".info-btn"), function(btn){
+    btn.addEventListener("click", function(){ openLaw(btn.getAttribute("data-law"), btn); });
+  });
+  if(lawCloseBtn) lawCloseBtn.addEventListener("click", closeLaw);
+  if(lawOverlay) lawOverlay.addEventListener("click", function(e){
+    if(e.target === lawOverlay) closeLaw();
+  });
+  document.addEventListener("keydown", function(e){
+    if(!lawOverlay || lawOverlay.hidden) return;
+    if(e.key === "Escape" || e.key === "Esc"){ closeLaw(); return; }
+    if(e.key === "Tab"){
+      // keep focus inside the dialog (panel itself + close button)
+      var focusables = [lawPanel, lawCloseBtn];
+      var idx = focusables.indexOf(document.activeElement);
+      e.preventDefault();
+      if(e.shiftKey) idx = idx <= 0 ? focusables.length - 1 : idx - 1;
+      else idx = idx === -1 || idx === focusables.length - 1 ? 0 : idx + 1;
+      focusables[idx].focus();
+    }
+  });
+
+  /* ================= init ================= */
+  initPendulums();
+  if(window.location.hash && window.location.hash.length > 1){
+    applySettingsCode(window.location.hash);
+  }
+  window.addEventListener("hashchange", function(){
+    if(window.location.hash.length > 1 && window.location.hash !== settingsCode()){
+      if(applySettingsCode(window.location.hash)){
+        setStatus("リンクから設定を復元しました。シード " + state.seed + " の偶然を再現できます。");
+      }
+    }
+  });
+  syncControls();
+  updateAudioStatus();
+  syncLightClock();
+  syncTwin();
+  syncWarp();
+  requestAnimationFrame(frame);
+
+  // exposed for verification of the export/physics math
+  window.__riffLab = { buildMidi: buildMidi, gammaOf: gammaOf, state: state, settingsCode: settingsCode, applySettingsCode: applySettingsCode,
+    unlockAudio: unlockAudio, playTestTone: playTestTone,
+    renderRecordedWavBlob: renderRecordedWavBlob, gateSeconds: gateSeconds,
+    playTestToneA: playTestToneA, playTestToneB: playTestToneB,
+    generateArtwork: generateArtwork, openArtwork: openArtwork,
+    artInfo: function(){ return lastArtInfo; },
+    isIOS: IS_IOS,
+    audioState: function(){ return audio ? audio.ctx.state : "none"; },
+    audioDiag: function(){
+      return {
+        state: audio ? audio.ctx.state : "none",
+        currentTime: audio ? audio.ctx.currentTime : null,
+        sampleRate: audio ? audio.ctx.sampleRate : null,
+        route: audio ? audio.route : null,
+        mediaPaused: audio && audio.mediaEl ? audio.mediaEl.paused : null,
+        mediaReadyState: audio && audio.mediaEl ? audio.mediaEl.readyState : null,
+        testAPaused: $("testAudioEl") ? $("testAudioEl").paused : null,
+        lastError: lastAudioError
+      };
+    } };
+})();
+</script>
+</body>
+</html>
