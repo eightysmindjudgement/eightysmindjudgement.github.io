@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-21T22:29:41.163Z",
+  "updatedAt": "2026-12-22T20:47:00.747Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -836,6 +836,13 @@
       "watchUrl": "https://www.youtube.com/watch?v=MIVULcEMbvY"
     },
     {
+      "videoId": "mmLQbREVB6o",
+      "title": "[Full092] Feel It, Don’t Think / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/mmLQbREVB6o/maxresdefault.jpg",
+      "publishedAt": "2026-12-22T13:00:00Z",
+      "watchUrl": "https://www.youtube.com/watch?v=mmLQbREVB6o"
+    },
+    {
       "videoId": "mXS2wi91SiA",
       "title": "[Clip] The Guided Crowd (Instrumental) / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
       "thumbnailUrl": "https://i.ytimg.com/vi/mXS2wi91SiA/maxresdefault.jpg",
@@ -1425,11 +1432,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-22",
-    "videoId": "NGyOSLfeYPg",
-    "title": "[Full052] We Are Not Machines / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/NGyOSLfeYPg/maxresdefault.jpg",
-    "publishedAt": "2026-03-10T12:00:42Z",
-    "watchUrl": "https://www.youtube.com/watch?v=NGyOSLfeYPg"
+    "date": "2026-12-23",
+    "videoId": "AEDNpxj5YYY",
+    "title": "[4th Album] Awakening of Recognition / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/AEDNpxj5YYY/maxresdefault.jpg",
+    "publishedAt": "2026-02-12T09:00:13Z",
+    "watchUrl": "https://www.youtube.com/watch?v=AEDNpxj5YYY"
   }
 }
