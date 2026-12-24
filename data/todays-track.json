@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-23T20:34:13.640Z",
+  "updatedAt": "2026-12-24T20:33:43.056Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -204,6 +204,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/6hUIkr0-81c/maxresdefault.jpg",
       "publishedAt": "2026-01-21T12:30:14Z",
       "watchUrl": "https://www.youtube.com/watch?v=6hUIkr0-81c"
+    },
+    {
+      "videoId": "6Lh6-Hk1zck",
+      "title": "[Clip] Ringelmann Warning / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/6Lh6-Hk1zck/maxresdefault.jpg",
+      "publishedAt": "2026-12-24T12:30:12Z",
+      "watchUrl": "https://www.youtube.com/watch?v=6Lh6-Hk1zck"
     },
     {
       "videoId": "6N1B4WzfXxE",
@@ -1432,11 +1439,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-24",
-    "videoId": "57MJSFJB4bU",
-    "title": "[Full008] Corporate Warrior - Into the Arena /by Eighty's Mind Judgement  （EMJ）/ Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/57MJSFJB4bU/maxresdefault.jpg",
-    "publishedAt": "2025-11-23T13:00:11Z",
-    "watchUrl": "https://www.youtube.com/watch?v=57MJSFJB4bU"
+    "date": "2026-12-25",
+    "videoId": "UeLjtBbeKeQ",
+    "title": "[Full063] The Locksmith / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/UeLjtBbeKeQ/maxresdefault.jpg",
+    "publishedAt": "2026-06-02T13:00:10Z",
+    "watchUrl": "https://www.youtube.com/watch?v=UeLjtBbeKeQ"
   }
 }
