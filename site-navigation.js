@@ -15,7 +15,7 @@
     });
 
     const menu = [...document.querySelectorAll('body > nav')].find(nav => !nav.classList.contains('digital-philosophy-nav'));
-    const header = document.querySelector('body > header');
+    const header = document.querySelector('body > header') || document.querySelector('header');
     if (!menu || !header) return;
 
     menu.setAttribute('aria-label', 'Main navigation');
