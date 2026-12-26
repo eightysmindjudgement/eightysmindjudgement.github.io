@@ -625,7 +625,7 @@
 
   <section class="legend" aria-label="地形の凡例">
     <div><span class="swatch" style="background:#3a3f47"></span>司令部の塔（3点・生産）</div>
-    <div><span class="swatch" style="background:#4a3d16"></span>中央の結晶（4点）</div>
+    <div><span class="swatch" style="background:#4a3d16"></span>要衝（4点）</div>
     <div><span class="swatch" style="background:#3d3320"></span>鉱山の結晶（2点・METAL+1）</div>
     <div><span class="swatch" style="background:#17333a"></span>電力の球（2点・ENERGY+1）</div>
     <div><span class="swatch" style="background:#2e3440"></span>高地の山（2点・防御+1）</div>
@@ -638,20 +638,11 @@
   <section class="howto">
     <h2>遊び方</h2>
     <ul>
-      <li>全6ラウンド、各ラウンド2回ずつ行動します。毎回MANEUVERと抽選カード2枚から1つ選びます</li>
-      <li>MANEUVER：最大3体を1マスずつ移動。中立地帯の占領は1行動で1マスまで</li>
-      <li>ASSAULT：ENERGY1。隣接する敵領土へ2〜3体で攻撃。攻撃力は投入数+1、防御力は守備数＋高地・要塞補正。勝てば領土を奪えます</li>
-      <li>MOBILIZE：💰2／体で司令部に生産。FORTIFY：💰2で要塞（防御+1・得点+2）。SUPPLY（補給）：💰+2・⚡+1</li>
-      <li>鉱山とエネルギー地帯はラウンド開始時に資源を生みます。6ラウンド終了時の得点が高い方が勝ちです</li>
+      <li>ミッション10ステージ（8〜12ラウンド）とフリー対戦（6／8／10ラウンド、初期設定10）があります。終了時に得点が高い方が勝ちで、ステージは勝利＋ミッション達成でクリアです</li>
+      <li>行動カードは移動・生産・攻撃・要塞・補給の5種。初期設定は地形ランダム・カード自由選択で、開始画面で変更できます</li>
+      <li>攻撃は⚡1。遠距離攻撃と狙撃は⚡2で、結果はボタンに言葉で表示されます</li>
+      <li>生産は💰2／人、要塞は💰2（守り+1・得点+2）、補給は💰+2・⚡+1です</li>
     </ul>
-  </section>
-
-  <section class="howto">
-    <h2>バランス検証</h2>
-    <div class="action-btns">
-      <button id="balanceBtn" type="button">CPU対戦20戦を実行</button>
-    </div>
-    <div class="balance-result" id="balanceResult"></div>
   </section>
 
   <footer>METAL TERRITORY ― Eighty's Mind Judgement</footer>
@@ -3005,33 +2996,6 @@ function renderDifficulty() {
 }
 document.querySelectorAll("[data-difficulty]").forEach(btn =>
   btn.addEventListener("click", () => { difficulty = btn.dataset.difficulty; renderDifficulty(); }));
-document.getElementById("balanceBtn").addEventListener("click", () => {
-  const result = document.getElementById("balanceResult");
-  result.textContent = "CPU対戦を実行中…";
-  setTimeout(() => {
-    const games = 20;
-    let wins = { player: 0, cpu: 0, draw: 0 }, ps = 0, cs = 0, pt = 0, ct = 0;
-    let central = { player: 0, cpu: 0 }, fortresses = 0, losses = 0;
-    for (let i = 0; i < games; i++) {
-      const sim = simulateGame("NORMAL", "NORMAL", Math.random);
-      const { winner, player, cpu } = decideWinner(sim);
-      wins[winner || "draw"]++;
-      ps += player.score; cs += cpu.score; pt += player.territory; ct += cpu.territory;
-      for (const hex of sim.hexes.values()) {
-        if (hex.terrain === "central" && hex.owner) central[hex.owner]++;
-        if (hex.fortress) fortresses++;
-      }
-      for (const line of sim.log) {
-        const m = line.match(/損害(\d)/);
-        if (m) losses += Number(m[1]);
-      }
-    }
-    result.textContent =
-      `NORMAL対NORMAL ${games}戦：先手側 ${wins.player}勝／後手側 ${wins.cpu}勝／引分 ${wins.draw}\n` +
-      `平均得点 ${(ps / games).toFixed(1)} 対 ${(cs / games).toFixed(1)}、平均領土 ${(pt / games).toFixed(1)} 対 ${(ct / games).toFixed(1)}\n` +
-      `中央目標の占有（延べ）${central.player} 対 ${central.cpu}、要塞建設 合計${fortresses}、戦闘損害 合計${losses}体`;
-  }, 30);
-});
 document.getElementById("cancelBtn").addEventListener("click", () => {
   if (state.turn.phase === "execute" && state.turn.movesUsed === 0) {
     state.turn.phase = "choose";
