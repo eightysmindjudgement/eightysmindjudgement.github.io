@@ -338,10 +338,27 @@ body.site-menu-ready > nav:not(.digital-philosophy-nav) .site-games-submenu a:fo
     text-shadow: 0 0 8px rgba(67, 220, 237, .42);
 }
 body.site-menu-ready > nav:not(.digital-philosophy-nav) .site-games-index {
-    margin-top: 4px;
-    border-top: 1px solid rgba(255,255,255,.12);
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
     color: #aeb8bb;
     font-size: .74rem;
+}
+.site-games-new {
+    display: inline-block;
+    margin-left: .65em;
+    padding: .08em .35em;
+    border: 1px solid #fff;
+    color: #ff6262;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.2;
+    vertical-align: .08em;
+    animation: site-games-new-blink 2.4s ease-in-out infinite;
+}
+@keyframes site-games-new-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .48; }
 }
 .site-games-toggle:focus-visible {
     outline: 1px solid #55d5e4;
@@ -367,6 +384,7 @@ body.site-menu-open { overflow: hidden; }
     .site-menu-backdrop,
     .site-games-submenu,
     .site-games-submenu-content { transition-duration: .01ms; transition-delay: 0s; }
+    .site-games-new { animation: none; }
 }
 
 nav {

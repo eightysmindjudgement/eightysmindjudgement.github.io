@@ -52,8 +52,9 @@
         const gamesPrefix = gamesPath.replace(/games\.html(?:[?#].*)?$/, '');
         const games = [
             { name: 'EMJ PUZZLE', href: 'emj-puzzle.html' },
+            { name: 'IRON FORTRESS', href: 'games/iron-fortress/iron-fortness.html' },
             { name: 'METAL STRIKE', href: 'games/metal-strike/metal-strike.html' },
-            { name: 'IRON FORTRESS', href: 'games/iron-fortress/iron-fortness.html' }
+            { name: 'METAL TERRITORY', href: 'games/metal-territory/metal-territory.html', isNew: true }
         ];
         const group = document.createElement('div');
         group.className = 'site-games-group';
@@ -73,17 +74,24 @@
 
         const submenuContent = document.createElement('div');
         submenuContent.className = 'site-games-submenu-content';
+        gamesLink.before(group);
+        gamesLink.textContent = 'EMJ ARCADE';
+        gamesLink.classList.add('site-games-index');
+        submenuContent.append(gamesLink);
+
         games.forEach(game => {
             const link = document.createElement('a');
             link.href = `${gamesPrefix}${game.href}`;
             link.textContent = game.name;
+            if (game.isNew) {
+                const badge = document.createElement('span');
+                badge.className = 'site-games-new';
+                badge.textContent = 'NEW!';
+                link.append(badge);
+            }
             submenuContent.append(link);
         });
 
-        gamesLink.textContent = 'EMJ ARCADE';
-        gamesLink.classList.add('site-games-index');
-        gamesLink.before(group);
-        submenuContent.append(gamesLink);
         submenu.append(submenuContent);
         group.append(gamesToggle, submenu);
 
