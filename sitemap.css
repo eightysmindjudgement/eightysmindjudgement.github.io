@@ -399,6 +399,7 @@
     font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.04em;
+    white-space: nowrap;
     text-shadow: none;
 }
 
@@ -409,4 +410,11 @@
 .sitemap-tree li .page-history-date {
     flex: 1 1 100%;
     margin-left: calc(3ch + 0.55em);
+}
+
+.sitemap-page .page-history-note {
+    margin: 10px 0 0;
+    color: #93a5bd;
+    font-size: 12px;
+    letter-spacing: 0.06em;
 }
