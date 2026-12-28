@@ -155,7 +155,7 @@ footer .ja{margin-top:6px}
   <ul>
     <li><span class="en">Works worldwide. Japan uses GSI (Geospatial Information Authority of Japan) data; everywhere else uses global data.</span><span class="ja" lang="ja">世界中で使えます。日本は国土地理院、それ以外は世界共通のデータを使います。</span></li>
     <li><span class="en">Your elevation: GSI in Japan (high resolution). Elsewhere, Open-Meteo / Copernicus DEM (about 90 m grid), which can be off by several meters or more.</span><span class="ja" lang="ja">現在地の標高：日本は国土地理院（高精度）、海外はOpen-Meteo（Copernicus DEM、約90m間隔）です。数m以上ずれることがあります。</span></li>
-    <li><span class="en">Mountain measurement: looks up to 50 km along your line of sight. Japan: GSI tiles (about 10 m grid). Elsewhere: AWS Terrain Tiles (about 30 m grid), which may read a summit a few meters low.</span><span class="ja" lang="ja">山の標高：視線方向50km先まで調べます。日本は国土地理院のタイル（約10m間隔）、海外はAWS Terrain Tiles（約30m間隔）で、山頂が数m低く出ることがあります。</span></li>
+    <li><span class="en">Mountain measurement: looks up to 80 km along your line of sight. Japan: GSI tiles (about 10 m grid). Elsewhere: AWS Terrain Tiles (about 30 m grid), which may read a summit a few meters low.</span><span class="ja" lang="ja">山の標高：視線方向80km先まで調べます。日本は国土地理院のタイル（約10m間隔）、海外はAWS Terrain Tiles（約30m間隔）で、山頂が数m低く出ることがあります。</span></li>
     <li><span class="en">Peak names come from OpenStreetMap, so they may be missing or wrong in some areas. Addresses: GSI in Japan, BigDataCloud elsewhere.</span><span class="ja" lang="ja">山名はOpenStreetMapの登録に基づくため、地域によっては出ない・違う山名が出ることがあります。住所は日本は国土地理院、海外はBigDataCloudです。</span></li>
     <li><span class="en">Not covered: very high latitudes (beyond about 85°) and places with no data. Sea and lake depths count as 0 m, so land below sea level (such as the Dead Sea) reads 0 m in mountain measurement.</span><span class="ja" lang="ja">対象外：極地に近い高緯度（約85度より先）やデータのない場所。海や湖の水深は0mとして扱うため、海面より低い土地（死海など）は、山の測定では0mになります。</span></li>
     <li><span class="en">You need: internet, location permission, and an HTTPS page. Camera mode also needs the camera and motion sensors; you can enter bearing and angle by hand instead.</span><span class="ja" lang="ja">必要なもの：インターネット、位置情報の許可、HTTPSのページ。カメラ測定にはカメラと動きセンサーも必要です（方位と仰角を手入力でも測れます）。</span></li>
@@ -177,7 +177,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const T = (en, ja) => `<span class="en">${en}</span><span class="ja" lang="ja">${ja}</span>`;
 const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
 const R_EARTH = 6371000, REFRACT = 0.13;   // 地球半径、大気差係数
-const MAX_D = 50000, STEP = 100;            // 視線方向に調べる最大距離(m)と間隔(m)
+const MAX_D = 80000, STEP = 100;            // 視線方向に調べる最大距離(m)と間隔(m)
 const DEM_Z = 14;                           // 国土地理院の標高タイルのズーム
 const GLO_Z = 13;                           // 世界の標高タイル（AWS Terrain Tiles）のズーム
 const DIRS = ['北','北東','東','南東','南','南西','西','北西'];
@@ -398,7 +398,7 @@ async function measure(brg, pitch, pos){
         `<p class="meta">${T(`About ${fmt(h.d/1000,1)} km away / Bearing ${fmt(brg)}° (${dirEn(brg)}) / Pitch ${pitchTxt}`, `ここから約${fmt(h.d/1000,1)}km先 ／ 方位 ${fmt(brg)}°（${dirJa(brg)}）／ 仰角 ${pitchTxt}`)}</p>` +
         `<p class="meta">${mapLink(h.lat, h.lon, h.src)}</p></div>`;
     }else{
-      html += `<div class="hit"><p class="msg">${T('Within 50 km, your line of sight did not hit any terrain (you are looking at the sky). See the ridge candidates below.', '十字の方向では、50km以内に視線が地形に当たりませんでした（空を向いています）。下の稜線の候補を参考にしてください。')}</p></div>`;
+      html += `<div class="hit"><p class="msg">${T('Within 80 km, your line of sight did not hit any terrain (you are looking at the sky). See the ridge candidates below.', '十字の方向では、80km以内に視線が地形に当たりませんでした（空を向いています）。下の稜線の候補を参考にしてください。')}</p></div>`;
     }
     if(cands.length){
       html += `<div class="hit"><p class="meta">${T('High points along the ridge at a similar angle (searched ±4° in bearing)', 'この方向の稜線で、仰角が近い高い地点（方位±4°を探索）')}</p>` +
