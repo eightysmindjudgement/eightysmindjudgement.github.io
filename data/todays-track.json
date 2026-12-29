@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-29T00:08:49.189Z",
+  "updatedAt": "2026-12-29T21:47:30.560Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -106,6 +106,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/2o_v7ZjuhlY/maxresdefault.jpg",
       "publishedAt": "2026-06-30T13:00:33Z",
       "watchUrl": "https://www.youtube.com/watch?v=2o_v7ZjuhlY"
+    },
+    {
+      "videoId": "3rIBb5-VMLM",
+      "title": "[Full093] Paradox of Virtue / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/3rIBb5-VMLM/maxresdefault.jpg",
+      "publishedAt": "2026-12-29T13:00:21Z",
+      "watchUrl": "https://www.youtube.com/watch?v=3rIBb5-VMLM"
     },
     {
       "videoId": "40OHBzz2Hdc",
@@ -1439,11 +1446,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-29",
-    "videoId": "uuly0wwr21I",
-    "title": "[Full041] Clash of Justice (Instrumental) / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/uuly0wwr21I/maxresdefault.jpg",
-    "publishedAt": "2026-01-27T13:01:43Z",
-    "watchUrl": "https://www.youtube.com/watch?v=uuly0wwr21I"
+    "date": "2026-12-30",
+    "videoId": "te9ZpDTvbjg",
+    "title": "[Full080] Cracks in the Chrome / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/te9ZpDTvbjg/maxresdefault.jpg",
+    "publishedAt": "2026-09-29T13:00:22Z",
+    "watchUrl": "https://www.youtube.com/watch?v=te9ZpDTvbjg"
   }
 }
