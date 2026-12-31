@@ -1,6 +1,6 @@
 {
   "channelId": "UChh-9Ik4sCslLBSzaKTD7Sg",
-  "updatedAt": "2026-12-30T23:33:35.063Z",
+  "updatedAt": "2026-12-31T21:18:58.935Z",
   "videos": [
     {
       "videoId": "_x22SWqkM4U",
@@ -99,6 +99,13 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/2CUojcObH3s/maxresdefault.jpg",
       "publishedAt": "2025-12-17T12:30:03Z",
       "watchUrl": "https://www.youtube.com/watch?v=2CUojcObH3s"
+    },
+    {
+      "videoId": "2niVdFGEQRI",
+      "title": "[Clip] The Rise of Agrarian Wealth (Instrumental) / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
+      "thumbnailUrl": "https://i.ytimg.com/vi/2niVdFGEQRI/maxresdefault.jpg",
+      "publishedAt": "2026-12-31T12:30:01Z",
+      "watchUrl": "https://www.youtube.com/watch?v=2niVdFGEQRI"
     },
     {
       "videoId": "2o_v7ZjuhlY",
@@ -1446,11 +1453,11 @@
     }
   ],
   "dailyTrack": {
-    "date": "2026-12-31",
-    "videoId": "82pllmIZQu8",
-    "title": "[Full084] Break the Illusion / by Eighty's Mind Judgement (EMJ) / Heavy Metal",
-    "thumbnailUrl": "https://i.ytimg.com/vi/82pllmIZQu8/maxresdefault.jpg",
-    "publishedAt": "2026-10-27T13:00:07Z",
-    "watchUrl": "https://www.youtube.com/watch?v=82pllmIZQu8"
+    "date": "2027-01-01",
+    "videoId": "YRF9nGGMnOY",
+    "title": "[Full048] Island Inside (Loud Mix) / by Eighty's Mind Judgement (EMJ)/ Heavy Metal",
+    "thumbnailUrl": "https://i.ytimg.com/vi/YRF9nGGMnOY/maxresdefault.jpg",
+    "publishedAt": "2026-02-10T10:00:50Z",
+    "watchUrl": "https://www.youtube.com/watch?v=YRF9nGGMnOY"
   }
 }
