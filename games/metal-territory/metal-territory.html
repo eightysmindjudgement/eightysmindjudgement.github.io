@@ -6,6 +6,7 @@
 <title>METAL TERRITORY | Eighty's Mind Judgement Official Website</title>
 <link rel="canonical" href="https://eightysmindjudgement.github.io/games/metal-territory/metal-territory.html">
 <meta name="description" content="Eighty's Mind Judgementのターン制ヘックスストラテジーゲーム。領土を広げ、資源を集め、敵陣へ侵攻せよ。">
+<link rel="stylesheet" href="../../puzzle-sharing.css">
 <style>
   :root{
     --bg:#0a0a0a; --panel:#14171c; --panel2:#1b1f26; --line:#333a44;
@@ -487,6 +488,35 @@
     100%{opacity:0; transform:translate(-6px,6px);}}
   .sword-slash{animation:swordSlash .9s ease-out forwards; pointer-events:none;
     filter:drop-shadow(0 0 6px rgba(200,225,255,.8));}
+  /* 説明ピルは省略せず折り返す */
+  .coach{width:min(94vw,560px); white-space:normal; overflow:visible;
+    text-overflow:clip; border-radius:16px; box-sizing:border-box;}
+  .coach .coach-text{min-width:0; overflow-wrap:anywhere;}
+  .intro-hint{display:inline-block; margin:0 0 8px; padding:5px 14px;
+    border:1.5px solid var(--gold); border-radius:999px; color:#ffe9a8;
+    font-size:16px; font-weight:800; background:rgba(255,211,77,.12);
+    animation:introHintBounce 1.1s ease-in-out infinite;}
+  @keyframes introHintBounce{0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-5px);}}
+  .stage-grid button.intro-btn{border-color:var(--gold); color:#ffe9a8;
+    animation:cardPulse 1.1s ease-in-out infinite;}
+  /* 選択ボタン（攻撃人数など）は画面内に折り返して収める */
+  #subBtns{flex-wrap:wrap; overflow-x:visible;}
+  #subBtns button{flex:1 1 45%; min-width:0; white-space:normal;
+    overflow-wrap:anywhere; line-height:1.35;}
+  #subBtns{position:relative; z-index:47;}
+  .tutorial-marker{fill:none; stroke:#ffd34d; stroke-width:4;
+    filter:drop-shadow(0 0 8px rgba(255,211,77,.95));
+    animation:tutorialMarkerPulse .9s ease-in-out infinite; pointer-events:none;}
+  .tutorial-marker-label{fill:#ffd34d; font-size:17px; font-weight:900;
+    text-anchor:middle; paint-order:stroke; stroke:rgba(0,0,0,.85);
+    stroke-width:4px; pointer-events:none;
+    animation:tutorialMarkerPulse .9s ease-in-out infinite;}
+  @keyframes tutorialMarkerPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .result-overlay .word.long{font-size:52px; letter-spacing:.02em;
+    white-space:nowrap;}
+  .result-overlay .detail{white-space:pre-line; font-size:18px;
+    line-height:1.55; text-align:left; display:inline-block;}
 </style>
 </head>
 <body>
@@ -506,13 +536,36 @@
   <div class="lines" id="cdLines"></div>
   <button class="close" id="cdClose" type="button">閉じる</button>
 </div></div>
+<div class="card-detail" id="tutorialNotice"><div class="box">
+  <div class="name" id="tnTitle"></div>
+  <div class="lines" id="tnLines"></div>
+  <button class="close" id="tnNext" type="button">次へ</button>
+</div></div>
 <div class="overlay" id="startOverlay" role="dialog" aria-label="遊び方">
   <div class="overlay-card">
     <h2>METAL TERRITORY</h2>
     <p class="goal">得点が高い方が勝ち。ステージは勝利＋ミッション達成でクリア</p>
+    <section data-share-url="https://eightysmindjudgement.github.io/games/metal-territory/metal-territory.html" data-share-title="METAL TERRITORY" data-share-text="領土を広げ、要塞を築き、敵陣を制圧するターン制ストラテジー METAL TERRITORY" class="puzzle-sharing" aria-label="ゲームを共有">
+      <div class="puzzle-share-buttons">
+        <button type="button" id="puzzle-link-copy" aria-label="リンクをコピー" title="リンクをコピー"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+        <button type="button" id="puzzle-share" aria-label="共有する" title="共有する"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+        <button type="button" id="puzzle-qr-toggle" aria-label="QRコードを表示" title="QRコードを表示" aria-haspopup="dialog" aria-expanded="false" aria-controls="puzzle-qr-panel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3h-4v4h4M14 20v1"/></svg></button>
+      </div>
+      <p id="puzzle-share-status" role="status" aria-live="polite"></p>
+      <div id="puzzle-copy-fallback" hidden>
+        <label for="puzzle-share-url">URLを選択してコピーしてください</label>
+        <input id="puzzle-share-url" type="url" readonly spellcheck="false">
+      </div>
+      <dialog id="puzzle-qr-panel" aria-labelledby="puzzle-qr-title">
+        <div class="puzzle-qr-heading"><h2 id="puzzle-qr-title">QR CODE</h2><button type="button" id="puzzle-qr-close" aria-label="QRコードを閉じる" title="閉じる" autofocus>×</button></div>
+        <canvas id="puzzle-qr" width="246" height="246" role="img" aria-label="METAL TERRITORYのURLのQRコード"></canvas>
+        <a href="https://eightysmindjudgement.github.io/games/metal-territory/metal-territory.html">https://eightysmindjudgement.github.io/games/metal-territory/metal-territory.html</a>
+      </dialog>
+    </section>
     <div class="tips">領土を広げて得点を競うゲームです。操作は画面がその都度案内するので、読むものはありません。まずは始めてみてください。</div>
     <div class="stage-box">
       <div class="stage-title">🎯 ミッション・ステージ</div>
+      <div style="text-align:left"><span class="intro-hint">👇 初めての人は「導入」を読んでね</span></div>
       <div class="stage-grid" id="stageGrid"></div>
       <div class="stage-mission" id="stageMission"></div>
     </div>
@@ -638,7 +691,7 @@
   <section class="howto">
     <h2>遊び方</h2>
     <ul>
-      <li>ミッション10ステージ（8〜12ラウンド）とフリー対戦（6／8／10ラウンド、初期設定10）があります。終了時に得点が高い方が勝ちで、ステージは勝利＋ミッション達成でクリアです</li>
+      <li>初めての方は開始画面の「導入」で、移動・生産・攻撃・要塞・補給を案内に沿って1枚ずつ使えます。ミッション10ステージ（8〜12ラウンド）とフリー対戦（6／8／10ラウンド、初期設定10）があります。終了時に得点が高い方が勝ちで、ステージは勝利＋ミッション達成でクリアです</li>
       <li>行動カードは移動・生産・攻撃・要塞・補給の5種。初期設定は地形ランダム・カード自由選択で、開始画面で変更できます</li>
       <li>攻撃は⚡1。遠距離攻撃と狙撃は⚡2で、結果はボタンに言葉で表示されます</li>
       <li>生産は💰2／人、要塞は💰2（守り+1・得点+2）、補給は💰+2・⚡+1です</li>
@@ -715,7 +768,7 @@ function shuffle(arr, rng) {
   }
   return arr;
 }
-const gameOptions = { terrainRandom: true, freeCards: true, rounds: 10, stage: 1 };   // 既定：ランダム地形×自由選択
+const gameOptions = { terrainRandom: true, freeCards: true, rounds: 10, stage: 1, tutorial: false };   // 既定：ランダム地形×自由選択
 function makeTerrainMap(rng, random) {
   if (!random) return TERRAIN_MAP;
   // 左右対称を保ったまま、鉱山・電力・高地の位置だけをランダム化する
@@ -750,7 +803,7 @@ function makeTerrainMap(rng, random) {
 function createInitialState(rng, options) {
   rng = rng || Math.random;
   options = options || gameOptions;
-  const terrainMap = makeTerrainMap(rng, options.terrainRandom);
+  const terrainMap = makeTerrainMap(rng, options.tutorial ? false : options.terrainRandom);
   const hexes = new Map();
   const R = CONFIG.boardRadius;
   for (let q = -R; q <= R; q++) {
@@ -792,7 +845,20 @@ function createInitialState(rng, options) {
     const cc = hexes.get("3,0");
     if (cc && cc.units.length) cc.units[0] = "cpu-boss";
   }
+  if (options.tutorial) {
+    // 導入ステージ：固定配置で5枚のカードを順に使う
+    const setHex = (k, owner, n) => {
+      const h = hexes.get(k); h.owner = owner;
+      h.units = Array.from({ length: n }, () => owner + "-" + (++unitSeq));
+    };
+    setHex("-3,0", "player", 1);   // 司令部：生産で2人に
+    setHex("-2,0", "player", 3);   // 移動で1人出し、残り2人で攻撃
+    setHex("-2,1", "player", 0);
+    setHex("-1,0", "cpu", 1);      // 要衝：攻撃で奪い、要塞を建てる
+  }
   return {
+    tutorial: !!options.tutorial,
+    tutorialStep: 1,
     bossDefeated: false,
     hexes,
     round: 1,
@@ -803,10 +869,10 @@ function createInitialState(rng, options) {
     },
     commandAlive: { player: true, cpu: true }, // 占領されると生産機能が永久停止
     willUsedRound: { player: 0, cpu: 0 },      // 意志で指定を使ったラウンド
-    freeCards: !!options.freeCards,
-    rounds: options.rounds || CONFIG.rounds,
+    freeCards: options.tutorial ? true : !!options.freeCards,
+    rounds: options.tutorial ? 3 : (options.rounds || CONFIG.rounds),
     meteorDone: 0,
-    stage: options.stage || 0,
+    stage: options.tutorial ? 0 : (options.stage || 0),
     actionIndex: 0,  // ラウンド内の行動順 0..3
     gameOver: false,
     turn: null,      // 現在の行動（startActionで設定）
@@ -1126,7 +1192,11 @@ function undoMove(state) {
   state.turn.capturedNeutral = snap.capturedNeutral;
   return true;
 }
+const TUTORIAL_CARDS = ["MANEUVER", "MOBILIZE", "ASSAULT", "FORTIFY", "SUPPLY"];
 function endAction(state) {
+  if (state.tutorial && state.turn.side === "player") {
+    state.tutorialStep++;   // 終了は補給の説明を読み終えたとき
+  }
   // MANEUVER選択時・パス時は抽選カード2枚ともプールへ戻る
   if (state.turn.drawnCards.length) {
     state.decks[state.turn.side].pool.push(...state.turn.drawnCards);
@@ -1250,7 +1320,7 @@ function opponentBestGain(state, side) {
                   chosenCard: null, movesUsed: 0, movedUnitIds: new Set(),
                   capturedNeutral: false, history: [] };
   for (const [from, to] of assaultPairs(trial0, enemy)) {
-    for (let n = 2; n <= Math.min(3, from.units.length); n++) {
+    for (let n = 2; n <= Math.min(state.tutorial ? 2 : 3, from.units.length); n++) {
       const trial = cloneState(trial0);
       resolveAssault(trial, trial.hexes.get(key(from.q, from.r)),
                      trial.hexes.get(key(to.q, to.r)), n);
@@ -1301,7 +1371,7 @@ function cpuCandidates(state, difficulty) {
       for (const [from, to] of assaultPairs(state, side)) {
         if (hexDistance(from, to) === 2 && state.resources[side].energy < 2)
           continue;   // 遠距離攻撃は⚡2必要
-        for (let n = 2; n <= Math.min(3, from.units.length); n++) {
+        for (let n = 2; n <= Math.min(state.tutorial ? 2 : 3, from.units.length); n++) {
           const trial = cloneState(state);
           trial.resources[side].energy -= CONFIG.costs.assaultEnergy +
             (hexDistance(from, to) === 2 ? 1 : 0);
@@ -1671,6 +1741,15 @@ let flashKey = null;         // 直近に変化したマスの点滅表示
 let animating = false;       // ユニット移動アニメーション中は入力を止める
 let hint = null;             // おすすめの一手 {card, fromKey, toKey, text}
 let coachNote = "";          // 初めての要素が出たときの一言説明
+let tutorialNotice = null;   // 導入の説明を止めて読ませる { final }
+function showTutorialNotice(title, lines, nextLabel, final) {
+  tutorialNotice = { final: !!final };
+  document.getElementById("tnTitle").textContent = title;
+  document.getElementById("tnLines").innerHTML =
+    lines.map(l => "・" + l).join("<br>");
+  document.getElementById("tnNext").textContent = nextLabel;
+  document.getElementById("tutorialNotice").classList.add("show");
+}
 const seenNotes = new Set();
 let lastRoundShown = 1;
 let lastLogShown = 0;
@@ -1871,6 +1950,28 @@ function renderBoard() {
     g.addEventListener("click", () => onHexTap(hex));
     svg.appendChild(g);
   }
+  if (state.tutorial && !state.gameOver && !isCpuTurn() &&
+      state.turn.phase === "execute") {
+    const step = state.tutorialStep;
+    const targetKey =
+      step === 1 ? (state.turn.movesUsed === 0
+        ? (sourceKey ? "-1,-1" : "-2,0") : null)
+      : step === 3 ? (!sourceKey
+          ? (["-2,0", "-1,-1"].find(k =>
+              state.hexes.get(k).units.length >= 2) || "-2,0")
+          : !assaultToKey ? "-1,0" : null)
+      : step === 4 ? "-1,0" : null;
+    if (targetKey) {
+      const [tq, tr] = targetKey.split(",").map(Number);
+      const c = hexCenter(tq, tr);
+      svg.appendChild(el("polygon", { points: hexPoints(c.x, c.y, 1.04),
+        class: "tutorial-marker" }));
+      const label = el("text", { x: c.x, y: c.y - 34,
+        class: "tutorial-marker-label" });
+      label.textContent = "▼ここ";
+      svg.appendChild(label);
+    }
+  }
   // 動ける範囲を盤面に直接描く（選ぶ前は全駒分、選んだらその駒の行き先へ線）
   if (!state.gameOver && !isCpuTurn() && state.turn.phase === "execute" &&
       state.turn.chosenCard === "MANEUVER") {
@@ -2037,7 +2138,9 @@ function renderStatus() {
   document.getElementById("cpuTerr").textContent =
     `領土 ${c.territory}　💰${state.resources.cpu.metal} ⚡${state.resources.cpu.energy}`;
   const diff = p.score - c.score;
-  document.getElementById("scoreLead").textContent = state.gameOver
+  document.getElementById("scoreLead").textContent = state.tutorial
+    ? "導入中"
+    : state.gameOver
     ? (diff > 0 ? "YOU WIN" : diff < 0 ? "CPU WIN" : "DRAW")
     : diff > 0 ? `+${diff} リード` : diff < 0 ? `${diff} ビハインド` : "同点";
   document.getElementById("scoreLead").style.color =
@@ -2054,11 +2157,19 @@ function renderStatus() {
   document.getElementById("roundLabel").textContent =
     `ROUND ${Math.min(state.round, totalRounds)} / ${totalRounds}`;
   const firstSide = state.round % 2 === 1 ? "YOU先攻" : "CPU先攻";
-  document.getElementById("roundNow").textContent = state.gameOver
+  document.getElementById("roundNow").textContent = state.tutorial
+    ? (state.gameOver ? "次は本番へ！" : "導入ステージ")
+    : state.gameOver
     ? (diff > 0 ? "YOU WIN" : diff < 0 ? "CPU WIN" : "DRAW")
     : `ROUND ${Math.min(state.round, totalRounds)}/${totalRounds}　${firstSide}`;
   const mission = STAGES[state.stage - 1];
   const mbar = document.getElementById("missionBar");
+  if (state.tutorial) {
+    mbar.textContent = state.gameOver
+      ? "🎓 次は本番へ！"
+      : `🎓 導入 ${Math.min(state.tutorialStep, 5)}/5　移動→生産→攻撃→要塞→補給`;
+    mbar.className = "mission-bar" + (state.gameOver ? " done" : "");
+  } else
   if (mission) {
     const done = mission.done(state);
     mbar.textContent = `🎯 STAGE ${state.stage} ${mission.name}　${mission.prog(state)}` +
@@ -2127,6 +2238,8 @@ function hexAtPoint(p) {
 }
 svg.addEventListener("pointerdown", evt => {
   if (animating || state.gameOver || isCpuTurn()) return;
+  if (state.tutorial && state.tutorialStep !== 1) return;
+  if (state.tutorial && state.turn.movesUsed >= 1) return;
   const hex = hexAtPoint(svgPoint(evt));
   if (!hex || hex.owner !== "player" || !movableUnitId(state, hex)) return;
   if (state.turn.phase === "choose") {
@@ -2172,6 +2285,21 @@ svg.addEventListener("pointerup", evt => {
 });
 function onHexTap(hex) {
   if (animating || suppressClick) return;
+  if (state.tutorial && !state.gameOver && !isCpuTurn()) {
+    const hk = key(hex.q, hex.r);
+    const step = state.tutorialStep;
+    const ok =
+      (step === 1 && (hk === "-2,0" || hk === "-1,-1")) ||
+      (step === 3 && (hk === "-2,0" || hk === "-1,0")) ||
+      (step === 4 && hk === "-1,0") ||
+      step === 2 || step === 5;
+    if (!ok) { showReason("▼のマスをタップしてください"); return; }
+    if (step === 1 && state.turn.phase === "execute" &&
+        state.turn.movesUsed >= 1) {
+      showReason("1人動かしました。「✓ 終了」を押してください");
+      return;
+    }
+  }
   if (state.gameOver || isCpuTurn()) { selectedKey = key(hex.q, hex.r); renderAll(); showHexInfo(hex); return; }
   // カード選択中に自軍ユニットをタップしたら、そのまま移動を始める
   if (state.turn.phase === "choose" && hex.owner === "player" &&
@@ -2204,9 +2332,18 @@ function onHexTap(hex) {
   }
   // FORTIFYの建設先
   if (state.turn.phase === "execute" && state.turn.chosenCard === "FORTIFY") {
+    const scoreBefore = calcScore(state, "player").score;
     if (executeFortify(state, hex)) {
       setFlash(key(hex.q, hex.r));
       sourceKey = null; selectedKey = key(hex.q, hex.r);
+      if (state.tutorial) {
+        const scoreAfter = calcScore(state, "player").score;
+        showTutorialNotice("④ 要塞が建ちました", [
+          `要衝に建設：4点+2点=6点（得点 ${scoreBefore}→${scoreAfter}）`,
+          "守り+1。取られると要塞は敵のもの",
+          "毎ターン貯まるのではなく、所有中ずっと+2点"
+        ], "次へ（⑤補給）", false);
+      }
       renderAll(); showHexInfo(hex);
       return;
     }
@@ -2307,6 +2444,13 @@ function showCardDetail(card) {
 }
 document.getElementById("cardDetail").addEventListener("click", () =>
   document.getElementById("cardDetail").classList.remove("show"));
+document.getElementById("tnNext").addEventListener("click", () => {
+  const final = tutorialNotice && tutorialNotice.final;
+  tutorialNotice = null;
+  document.getElementById("tutorialNotice").classList.remove("show");
+  if (final) state.gameOver = true;   // 説明を読み終えてから終了画面へ
+  renderAll(); renderInfoDefault();
+});
 // 意志で指定：METAL2を犠牲に、好きなカードを1枚選ぶ（1ラウンド1回）
 function willAvailable() {
   return !state.freeCards && !state.gameOver && !isCpuTurn() && state.turn.phase === "choose" &&
@@ -2358,11 +2502,17 @@ function renderCards() {
   box.innerHTML = "";
   if (state.gameOver) return;
   for (const card of ["MANEUVER", ...state.turn.drawnCards]) {
-    const reason = state.turn.phase === "choose" ? cardBlockReason(state, card) : null;
+    const tutCard = state.tutorial ? TUTORIAL_CARDS[state.tutorialStep - 1] : null;
+    const reason = state.turn.phase === "choose"
+      ? (tutCard && card !== tutCard
+          ? `導入では「${CARD_SHORT[tutCard]}」を使います`
+          : cardBlockReason(state, card))
+      : null;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "card" + (state.turn.chosenCard === card ? " chosen" : "")
-      + (((state.turn.phase === "choose" && !isCpuTurn() && !reason) ||
+      + (((state.turn.phase === "choose" && !isCpuTurn() && !reason &&
+            (!tutCard || card === tutCard)) ||
           (hint && hint.card === card && state.turn.phase === "choose"))
          ? " tutorial-target" : "");
     btn.disabled = isCpuTurn() || state.turn.phase !== "choose";
@@ -2389,6 +2539,7 @@ const CARD_FIRST_NOTE = {
   "SUPPLY": "💰+2・⚡+1をすぐにもらう"
 };
 function chooseCard(card) {
+  if (state.tutorial && card !== TUTORIAL_CARDS[state.tutorialStep - 1]) return;
   if (isCpuTurn() || state.turn.phase !== "choose" || cardBlockReason(state, card)) return;
   hint = null;
   firstTimeNote("card:" + card, CARD_FIRST_NOTE[card]);
@@ -2396,9 +2547,25 @@ function chooseCard(card) {
   state.turn.phase = "execute";
   sourceKey = null;
   assaultToKey = null;
+  if (state.tutorial && card === "ASSAULT") {
+    const src = ["-2,0", "-1,-1"].find(k =>
+      state.hexes.get(k).units.length >= 2);
+    sourceKey = src || "-2,0";
+    assaultToKey = "-1,0";    // 攻撃先（要衝・守備1人）
+    selectedKey = assaultToKey;
+  }
   if (card === "SUPPLY") {
+    const before = { ...state.resources.player };
     executeHarvest(state);
     selectedKey = null;
+    if (state.tutorial) {
+      const after = state.resources.player;
+      showTutorialNotice("⑤ 補給を受け取りました", [
+        `💰 ${before.metal}→${after.metal}、⚡ ${before.energy}→${after.energy}`,
+        "攻撃を繰り返すには、そのたび⚡1が必要",
+        "鉱山・電力からは毎ラウンド自動で入る"
+      ], "説明を終える", true);
+    }
     renderAll();
     renderInfoDefault();
     return;
@@ -2412,9 +2579,9 @@ function renderAction() {
   const cancelBtn = document.getElementById("cancelBtn");
   const subBtns = document.getElementById("subBtns");
   subBtns.innerHTML = "";
-  document.getElementById("hintBtn").disabled = state.gameOver || isCpuTurn();
+  document.getElementById("hintBtn").disabled = state.gameOver || isCpuTurn() || state.tutorial;
   const willBtn = document.getElementById("willBtn");
-  willBtn.style.display = state.freeCards ? "none" : ""; // 自由選択では指定は無料なので不要
+  willBtn.style.display = state.freeCards || state.tutorial ? "none" : ""; // 自由選択では指定は無料なので不要
   willBtn.disabled = state.gameOver || isCpuTurn() || state.turn.phase !== "choose";
   willBtn.style.opacity = willAvailable() ? "1" : ".45";
   document.getElementById("logLine").innerHTML =
@@ -2428,6 +2595,34 @@ function renderAction() {
     undoBtn.disabled = true;
     endBtn.disabled = true;
     cancelBtn.style.display = "none";
+    const mission = STAGES[state.stage - 1];
+    const cleared = mission && winner === "player" && mission.done(state);
+    if ((state.tutorial || cleared) && state.stage < 10) {
+      const next = document.createElement("button");
+      next.type = "button";
+      next.className = "primary";
+      next.textContent = state.tutorial ? "STAGE 1を始める" : `STAGE ${state.stage + 1}へ進む`;
+      next.addEventListener("click", () => {
+        gameOptions.tutorial = false;
+        gameOptions.stage = state.tutorial ? 1 : state.stage + 1;
+        const sel = STAGES[gameOptions.stage - 1];
+        gameOptions.rounds = sel.rounds; difficulty = sel.diff; renderDifficulty();
+        document.getElementById("startOverlay").classList.add("hidden");
+        document.getElementById("resetBtn").click();
+      });
+      subBtns.appendChild(next);
+    }
+    if (!state.tutorial && mission && !cleared) {
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "primary";
+      retry.textContent = "もう一度挑戦";
+      retry.addEventListener("click", () => {
+        document.getElementById("resultOverlay").style.display = "none";
+        document.getElementById("resetBtn").click();
+      });
+      subBtns.appendChild(retry);
+    }
     const rematch = document.createElement("button");
     rematch.type = "button";
     rematch.className = "primary";
@@ -2467,7 +2662,7 @@ function renderAction() {
     msg.textContent = `${sideName}のMANEUVER：あと${left}体移動できます` +
       (turn.capturedNeutral ? "（中立占領済み）" : "");
     undoBtn.disabled = turn.history.length === 0;
-    endBtn.disabled = false;
+    endBtn.disabled = state.tutorial && turn.movesUsed === 0;
   } else if (turn.chosenCard === "MOBILIZE") {
     const cc = commandHex(state, turn.side);
     const maxN = Math.min(2, CONFIG.maxUnitsPerHex - cc.units.length,
@@ -2475,11 +2670,11 @@ function renderAction() {
     msg.textContent = `${sideName}のMOBILIZE：生産する数を選んでください`;
     undoBtn.disabled = true;
     endBtn.disabled = true;
-    for (let n = 1; n <= 2; n++) {
+    for (let n = 1; n <= (state.tutorial ? 1 : 2); n++) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "primary";
-      b.textContent = `${n}体生産（METAL${CONFIG.costs.mobilizePerUnit * n}）`;
+      b.textContent = `${n}人生産（💰${CONFIG.costs.mobilizePerUnit * n}）`;
       b.disabled = n > maxN;
       b.addEventListener("click", () => {
         if (executeMobilize(state, n)) { sourceKey = null; selectedKey = null; renderAll(); renderInfoDefault(); }
@@ -2497,7 +2692,7 @@ function renderAction() {
       const from = state.hexes.get(sourceKey);
       const to = state.hexes.get(assaultToKey);
       msg.textContent = `${sideName}のASSAULT：投入ユニット数を選んでください`;
-      for (let n = 2; n <= Math.min(3, from.units.length); n++) {
+      for (let n = 2; n <= Math.min(state.tutorial ? 2 : 3, from.units.length); n++) {
         const pv = combatPreview(from, to, n);
         const b = document.createElement("button");
         b.type = "button";
@@ -2510,7 +2705,15 @@ function renderAction() {
             showReason(`遠距離攻撃は⚡2必要です（現在⚡${state.resources[state.turn.side].energy}）`);
             return;
           }
-          if (executeAssault(state, from, to, n)) {
+          const assaultResult = executeAssault(state, from, to, n);
+          if (assaultResult) {
+            if (state.tutorial) {
+              showTutorialNotice("③ 攻撃に勝ちました", [
+                `攻撃力 ${assaultResult.attack}（${n}人+1）対 守備力 ${assaultResult.defense}（守備1人。高地・要塞があれば各+1）`,
+                "上回れば勝ち、同数以下は負け。差が小さいほど損害が出ます",
+                "攻撃のたびに⚡1を消費します"
+              ], "次へ（④要塞）", false);
+            }
             strikeLightning(assaultToKey);
             setFlash(assaultToKey);
             sourceKey = null; assaultToKey = null; selectedKey = null;
@@ -2519,7 +2722,7 @@ function renderAction() {
         });
         subBtns.appendChild(b);
       }
-      if (to.units.some(id => id !== "cpu-boss") &&
+      if (!state.tutorial && to.units.some(id => id !== "cpu-boss") &&
           state.resources[state.turn.side].energy >= 2) {
         const sb = document.createElement("button");
         sb.type = "button";
@@ -2619,20 +2822,30 @@ function renderStageGrid() {
   const grid = document.getElementById("stageGrid");
   const unlocked = unlockedStage();
   grid.innerHTML = "";
+  const intro = document.createElement("button");
+  intro.type = "button"; intro.textContent = "導入";
+  intro.className = "intro-btn" + (gameOptions.tutorial ? " active" : "");
+  intro.addEventListener("click", () => {
+    gameOptions.tutorial = true; gameOptions.stage = 0; renderStageGrid();
+  });
+  grid.appendChild(intro);
   const free = document.createElement("button");
   free.type = "button"; free.textContent = "フリー";
-  free.className = gameOptions.stage === 0 ? "active" : "";
-  free.addEventListener("click", () => { gameOptions.stage = 0; renderStageGrid(); });
+  free.className = !gameOptions.tutorial && gameOptions.stage === 0 ? "active" : "";
+  free.addEventListener("click", () => {
+    gameOptions.tutorial = false; gameOptions.stage = 0; renderStageGrid();
+  });
   grid.appendChild(free);
   STAGES.forEach((stage, i) => {
     const b = document.createElement("button");
     b.type = "button";
     const n = i + 1;
     b.textContent = n <= unlocked ? String(n) : "🔒";
-    b.className = (gameOptions.stage === n ? "active" : "") +
+    b.className = (!gameOptions.tutorial && gameOptions.stage === n ? "active" : "") +
                   (n > unlocked ? " locked" : "");
     b.addEventListener("click", () => {
       if (n > unlocked) { showReason("前のステージをクリアすると解放されます"); return; }
+      gameOptions.tutorial = false;
       gameOptions.stage = n;
       gameOptions.rounds = stage.rounds;
       difficulty = stage.diff;
@@ -2641,7 +2854,9 @@ function renderStageGrid() {
     grid.appendChild(b);
   });
   const sel = STAGES[gameOptions.stage - 1];
-  document.getElementById("stageMission").textContent = sel
+  document.getElementById("stageMission").textContent = gameOptions.tutorial
+    ? "導入：移動→生産→攻撃→要塞→補給を、案内に沿って1枚ずつ使います（いつでも選べます）"
+    : sel
     ? `STAGE ${gameOptions.stage}：${sel.name}（${sel.rounds}ラウンド・${sel.diff}）勝利＋達成でクリア` +
       (gameOptions.stage >= 6 ? "　👑ボス出現（撃破+3点）" : "") +
       (gameOptions.stage >= 4 ? "　鉄の翼兵あり" : "")
@@ -2658,6 +2873,37 @@ function renderCoach() {
   badge.style.display = "none";   // SELECT/TAPは説明ピルに統合
   const arrow = boardTap ? "↑ TAP" : "↓ SELECT";
   document.getElementById("coachSub").textContent = coachNote;
+  if (state.tutorial && !state.gameOver) {
+    coach.style.display = "";
+    document.getElementById("coachSkip").style.display = "none";
+    const stepEl = document.getElementById("coachStep");
+    const textEl = document.getElementById("coachText");
+    if (isCpuTurn()) {
+      stepEl.textContent = "導入";
+      textEl.textContent = "CPUは見守っています…";
+      return;
+    }
+    const step = state.tutorialStep;
+    const phase = state.turn.phase;
+    const guide = {
+      1: phase === "choose" ? "①移動：兵士を動かし、領土を広げる"
+         : !sourceKey ? "①▼の兵士3人のマスをタップ"
+         : state.turn.movesUsed === 0 ? "①▼の水源へ。入ると占領"
+         : "①占領できました。✓終了を押す",
+      2: phase === "choose" ? "②生産：💰2で1人、最大2人まで生産"
+         : "②「1人生産（💰2）」を押す",
+      3: phase === "choose" ? "③攻撃：攻撃力＝人数+1、守備力＝人数+高地1+要塞1"
+         : !sourceKey ? "③▼の兵士2人以上のマスをタップ"
+         : !assaultToKey ? "③▼の要衝をタップ（守備1人＝守備力1）"
+         : "③下の「2人で攻撃」を押す。攻撃3が守備1を上回るので勝ち",
+      4: phase === "choose" ? "④要塞：守り+1、そのマス+2点（💰2）"
+         : "④▼の要衝をタップ",
+      5: "⑤補給：攻撃のたび⚡1必要。💰+2・⚡+1"
+    }[step];
+    stepEl.textContent = `導入 ${step}/5`;
+    textEl.textContent = guide || "";
+    return;
+  }
   if (hint && !state.gameOver && !isCpuTurn()) {
     coach.style.display = "";
     document.getElementById("coachStep").textContent = arrow + " おすすめ";
@@ -2794,7 +3040,8 @@ document.querySelectorAll("[data-rounds]").forEach(btn =>
   }));
 document.getElementById("startBtn").addEventListener("click", () => {
   const sel = STAGES[gameOptions.stage - 1];
-  if (sel) { gameOptions.rounds = sel.rounds; difficulty = sel.diff; renderDifficulty(); }
+  if (gameOptions.tutorial) gameOptions.rounds = 3;
+  else if (sel) { gameOptions.rounds = sel.rounds; difficulty = sel.diff; renderDifficulty(); }
   document.getElementById("startOverlay").classList.add("hidden");
   document.getElementById("resetBtn").click();   // 選んだ設定で開始
 });
@@ -2914,22 +3161,51 @@ function watchEvents() {
     if (line.includes("ASSAULT")) showToast(line.replace("：", " "));
   }
   const result = document.getElementById("resultOverlay");
+  if (state.gameOver && !state.unlockSaved) {
+    state.unlockSaved = true;
+    const { winner } = decideWinner(state);
+    const mission = STAGES[state.stage - 1];
+    if (mission && winner === "player" && mission.done(state) &&
+        state.stage >= unlockedStage() && state.stage < 10)
+      saveUnlocked(state.stage + 1);
+  }
   if (state.gameOver) {
     const { winner, player: p, cpu: c } = decideWinner(state);
     if (!result.classList.contains("show")) {
       result.style.display = "";
-      result.className = "result-overlay show " +
-        (winner === "player" ? "win" : winner === "cpu" ? "lose" : "draw");
-      document.getElementById("resultWord").textContent =
-        winner === "player" ? "WIN!" : winner === "cpu" ? "LOSE!" : "DRAW";
-      let detail = `${p.score} ― ${c.score}`;
       const mission = STAGES[state.stage - 1];
-      if (mission && winner === "player" && mission.done(state)) {
-        detail += `　🎉 STAGE ${state.stage} CLEAR!`;
-        if (state.stage >= unlockedStage() && state.stage < 10)
-          saveUnlocked(state.stage + 1);
+      const cleared = !state.tutorial && mission &&
+        winner === "player" && mission.done(state);
+      result.className = "result-overlay show " +
+        (state.tutorial ? "draw"
+         : mission ? (cleared ? "win" : "lose")
+         : winner === "player" ? "win" : winner === "cpu" ? "lose" : "draw");
+      const wordEl = document.getElementById("resultWord");
+      wordEl.className = "word" + (state.tutorial || mission ? " long" : "");
+      wordEl.textContent = state.tutorial ? "次は本番へ！"
+        : mission ? (cleared ? `STAGE ${state.stage} CLEAR!`
+                             : `STAGE ${state.stage} 失敗`)
+        : winner === "player" ? "WIN!" : winner === "cpu" ? "LOSE!" : "DRAW";
+      let detail = `${p.score} ― ${c.score}`;
+      if (state.tutorial) {
+        detail = "説明は以上です。5枚のカードを使えました";
       } else if (mission) {
-        detail += winner === "player" ? "　ミッション未達成" : "";
+        const missionDone = mission.done(state);
+        const matchLine = winner === "player"
+          ? `✓ 対戦に勝利：あなた${p.score}点 − CPU${c.score}点`
+          : winner === "cpu"
+          ? `✗ 対戦に敗北：あなた${p.score}点 − CPU${c.score}点`
+          : `△ 対戦は引き分け：あなた${p.score}点 − CPU${c.score}点（勝利が必要）`;
+        detail = [
+          `${missionDone ? "✓ ミッション達成" : "✗ ミッション未達成"}：` +
+            `${mission.name}（${mission.prog(state)}）`,
+          matchLine,
+          cleared
+            ? (state.stage < 10
+                ? `両方そろってクリア。STAGE ${state.stage + 1}が解放されました`
+                : "両方そろってクリア。全ステージ制覇です！")
+            : "クリアには、ミッション達成と勝利の両方が必要です"
+        ].join("\n");
       }
       document.getElementById("resultDetail").textContent = detail;
     }
@@ -2947,11 +3223,19 @@ function renderAll() {
   scheduleCpu();
 }
 function scheduleCpu() {
-  if (!isCpuTurn() || cpuRunning || meteorPending) return;
+  if (!isCpuTurn() || cpuRunning || meteorPending || tutorialNotice) return;
   cpuRunning = true;
   const token = gameToken;
   setTimeout(() => {
     if (token !== gameToken) { cpuRunning = false; return; }
+    if (state.tutorial) {   // 導入ではCPUは見守るだけ
+      showToast("CPUは見守っています。次はあなたの番です");
+      endAction(state);
+      cpuRunning = false;
+      sourceKey = null; assaultToKey = null; selectedKey = null;
+      renderAll(); renderInfoDefault();
+      return;
+    }
     const action = cpuChooseAction(state, difficulty);
     if (action.card === "MANEUVER" && action.moves.length) {
       state.turn.chosenCard = "MANEUVER";
@@ -3020,6 +3304,9 @@ document.getElementById("endBtn").addEventListener("click", () => {
   renderInfoDefault();
 });
 document.getElementById("resetBtn").addEventListener("click", () => {
+  document.getElementById("resultOverlay").className = "result-overlay";
+  tutorialNotice = null;
+  document.getElementById("tutorialNotice").classList.remove("show");
   meteorPending = false; meteorFx = null; lightningFx = null; tornadoFx = null; stormFx = null;
   document.getElementById("resultOverlay").style.display = "none";
   document.getElementById("meteorOverlay").classList.remove("show");
@@ -3064,5 +3351,6 @@ renderInfoDefault();
   console.log("[METAL TERRITORY] hexes:", state.hexes.size, "terrain:", counts, "symmetric:", symmetric);
 })();
 </script>
+<script src="../../emj-puzzle-share.js" defer></script>
 </body>
 </html>
