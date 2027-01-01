@@ -315,6 +315,14 @@
     line-height: 1.8;
 }
 
+.tools-page.tools-showcase-page .tool-card-release {
+    margin-top: 6px;
+    color: #999999;
+    font-size: 12px;
+    letter-spacing: .08em;
+    line-height: 1.6;
+}
+
 .tool-card-arrow {
     align-self: center;
     color: var(--tools-accent);
