@@ -2841,7 +2841,7 @@ const STAGES = [
 ];
 const STAGE_ENEMIES = [
   { id: "EMJ-002", name: "Corporate Warrior" },
-  { id: "EMJ-013", name: "EMJ Lady" },
+  { id: "EMJ-005", name: "EMJ Lady" },
   { id: "EMJ-001", name: "Hard Rock OJISAN" },
   { id: "EMJ-006", name: "Cyborg Grandma" },
   { id: "EMJ-004", name: "Cyborg Grandpa" },
@@ -2852,7 +2852,7 @@ const STAGE_ENEMIES = [
   { id: "EMJ-011", name: "Metal Shogun" }
 ];
 const FREE_ENEMY = { id: "EMJ-009", name: "Corporate Warrior America" };
-const TUTORIAL_ENEMY = { id: "EMJ-012", name: "Cyborg Grandpa" };
+const TUTORIAL_ENEMY = { id: "EMJ-004", name: "Cyborg Grandpa" };
 function enemyCommander() {
   return state.tutorial ? TUTORIAL_ENEMY
     : STAGE_ENEMIES[state.stage - 1] || FREE_ENEMY;
