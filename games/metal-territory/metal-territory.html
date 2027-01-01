@@ -120,7 +120,7 @@
 
   /* ---------- board ---------- */
   .board-frame{background:radial-gradient(120% 120% at 50% 0%, #171c24 0%, #0d1015 60%, #090b0e 100%);
-    border:1px solid var(--line); border-radius:14px; padding:6px;}
+    border:1px solid var(--line); border-radius:10px; padding:6px;}
   svg#board{width:100%; height:auto; display:block;}
   .hex{cursor:pointer;}
   .hex polygon{stroke:#454f5c; stroke-width:1.6; transition:filter .15s;}
@@ -517,6 +517,31 @@
     white-space:nowrap;}
   .result-overlay .detail{white-space:pre-line; font-size:18px;
     line-height:1.55; text-align:left; display:inline-block;}
+  /* 結果画面：半透明パネルで背景と分け、文字を画面内に収める */
+  .result-overlay{width:min(94vw,560px); box-sizing:border-box;
+    padding:22px 18px 20px; border-radius:20px;
+    background:rgba(5,8,16,.84); border:1.5px solid rgba(255,211,77,.45);
+    box-shadow:0 12px 44px rgba(0,0,0,.65);
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);}
+  .result-overlay .word{max-width:100%; overflow-wrap:anywhere;}
+  .result-overlay .word.long{font-size:clamp(34px,10vw,52px);
+    white-space:normal; line-height:1.15;}
+  .result-overlay .detail{display:block; max-width:100%;
+    font-size:17px; line-height:1.65; overflow-wrap:anywhere;
+    word-break:break-word;}
+  .scoreboard .who{display:flex; align-items:center; justify-content:center; gap:7px;}
+  .scoreboard .face{width:34px; height:34px; border-radius:50%;
+    object-fit:cover; border:2px solid rgba(255,255,255,.55); background:#000;}
+  .score.player .face{border-color:#3dff6e;}
+  .score.cpu .face{border-color:#ff4d6d;}
+  .enemy-portrait{position:absolute; top:6px; right:6px; z-index:3;
+    width:min(15vw,58px); pointer-events:none; text-align:center;}
+  .enemy-portrait img{width:100%; aspect-ratio:1; object-fit:cover;
+    border-radius:14px; border:2px solid rgba(255,77,109,.75);
+    box-shadow:0 6px 22px rgba(0,0,0,.65); background:#000; display:block;}
+  .enemy-portrait .ename{display:none; margin-top:4px; font-size:12px; font-weight:800;
+    color:#ffd9e0; line-height:1.25; overflow-wrap:anywhere;
+    text-shadow:0 1px 4px #000,0 0 8px #000;}
 </style>
 </head>
 <body>
@@ -644,6 +669,10 @@
 
   <div class="mission-bar" id="missionBar"></div>
   <section class="board-frame" aria-label="盤面">
+    <div class="enemy-portrait">
+      <img id="cpuFace" alt="敵司令官">
+      <div class="ename" id="enemyName"></div>
+    </div>
     <svg id="board" role="img" aria-label="六角形37マスの盤面"></svg>
   </section>
 
@@ -2163,6 +2192,12 @@ function renderStatus() {
     ? (diff > 0 ? "YOU WIN" : diff < 0 ? "CPU WIN" : "DRAW")
     : `ROUND ${Math.min(state.round, totalRounds)}/${totalRounds}　${firstSide}`;
   const mission = STAGES[state.stage - 1];
+  const enemy = enemyCommander();
+  const cpuFace = document.getElementById("cpuFace");
+  const faceSrc = `../../assets/emj-collection/${enemy.id}.jpg`;
+  if (cpuFace.getAttribute("src") !== faceSrc) cpuFace.src = faceSrc;
+  cpuFace.alt = `敵司令官 ${enemy.name}`;
+  document.getElementById("enemyName").textContent = enemy.name;
   const mbar = document.getElementById("missionBar");
   if (state.tutorial) {
     mbar.textContent = state.gameOver
@@ -2797,6 +2832,24 @@ const STAGES = [
     prog: st => calcScore(st, "player").score + "/40",
     done: st => calcScore(st, "player").score >= 40 }
 ];
+const STAGE_ENEMIES = [
+  { id: "EMJ-002", name: "Corporate Warrior" },
+  { id: "EMJ-013", name: "EMJ Lady" },
+  { id: "EMJ-001", name: "Hard Rock OJISAN" },
+  { id: "EMJ-006", name: "Cyborg Grandma" },
+  { id: "EMJ-004", name: "Cyborg Grandpa" },
+  { id: "EMJ-009", name: "Corporate Warrior America" },
+  { id: "EMJ-008", name: "Raijin Girl" },
+  { id: "EMJ-007", name: "Chrome Man" },
+  { id: "EMJ-010", name: "Metal Messiah" },
+  { id: "EMJ-011", name: "Metal Shogun" }
+];
+const FREE_ENEMY = { id: "EMJ-009", name: "Corporate Warrior America" };
+const TUTORIAL_ENEMY = { id: "EMJ-012", name: "Cyborg Grandpa" };
+function enemyCommander() {
+  return state.tutorial ? TUTORIAL_ENEMY
+    : STAGE_ENEMIES[state.stage - 1] || FREE_ENEMY;
+}
 function countTerrain(st, terrain) {
   return [...st.hexes.values()]
     .filter(h => h.owner === "player" && h.terrain === terrain).length;
@@ -2857,7 +2910,7 @@ function renderStageGrid() {
   document.getElementById("stageMission").textContent = gameOptions.tutorial
     ? "導入：移動→生産→攻撃→要塞→補給を、案内に沿って1枚ずつ使います（いつでも選べます）"
     : sel
-    ? `STAGE ${gameOptions.stage}：${sel.name}（${sel.rounds}ラウンド・${sel.diff}）勝利＋達成でクリア` +
+    ? `STAGE ${gameOptions.stage}：${sel.name}（${sel.rounds}ラウンド・${sel.diff}）勝利＋達成でクリア｜敵司令官 ${STAGE_ENEMIES[gameOptions.stage - 1].name}` +
       (gameOptions.stage >= 6 ? "　👑ボス出現（撃破+3点）" : "") +
       (gameOptions.stage >= 4 ? "　鉄の翼兵あり" : "")
     : "フリー対戦：ミッションなし";
