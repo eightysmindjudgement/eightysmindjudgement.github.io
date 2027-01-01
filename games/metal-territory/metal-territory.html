@@ -542,6 +542,13 @@
   .enemy-portrait .ename{display:none; margin-top:4px; font-size:12px; font-weight:800;
     color:#ffd9e0; line-height:1.25; overflow-wrap:anywhere;
     text-shadow:0 1px 4px #000,0 0 8px #000;}
+  @media (max-width:430px){
+    /* 盤面下の空白を詰め、選択ボタンは空白側へ広がる */
+    .board-frame{flex:0 1 auto; height:min(calc((100vw - 16px) * 1.24), 54dvh);}
+    .controls{margin-top:auto;}
+    #subBtns{margin:0 0 6px !important;}
+    #subBtns:empty{display:none; margin:0 !important;}
+  }
 </style>
 </head>
 <body>
@@ -685,6 +692,7 @@
     <button id="coachSkip" type="button">×</button>
   </section>
 
+  <div class="action-btns" id="subBtns"></div>
   <section class="cards" id="cards" aria-label="行動カード"></section>
 
   <section class="action-bar" aria-label="行動">
@@ -697,7 +705,6 @@
       <button id="endBtn" class="primary" type="button">✓ 終了</button>
       <button id="resetBtn" type="button">↺ 最初から</button>
     </div>
-    <div class="action-btns" id="subBtns" style="margin-top:8px"></div>
   </section>
   </div>
   <div class="log" id="logLine"></div>
